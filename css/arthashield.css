@@ -97,6 +97,24 @@ body {
 #kgSvg.is-focus .kg-node:not(.is-active) { opacity: .25; }
 #kgSvg.is-focus .kg-link.is-active { stroke: rgba(199, 210, 254, .95); }
 #kgSvg.is-focus .kg-particles { opacity: .15; }
+#kgSvg .kg-orbit { fill: none; stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+#kgSvg .kg-rel { font: 500 10px 'Inter', sans-serif; fill: #c7d2fe; opacity: 0; pointer-events: none; transition: opacity .3s; paint-order: stroke; stroke: #030308; stroke-width: 3px; }
+#kgSvg .kg-rel.is-active { opacity: 1; }
+#kgSvg.is-focus .kg-link.is-active { stroke-width: 2; }
+#kgSvg.is-filter:not(.is-focus) .kg-node:not(.in-group) { opacity: .2; }
+#kgSvg.is-filter:not(.is-focus) .kg-link:not(.in-group) { opacity: .1; }
+#kgSvg.is-filter:not(.is-focus) .kg-link.in-group { stroke: rgba(199, 210, 254, .8); }
+.kg-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.25rem; }
+.kg-chip { display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); padding: .4rem .9rem; font-size: .8rem; font-weight: 500; color: rgba(255, 255, 255, .75); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.kg-chip:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.kg-chip:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.kg-chip[aria-pressed="true"] { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .4); color: #fff; }
+.kg-chip-dot { width: 8px; height: 8px; border-radius: 9999px; }
+.kg-chip-trace { border-color: rgba(125, 211, 252, .45); color: #7dd3fc; }
+.kg-ticket { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .75rem; }
+.kg-ticket-chip { border-radius: 9999px; border: 1px solid rgba(125, 211, 252, .4); background: rgba(125, 211, 252, .1); padding: .15rem .6rem; font-size: .72rem; font-weight: 500; color: #bae6fd; }
+.kg-ticket-plain { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .05); color: rgba(255, 255, 255, .6); }
+.kg-ticket-done { border-color: rgba(110, 231, 183, .5); background: rgba(110, 231, 183, .12); color: #a7f3d0; }
 @keyframes kgPulse { 0%, 100% { transform: scale(1); opacity: .22; } 50% { transform: scale(1.35); opacity: .08; } }
 @keyframes kgSpin { to { transform: rotate(360deg); } }
 

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Platform Capabilities - ArthaShield</title>
+  <meta name="description" content="Taxonomy, classification, entity extraction, semantic search and knowledge graphs — the building blocks that turn regulatory text and fragmented data into connected intelligence."/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"/>
+  <!-- Runs before paint so a saved night-mode choice never flashes white -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var isDark = saved ? saved === 'dark' : true;
+      root.classList.toggle('dark', isDark);
+      root.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="css/arthashield.css?v=5"/>
+</head>
+
+<body class="min-h-screen">
+
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mt-3 flex items-center justify-between rounded-2xl px-3 py-2 glass">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+          <img loading="eager" decoding="async" src="artha_shield_logo.webp" alt="ArthaShield Logo" class="h-9 w-9 rounded-xl bg-white object-contain"/>
+          <span>ArthaShield</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm muted">
+          <a href="index.html" class="hover:text-[color:var(--text)] transition">Home</a>
+          <a href="platform-capabilities.html" class="font-medium text-[color:var(--text)]" aria-current="page">Capabilities</a>
+          <a href="knowledge-graph.html" class="hover:text-[color:var(--text)] transition">Knowledge Graph</a>
+          <a href="arthashieldfeatures.html#contact" class="hover:text-[color:var(--text)] transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-1">
+          <button type="button" class="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full muted hover:bg-black/5 dark:hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-label="Toggle night mode" title="Toggle night mode">
+            <svg class="icon-moon w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <svg class="icon-sun w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" stroke-width="2"/>
+              <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+          </button>
+          <a href="arthashieldfeatures.html#contact" class="hidden md:inline-flex ml-1 rounded-full bg-[color:var(--text)] text-[color:var(--bg)] px-4 py-1.5 text-sm font-medium hover:opacity-85 transition">Request a demo</a>
+          <button id="menuButton" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full focus:outline-none" aria-label="Open menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden">
+      <div class="mx-4 mt-2 rounded-2xl glass shadow-xl p-5 space-y-4 text-[15px]">
+        <a href="index.html" class="block">Home</a>
+        <a href="platform-capabilities.html" class="block font-semibold accent" aria-current="page">Capabilities</a>
+        <a href="knowledge-graph.html" class="block">Knowledge Graph</a>
+        <a href="arthashieldfeatures.html#contact" class="block">Contact</a>
+        <a href="arthashieldfeatures.html#contact" class="btn-primary w-full justify-center">Request a demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="relative -mt-16 pt-36 pb-16 sm:pt-44 sm:pb-20 hero-glow overflow-hidden">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center">
+        <p class="text-lg sm:text-xl font-semibold accent mb-5 tracking-tight">Platform Capabilities</p>
+        <h1 class="headline text-4xl sm:text-6xl lg:text-7xl font-extrabold">
+          Structure the unstructured.<br class="hidden sm:block"/> <span class="text-gradient">Connect everything.</span>
+        </h1>
+        <p class="mt-7 text-lg sm:text-xl muted max-w-2xl mx-auto leading-relaxed">
+          Five building blocks that turn regulatory change, financial risk signals and fragmented data into informed decisions and controlled action.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
+          <a href="#taxonomy" class="btn-primary">See the capabilities</a>
+          <a href="knowledge-graph.html" class="link-arrow">Explore the Knowledge Graph <span aria-hidden="true">›</span></a>
+        </div>
+        <ul class="mt-12 flex flex-wrap justify-center gap-2 text-sm">
+          <li><a href="#taxonomy" class="inline-block rounded-full border hairline px-4 py-1.5 muted hover:text-[color:var(--text)] transition">Taxonomy</a></li>
+          <li><a href="#classification" class="inline-block rounded-full border hairline px-4 py-1.5 muted hover:text-[color:var(--text)] transition">Classification</a></li>
+          <li><a href="#entities" class="inline-block rounded-full border hairline px-4 py-1.5 muted hover:text-[color:var(--text)] transition">Entity extraction</a></li>
+          <li><a href="#search" class="inline-block rounded-full border hairline px-4 py-1.5 muted hover:text-[color:var(--text)] transition">Semantic search</a></li>
+          <li><a href="#graph" class="inline-block rounded-full border hairline px-4 py-1.5 muted hover:text-[color:var(--text)] transition">Knowledge graphs</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 Taxonomy -->
+    <section id="taxonomy" class="py-24 sm:py-32 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="fade-up">
+          <div class="text-sm font-semibold text-blue-600 dark:text-blue-400">01 · Taxonomy</div>
+          <h2 class="mt-4 headline text-4xl sm:text-5xl font-extrabold">One shared language.</h2>
+          <p class="mt-5 text-lg muted leading-relaxed">A governed vocabulary of regulators, obligations, products, risks and controls. Every document, signal and decision is described in the same terms, so teams stop arguing about what a word means.</p>
+          <ul class="mt-7 space-y-3 text-sm muted">
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Hierarchical, with parent–child and cross-links</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Maintained by your domain owners, versioned for audit</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>The foundation every other capability reads from</li>
+          </ul>
+        </div>
+
+        <figure class="surface rounded-3xl p-5 sm:p-7 fade-up" aria-label="Illustrative taxonomy tree">
+          <div class="flex items-center justify-between text-xs muted mb-5">
+            <span class="font-medium">Regulatory taxonomy</span>
+            <span class="rounded-full border hairline px-2.5 py-0.5">Illustrative</span>
+          </div>
+          <ul class="text-sm space-y-1.5 font-medium">
+            <li class="flex items-center gap-2.5 rounded-lg bg-[color:var(--bg-alt)] px-3 py-2">
+              <svg class="w-4 h-4 accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              Regulation
+            </li>
+            <li class="ml-5 border-l hairline pl-4 space-y-1.5">
+              <div class="flex items-center gap-2.5 rounded-lg px-3 py-2">
+                <svg class="w-4 h-4 accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                Know Your Customer
+              </div>
+              <div class="ml-5 border-l hairline pl-4 space-y-1.5 muted">
+                <div class="rounded-lg px-3 py-2 flex items-center gap-2.5"><span class="dot"></span>Customer due diligence</div>
+                <div class="rounded-lg px-3 py-2 flex items-center gap-2.5 bg-blue-500/10 text-blue-700 dark:text-blue-300"><span class="dot" style="background:#3b82f6"></span>Periodic re-KYC</div>
+                <div class="rounded-lg px-3 py-2 flex items-center gap-2.5"><span class="dot"></span>Beneficial ownership</div>
+              </div>
+              <div class="flex items-center gap-2.5 rounded-lg px-3 py-2 muted">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                Credit risk
+              </div>
+              <div class="flex items-center gap-2.5 rounded-lg px-3 py-2 muted">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                Fraud and cyber incidents
+              </div>
+              <div class="flex items-center gap-2.5 rounded-lg px-3 py-2 muted">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                Customer grievance
+              </div>
+            </li>
+          </ul>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 Classification -->
+    <section id="classification" class="py-24 sm:py-32 bg-alt scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <figure class="surface rounded-3xl p-5 sm:p-7 fade-up lg:order-1 order-2" aria-label="Illustrative document classification">
+          <div class="flex items-center justify-between text-xs muted mb-5">
+            <span class="font-medium">Incoming document</span>
+            <span class="rounded-full border hairline px-2.5 py-0.5">Illustrative</span>
+          </div>
+          <div class="rounded-2xl border hairline p-4 bg-[color:var(--bg)]">
+            <div class="text-sm font-semibold">Circular: updated customer re-verification timelines</div>
+            <div class="mt-2 space-y-1.5" aria-hidden="true">
+              <div class="h-1.5 rounded-full bg-[color:var(--line)] w-full"></div>
+              <div class="h-1.5 rounded-full bg-[color:var(--line)] w-11/12"></div>
+              <div class="h-1.5 rounded-full bg-[color:var(--line)] w-4/5"></div>
+            </div>
+          </div>
+          <div class="mt-6 text-xs font-medium muted">Assigned to</div>
+          <div class="mt-3 space-y-4 text-sm">
+            <div>
+              <div class="flex justify-between font-medium"><span>Know Your Customer</span><span class="muted">High</span></div>
+              <div class="mt-2 h-2 rounded-full bg-[color:var(--line)]"><div class="h-2 rounded-full bg-blue-500 w-[92%]"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-medium"><span>Operational risk</span><span class="muted">Medium</span></div>
+              <div class="mt-2 h-2 rounded-full bg-[color:var(--line)]"><div class="h-2 rounded-full bg-violet-500 w-[46%]"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-medium"><span>Customer grievance</span><span class="muted">Low</span></div>
+              <div class="mt-2 h-2 rounded-full bg-[color:var(--line)]"><div class="h-2 rounded-full bg-slate-400 w-[14%]"></div></div>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 text-xs font-medium">
+            <span class="rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-3 py-1">Route: Compliance</span>
+            <span class="rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 px-3 py-1">Priority: Act within cycle</span>
+          </div>
+        </figure>
+
+        <div class="fade-up order-1 lg:order-2">
+          <div class="text-sm font-semibold text-violet-600 dark:text-violet-400">02 · Classification</div>
+          <h2 class="mt-4 headline text-4xl sm:text-5xl font-extrabold">Every item, in the right place.</h2>
+          <p class="mt-5 text-lg muted leading-relaxed">Circulars, complaints, alerts and filings are sorted against the taxonomy automatically, with a confidence level on every label, so the right team sees the right item first.</p>
+          <ul class="mt-7 space-y-3 text-sm muted">
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Multi-label: one document can belong to several topics</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Low-confidence items go to a human reviewer</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Routing and priority follow from the label</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Entity extraction -->
+    <section id="entities" class="py-24 sm:py-32 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="fade-up">
+          <div class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">03 · Entity extraction</div>
+          <h2 class="mt-4 headline text-4xl sm:text-5xl font-extrabold">Facts, pulled from the prose.</h2>
+          <p class="mt-5 text-lg muted leading-relaxed">People, organisations, products, amounts, dates, regulations and obligations are identified inside free text and turned into structured records you can query, check and act on.</p>
+          <ul class="mt-7 space-y-3 text-sm muted">
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Every entity links back to its source passage</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Resolved to existing records, not just tagged</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Feeds the knowledge graph directly</li>
+          </ul>
+        </div>
+
+        <figure class="surface rounded-3xl p-5 sm:p-7 fade-up" aria-label="Illustrative entity extraction">
+          <div class="flex items-center justify-between text-xs muted mb-5">
+            <span class="font-medium">Extracted from text</span>
+            <span class="rounded-full border hairline px-2.5 py-0.5">Illustrative</span>
+          </div>
+          <p class="text-[0.95rem] leading-8">
+            <mark class="rounded-md px-1.5 py-0.5 bg-blue-500/15 text-blue-800 dark:text-blue-200">Meridian Cooperative Bank</mark>
+            must complete re-verification for
+            <mark class="rounded-md px-1.5 py-0.5 bg-violet-500/15 text-violet-800 dark:text-violet-200">high-risk customers</mark>
+            by
+            <mark class="rounded-md px-1.5 py-0.5 bg-amber-500/15 text-amber-800 dark:text-amber-200">31 March</mark>
+            under the
+            <mark class="rounded-md px-1.5 py-0.5 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200">KYC Master Direction</mark>,
+            with a penalty of up to
+            <mark class="rounded-md px-1.5 py-0.5 bg-rose-500/15 text-rose-800 dark:text-rose-200">₹1 crore</mark>.
+          </p>
+          <div class="mt-6 pt-5 border-t hairline grid grid-cols-2 gap-x-4 gap-y-3 text-xs font-medium">
+            <span class="flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full bg-blue-500"></span>Organisation</span>
+            <span class="flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full bg-violet-500"></span>Customer segment</span>
+            <span class="flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-500"></span>Deadline</span>
+            <span class="flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span>Regulation</span>
+            <span class="flex items-center gap-2"><span class="inline-block h-2.5 w-2.5 rounded-full bg-rose-500"></span>Penalty</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 Semantic search -->
+    <section id="search" class="py-24 sm:py-32 bg-alt scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <figure class="surface rounded-3xl p-5 sm:p-7 fade-up order-2 lg:order-1" aria-label="Illustrative semantic search results">
+          <div class="flex items-center justify-between text-xs muted mb-5">
+            <span class="font-medium">Semantic search</span>
+            <span class="rounded-full border hairline px-2.5 py-0.5">Illustrative</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-2xl border hairline bg-[color:var(--bg)] px-4 py-3">
+            <svg class="w-5 h-5 muted flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M21 21l-4.3-4.3"/></svg>
+            <span class="text-sm font-medium">What do we owe the regulator after a data breach?</span>
+          </div>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li class="rounded-2xl border hairline p-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-semibold">Cyber incident reporting timelines</span>
+                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap">Best match</span>
+              </div>
+              <p class="mt-1.5 muted">Report security incidents to the regulator within the prescribed window, with a root-cause note.</p>
+              <div class="mt-3 h-1.5 rounded-full bg-[color:var(--line)]"><div class="h-1.5 rounded-full bg-emerald-500 w-[94%]"></div></div>
+            </li>
+            <li class="rounded-2xl border hairline p-4">
+              <div class="font-semibold">Customer notification after unauthorised access</div>
+              <p class="mt-1.5 muted">Inform affected customers and record the communication for audit.</p>
+              <div class="mt-3 h-1.5 rounded-full bg-[color:var(--line)]"><div class="h-1.5 rounded-full bg-blue-500 w-[78%]"></div></div>
+            </li>
+            <li class="rounded-2xl border hairline p-4">
+              <div class="font-semibold">Third-party vendor incident obligations</div>
+              <p class="mt-1.5 muted">Outsourced-service failures remain the institution's responsibility.</p>
+              <div class="mt-3 h-1.5 rounded-full bg-[color:var(--line)]"><div class="h-1.5 rounded-full bg-violet-500 w-[61%]"></div></div>
+            </li>
+          </ul>
+          <p class="mt-4 text-xs muted">None of the top results contain the words "data breach" or "owe".</p>
+        </figure>
+
+        <div class="fade-up order-1 lg:order-2">
+          <div class="text-sm font-semibold text-sky-600 dark:text-sky-400">04 · Semantic search</div>
+          <h2 class="mt-4 headline text-4xl sm:text-5xl font-extrabold">Ask in your own words.</h2>
+          <p class="mt-5 text-lg muted leading-relaxed">Search by meaning rather than keywords. Ask a question the way you would ask a colleague and get the passages that answer it, even when they use different terminology.</p>
+          <ul class="mt-7 space-y-3 text-sm muted">
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Results ranked by relevance, with the source shown</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Understands taxonomy terms and their synonyms</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Grounds AI answers in your own documents</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Knowledge graph -->
+    <section id="graph" class="px-3 sm:px-6 py-24 sm:py-32 scroll-mt-20">
+      <div class="kg-stage relative mx-auto max-w-7xl rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden text-white px-4 py-14 sm:px-12 sm:py-20">
+        <div class="kg-grid absolute inset-0 pointer-events-none"></div>
+        <div class="relative text-center max-w-3xl mx-auto">
+          <div class="text-sm font-semibold text-sky-300">05 · Knowledge graphs</div>
+          <h2 class="mt-4 headline text-4xl sm:text-6xl font-extrabold">Connect the dots.</h2>
+          <p class="mt-5 text-lg text-white/65">Entities from every source become one connected model. See which customers, products and controls are touched by a new rule, and why.</p>
+        </div>
+
+        <div class="relative mt-14 mx-auto max-w-3xl">
+          <svg viewBox="0 0 640 360" class="w-full h-auto" role="img" aria-label="Illustrative knowledge graph: a regulation applies to a product and a customer segment, which link to a loan account, a risk signal and a control">
+            <g stroke="rgba(255,255,255,.28)" stroke-width="1.5" fill="none">
+              <line x1="320" y1="60" x2="150" y2="170"/>
+              <line x1="320" y1="60" x2="490" y2="170"/>
+              <line x1="150" y1="170" x2="90" y2="300"/>
+              <line x1="150" y1="170" x2="260" y2="300"/>
+              <line x1="490" y1="170" x2="400" y2="300"/>
+              <line x1="490" y1="170" x2="550" y2="300"/>
+              <line x1="150" y1="170" x2="490" y2="170" stroke-dasharray="4 6"/>
+            </g>
+            <g font-size="11" fill="rgba(255,255,255,.55)" text-anchor="middle">
+              <text x="215" y="106">applies to</text>
+              <text x="425" y="106">obliges</text>
+              <text x="320" y="162">relates to</text>
+              <text x="105" y="244">holds</text>
+              <text x="222" y="244">raises</text>
+              <text x="425" y="244">needs</text>
+              <text x="535" y="244">logged in</text>
+            </g>
+            <g font-size="12" font-weight="600" text-anchor="middle" fill="#fff">
+              <circle cx="320" cy="60" r="34" fill="#2563eb"/><text x="320" y="64">Regulation</text>
+              <circle cx="150" cy="170" r="32" fill="#7c3aed"/><text x="150" y="174">Customer</text>
+              <circle cx="490" cy="170" r="32" fill="#0891b2"/><text x="490" y="174">Product</text>
+              <circle cx="90" cy="300" r="30" fill="#059669"/><text x="90" y="304">Account</text>
+              <circle cx="260" cy="300" r="30" fill="#e11d48"/><text x="260" y="297">Risk</text><text x="260" y="311">signal</text>
+              <circle cx="400" cy="300" r="30" fill="#d97706"/><text x="400" y="304">Control</text>
+              <circle cx="550" cy="300" r="30" fill="#475569"/><text x="550" y="297">Audit</text><text x="550" y="311">trail</text>
+            </g>
+          </svg>
+          <p class="mt-4 text-center text-xs text-white/50">Illustrative graph. Explore the live version in the Knowledge Graph.</p>
+        </div>
+
+        <div class="relative mt-12 flex justify-center">
+          <a href="knowledge-graph.html" class="btn-primary">Explore the Knowledge Graph</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-24 sm:pb-32 px-4 sm:px-6">
+      <div class="mx-auto max-w-6xl surface rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 fade-up">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight">See it on your own data.</h2>
+          <p class="mt-3 muted max-w-xl">Talk to us about how these capabilities fit your regulatory and risk workflows.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+          <a href="arthashieldfeatures.html#contact" class="btn-primary justify-center">Request a demo</a>
+          <a href="arthashieldfeatures.html" class="inline-flex items-center justify-center rounded-full border hairline px-6 py-3 text-[0.95rem] font-medium hover:bg-black/5 dark:hover:bg-white/10 transition">See all features</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-alt border-t hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <a href="knowledge-graph.html" class="group mb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl kg-stage px-6 py-5 text-white">
+        <div>
+          <div class="text-xs font-medium text-white/60">New</div>
+          <div class="text-lg font-semibold tracking-tight">The ArthaShield Knowledge Graph</div>
+        </div>
+        <span class="inline-flex items-center gap-1 text-sm font-medium text-sky-300 group-hover:underline underline-offset-4">Connect the dots <span aria-hidden="true">›</span></span>
+      </a>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+        <div>
+          <h4 class="font-semibold mb-4">Solutions</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="pdi-maintenance.html" class="hover:text-[color:var(--text)]">Complaint Intelligence</a></li>
+            <li><a href="pdi-maintenance.html" class="hover:text-[color:var(--text)]">AI Based KYC Risk Detection</a></li>
+            <li><a href="autopilot-assistant.html" class="hover:text-[color:var(--text)]">Regulatory Copilot</a></li>
+            <li><a href="#" class="hover:text-[color:var(--text)]">Dispute Resolution Engine</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Flagship Offering</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="CaseIntelligence.html" class="hover:text-[color:var(--text)]">AI based Case Intelligence</a></li>
+            <li><a href="responsible-design.html" class="hover:text-[color:var(--text)]">Responsible Design Loop™ ♾️</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Data Security</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="ai-security.html#llm-judge" class="hover:text-[color:var(--text)]">LLM-as-Judge</a></li>
+            <li><a href="ai-security.html#agentic-security" class="hover:text-[color:var(--text)]">Agentic Security</a></li>
+            <li><a href="#" class="hover:text-[color:var(--text)]">NIST AI RMF</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="knowledge-graph.html" class="font-medium text-[color:var(--text)] hover:underline underline-offset-4">Knowledge Graph</a></li>
+            <li><a href="platform-capabilities.html" class="hover:text-[color:var(--text)]">Platform Capabilities</a></li>
+            <li><a href="arthashield-graph-js/index.html" class="hover:text-[color:var(--text)]">Intelligence Modeler</a></li>
+            <li><a href="agentic-use-cases.html" class="hover:text-[color:var(--text)]">Agentic AI Use Cases</a></li>
+            <li><a href="how-case-intel-works.html" class="hover:text-[color:var(--text)]">Case Intelligence Architecture</a></li>
+            <li><a href="api-platform.html" class="hover:text-[color:var(--text)]">API Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t hairline mt-14 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs muted">
+        <p>© 2026 ArthaShield. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-[color:var(--text)]">Privacy Policy</a>
+          <a href="#" class="hover:text-[color:var(--text)]">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

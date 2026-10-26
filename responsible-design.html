@@ -4,372 +4,269 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>ArthaShield – Responsible Design Loop</title>
-
-  <meta name="description"
-    content="ArthaShield’s Responsible Design Loop embeds explainability, auditability, and human oversight into complaint and risk intelligence for BFSI." />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f8fafc;
-      background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    }
-
-    .glass {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .glass-dark {
-      background: rgba(30, 41, 59, 0.6);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-    }
-  </style>
+  <meta name="description" content="ArthaShield’s Responsible Design Loop embeds explainability, auditability, and human oversight into complaint and risk intelligence for BFSI."/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"/>
+  <!-- Runs before paint so a saved night-mode choice never flashes white -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var isDark = saved ? saved === 'dark' : true;
+      root.classList.toggle('dark', isDark);
+      root.classList.add('js');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="css/arthashield.css?v=5"/>
 </head>
 
+<body class="min-h-screen">
 
-<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen dark:bg-slate-950">
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mt-3 flex items-center justify-between rounded-2xl px-3 py-2 glass">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+          <img loading="eager" decoding="async" src="artha_shield_logo.webp" alt="ArthaShield Logo" class="h-9 w-9 rounded-xl bg-white object-contain"/>
+          <span>ArthaShield</span>
+        </a>
 
-<!-- ================= HEADER ================= -->
-<header class="sticky top-0 z-40 bg-white/70 dark:bg-slate-900/70 backdrop-blur">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mt-4 mb-4 flex items-center justify-between rounded-2xl px-4 py-3 shadow-sm glass dark:glass-dark">
-      <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight" style="font-family:'Inter',system-ui,-apple-system,sans-serif">
-        <img loading="eager" decoding="async" src="artha_shield_logo.webp" alt="ArthaShield Logo" class="h-9 w-9 rounded-xl bg-white object-contain"/>
-        <span>ArthaShield</span>
-      </a>
+        <nav class="hidden md:flex items-center gap-7 text-sm muted">
+          <a href="autopilot-assistant.html" class="hover:text-[color:var(--text)] transition">Solution</a>
+          <a href="arthashieldfeatures.html" class="hover:text-[color:var(--text)] transition">Features</a>
+          <a href="knowledge-graph.html" class="hover:text-[color:var(--text)] transition">Knowledge Graph</a>
+          <a href="#cta" class="hover:text-[color:var(--text)] transition">Early Access</a>
+        </nav>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600 dark:text-slate-300">
-        <a href="autopilot-assistant.html" class="hover:text-slate-900 dark:hover:text-white">Solution</a>
-        <a href="arthashieldfeatures.html" class="hover:text-slate-900 dark:hover:text-white">Features</a>
-        <a href="#cta" class="hover:text-slate-900 dark:hover:text-white">Early Access</a>
-      </nav>
-
-      <button id="menuButton" class="md:hidden flex items-center text-slate-700 dark:text-slate-200">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M4 6h16M4 12h16m-7 6h7"/>
-        </svg>
-      </button>
+        <div class="flex items-center gap-1">
+          <button type="button" class="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full muted hover:bg-black/5 dark:hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-label="Toggle night mode" title="Toggle night mode">
+            <svg class="icon-moon w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <svg class="icon-sun w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" stroke-width="2"/>
+              <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+          </button>
+          <a href="#cta" class="hidden md:inline-flex ml-1 rounded-full bg-[color:var(--text)] text-[color:var(--bg)] px-4 py-1.5 text-sm font-medium hover:opacity-85 transition">Request Early Access</a>
+          <button id="menuButton" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full focus:outline-none" aria-label="Open menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
-  </div>
 
     <div id="mobileMenu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden">
-      <div class="mx-4 mt-2 rounded-2xl backdrop-blur bg-white/80 dark:bg-slate-800/80 shadow-xl ring-1 ring-black/10 p-4 space-y-4">
-        <a href="autopilot-assistant.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600">Solution</a>
-        <a href="arthashieldfeatures.html" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600">Features</a>
-        <a href="#cta" class="block text-slate-700 dark:text-slate-200 hover:text-blue-600">Early Access</a>
+      <div class="mx-4 mt-2 rounded-2xl glass shadow-xl p-5 space-y-4 text-[15px]">
+        <a href="autopilot-assistant.html" class="block">Solution</a>
+        <a href="arthashieldfeatures.html" class="block">Features</a>
+        <a href="knowledge-graph.html" class="block">Knowledge Graph</a>
+        <a href="#cta" class="block">Early Access</a>
+        <a href="arthashieldfeatures.html#contact" class="btn-primary w-full justify-center">Request Early Access</a>
       </div>
     </div>
   </header>
 
-<!-- ================= HERO ================= -->
-<section class="mx-auto max-w-7xl  py-10">
-  <div class="glass dark:glass-dark rounded-3xl p-10">
-    <h1 class="text-4xl font-semibold text-slate-900 dark:text-white max-w-3xl">
-       <span class="bg-gradient-to-tr from-blue-600 to-indigo-600 bg-clip-text text-transparent">ArthaShield</span> Responsible Design Loop™ ♾️
-    </h1>
-    <p class="mt-6 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
-      ArthaShield embeds responsibility directly into how decisions are formed, influenced, executed, and reviewed inside regulated operations 
-	  — ensuring every automated or assisted action remains explainable and auditable by design
-    </p>
-  </div>
-</section>
+  <main>
 
-<!-- ================= WHY THIS EXISTS ================= -->
-<section class="mx-auto max-w-7xl px-6  py-6">
-  <div class="grid md:grid-cols-2 gap-12 items-center">
-    <div>
-      <h2 class="text-3xl font-semibold text-slate-900 dark:text-white">
-        Embedded Design Thinking
-      </h2>
-      <p class="mt-4 text-slate-600 dark:text-slate-300">
-        In BFSI, complaints are not just service tickets.
-        They are early warning signals for operational, conduct, and regulatory risk.
-      </p>
-      <p class="mt-4 text-slate-600 dark:text-slate-300">
-        ArthaShield’s Responsible Design Loop ensures that speed, AI, and automation
-        never come at the cost of defensibility or trust.
-      </p>
-    </div>
+    <section class="relative -mt-16 pt-36 pb-16 sm:pt-44 sm:pb-20 hero-glow overflow-hidden">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center">
+        <h1 class="headline text-4xl sm:text-6xl lg:text-7xl font-extrabold">
+          <span class="text-gradient">ArthaShield</span><br class="hidden sm:block"/> Responsible Design Loop™ ♾️
+        </h1>
+        <p class="mt-7 text-lg sm:text-xl muted max-w-3xl mx-auto leading-relaxed">
+          ArthaShield embeds responsibility directly into how decisions are formed, influenced, executed, and reviewed inside regulated operations — ensuring every automated or assisted action remains explainable and auditable by design
+        </p>
+      </div>
+    </section>
 
-    <div class="glass dark:glass-dark rounded-2xl p-6">
-      <ul class="space-y-3 text-slate-700 dark:text-slate-200 text-sm">
-        <li>• No black-box decisions</li>
-        <li>• No loss of context across handoffs</li>
-        <li>• No post-facto audit scrambling</li>
-        <li>• Human judgment is built in, not bolted on</li>
-      </ul>
-    </div>
-  </div>
-</section><!-- ================= DESIGN LOOP ================= -->
-<section class="mx-auto max-w-7xl px-6 py-6">
-  <h2 class="text-3xl font-semibold text-slate-900 dark:text-white mb-12">
-    Responsible <span class="bg-gradient-to-tr from-blue-600 to-indigo-600 bg-clip-text text-transparent">AI</span> Loop
-  </h2>
-
-  <div class="grid md:grid-cols-3 gap-8">
-
-    <!-- OBSERVE -->
-    <div class="glass dark:glass-dark rounded-2xl p-6">
-      <!-- Icon -->
-      <div class="flex items-center gap-3 mb-4">
-        <div class="p-2 rounded-xl bg-blue-50 dark:bg-slate-800">
-          🔍
+    <section class="py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-up">
+          <h2 class="headline text-4xl sm:text-5xl font-extrabold">Embedded Design Thinking.</h2>
+          <p class="mt-5 text-lg muted leading-relaxed">In BFSI, complaints are not just service tickets. They are early warning signals for operational, conduct, and regulatory risk.</p>
+          <p class="mt-4 text-lg muted leading-relaxed">ArthaShield’s Responsible Design Loop ensures that speed, AI, and automation never come at the cost of defensibility or trust.</p>
         </div>
-        <span class="text-s font-semibold text-blue-600">01 · OBSERVE </span>
-      </div>
-
-      <h3 class="font-semibold text-slate-900 dark:text-white">
-        Signal-Safe Intake
-      </h3>
-
-      <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-        ArthaShield captures raw operational signals — customer inputs, context, history, and metadata — without premature abstraction or loss of intent.
-      </p>
-
-      <!-- Principle -->
-      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Product Principle
-        </p>
-        <p class="mt-2 text-sm text-slate-700 dark:text-slate-200">
-          Preserve signal integrity at intake. Any loss of context makes downstream
-          AI decisions non-defensible.
-        </p>
-      </div>
-    </div>
-
-    <!-- INTERPRET -->
-    <div class="glass dark:glass-dark rounded-2xl p-6">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="p-2 rounded-xl bg-blue-50 dark:bg-slate-800">
-          🧠
+        <div class="surface rounded-3xl p-7 sm:p-8 fade-up">
+          <ul class="space-y-4 text-base">
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>No black-box decisions</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>No loss of context across handoffs</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>No post-facto audit scrambling</li>
+            <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Human judgment is built in, not bolted on</li>
+          </ul>
         </div>
-        <span class="text-s font-semibold text-blue-600">02 · INTERPRET</span>
       </div>
+    </section>
 
-      <h3 class="font-semibold text-slate-900 dark:text-white">
-        Explainable Classification
-      </h3>
-
-      <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-        AI classifies by product, issue and category while exposing
-        the reasoning behind each decision.
-      </p>
-
-      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Design Principle
-        </p>
-        <p class="mt-2 text-sm text-slate-700 dark:text-slate-200">
-          If a supervisor cannot explain a classification to an auditor,
-          the model is incomplete — not the user.
-        </p>
-      </div>
-    </div>
-
-    <!-- ASSESS -->
-    <div class="glass dark:glass-dark rounded-2xl p-6">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="p-2 rounded-xl bg-blue-50 dark:bg-slate-800">
-          ⚠️
+    <section class="bg-alt py-24 sm:py-32">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto fade-up">
+          <h2 class="headline text-4xl sm:text-5xl font-extrabold">Responsible <span class="text-gradient">AI</span> Loop.</h2>
         </div>
-        <span class="text-s font-semibold text-blue-600">03 · ASSESS RISK</span>
-      </div>
-
-      <h3 class="font-semibold text-slate-900 dark:text-white">
-        Early Risk Detection
-      </h3>
-
-      <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-        Decisions are evaluated for severity, recurrence, and regulatory exposure before they materialize as escalations.
-      </p>
-
-      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Product Principle
-        </p>
-        <p class="mt-2 text-sm text-slate-700 dark:text-slate-200">
-          Risk should be sensed upstream, not justified downstream.
-        </p>
-      </div>
-    </div>
-
-    <!-- ACT -->
-    <div class="glass dark:glass-dark rounded-2xl p-6">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="p-2 rounded-xl bg-blue-50 dark:bg-slate-800">
-          🔀
+        <div class="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <article class="surface rounded-3xl p-7 flex flex-col fade-up">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-lg" aria-hidden="true">🔍</span>
+          <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">01 · OBSERVE</span>
         </div>
-        <span class="text-s font-semibold text-blue-600">04 · ACT</span>
-      </div>
-
-      <h3 class="font-semibold text-slate-900 dark:text-white">
-        Accountable Routing
-      </h3>
-
-      <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-       Actions triggered by the system carry clear ownership, authority boundaries, and escalation logic.
-      </p>
-
-      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Design Principle
-        </p>
-        <p class="mt-2 text-sm text-slate-700 dark:text-slate-200">
-          Speed without ownership creates chaos.
-          ArthaShield optimizes for defensible speed.
-        </p>
-      </div>
-    </div>
-
-    <!-- REVIEW -->
-    <div class="glass dark:glass-dark rounded-2xl p-6">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="p-2 rounded-xl bg-blue-50 dark:bg-slate-800">
-          👁️
+        <h3 class="mt-5 text-xl font-bold tracking-tight">Signal-Safe Intake</h3>
+        <p class="mt-3 text-sm muted leading-relaxed">ArthaShield captures raw operational signals — customer inputs, context, history, and metadata — without premature abstraction or loss of intent.</p>
+        <div class="mt-auto pt-5">
+          <div class="border-t hairline pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider muted">Product Principle</p>
+            <p class="mt-2 text-sm leading-relaxed">Preserve signal integrity at intake. Any loss of context makes downstream AI decisions non-defensible.</p>
+          </div>
         </div>
-        <span class="text-s font-semibold text-blue-600">05 · REVIEW</span>
-      </div>
-
-      <h3 class="font-semibold text-slate-900 dark:text-white">
-        Human-in-the-Loop Oversight
-      </h3>
-
-      <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-        Supervisors review AI actions, override decisions,
-        and leave a permanent audit trail.
-      </p>
-
-      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Responsible AI Principle
-        </p>
-        <p class="mt-2 text-sm text-slate-700 dark:text-slate-200">
-          Humans don’t validate the system —
-          the system is designed to invite human judgment.
-        </p>
-      </div>
-    </div>
-
-    <!-- IMPROVE -->
-    <div class="glass dark:glass-dark rounded-2xl p-6">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="p-2 rounded-xl bg-blue-50 dark:bg-slate-800">
-          ♻️
+      </article>
+      <article class="surface rounded-3xl p-7 flex flex-col fade-up">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-lg" aria-hidden="true">🧠</span>
+          <span class="text-sm font-semibold text-violet-600 dark:text-violet-400">02 · INTERPRET</span>
         </div>
-        <span class="text-s font-semibold text-blue-600">06 · IMPROVE</span>
+        <h3 class="mt-5 text-xl font-bold tracking-tight">Explainable Classification</h3>
+        <p class="mt-3 text-sm muted leading-relaxed">AI classifies by product, issue and category while exposing the reasoning behind each decision.</p>
+        <div class="mt-auto pt-5">
+          <div class="border-t hairline pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider muted">Design Principle</p>
+            <p class="mt-2 text-sm leading-relaxed">If a supervisor cannot explain a classification to an auditor, the model is incomplete — not the user.</p>
+          </div>
+        </div>
+      </article>
+      <article class="surface rounded-3xl p-7 flex flex-col fade-up">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-lg" aria-hidden="true">⚠️</span>
+          <span class="text-sm font-semibold text-amber-600 dark:text-amber-400">03 · ASSESS RISK</span>
+        </div>
+        <h3 class="mt-5 text-xl font-bold tracking-tight">Early Risk Detection</h3>
+        <p class="mt-3 text-sm muted leading-relaxed">Decisions are evaluated for severity, recurrence, and regulatory exposure before they materialize as escalations.</p>
+        <div class="mt-auto pt-5">
+          <div class="border-t hairline pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider muted">Product Principle</p>
+            <p class="mt-2 text-sm leading-relaxed">Risk should be sensed upstream, not justified downstream.</p>
+          </div>
+        </div>
+      </article>
+      <article class="surface rounded-3xl p-7 flex flex-col fade-up">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-lg" aria-hidden="true">🔀</span>
+          <span class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">04 · ACT</span>
+        </div>
+        <h3 class="mt-5 text-xl font-bold tracking-tight">Accountable Routing</h3>
+        <p class="mt-3 text-sm muted leading-relaxed">Actions triggered by the system carry clear ownership, authority boundaries, and escalation logic.</p>
+        <div class="mt-auto pt-5">
+          <div class="border-t hairline pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider muted">Design Principle</p>
+            <p class="mt-2 text-sm leading-relaxed">Speed without ownership creates chaos. ArthaShield optimizes for defensible speed.</p>
+          </div>
+        </div>
+      </article>
+      <article class="surface rounded-3xl p-7 flex flex-col fade-up">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-lg" aria-hidden="true">👁️</span>
+          <span class="text-sm font-semibold text-sky-600 dark:text-sky-400">05 · REVIEW</span>
+        </div>
+        <h3 class="mt-5 text-xl font-bold tracking-tight">Human-in-the-Loop Oversight</h3>
+        <p class="mt-3 text-sm muted leading-relaxed">Supervisors review AI actions, override decisions, and leave a permanent audit trail.</p>
+        <div class="mt-auto pt-5">
+          <div class="border-t hairline pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider muted">Responsible AI Principle</p>
+            <p class="mt-2 text-sm leading-relaxed">Humans don’t validate the system — the system is designed to invite human judgment.</p>
+          </div>
+        </div>
+      </article>
+      <article class="surface rounded-3xl p-7 flex flex-col fade-up">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 text-lg" aria-hidden="true">♻️</span>
+          <span class="text-sm font-semibold text-rose-600 dark:text-rose-400">06 · IMPROVE</span>
+        </div>
+        <h3 class="mt-5 text-xl font-bold tracking-tight">Learning Without Drift</h3>
+        <p class="mt-3 text-sm muted leading-relaxed">System learning is governed, versioned, and policy-aware — avoiding silent behavioral drift.</p>
+        <div class="mt-auto pt-5">
+          <div class="border-t hairline pt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider muted">Product Principle</p>
+            <p class="mt-2 text-sm leading-relaxed">Systems must evolve without violating institutional intent.</p>
+          </div>
+        </div>
+      </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="py-24 sm:py-32 px-4 sm:px-6 scroll-mt-20">
+      <div class="mx-auto max-w-4xl surface rounded-3xl p-10 sm:p-14 text-center fade-up">
+        <h2 class="headline text-3xl sm:text-4xl font-extrabold">Built for Compliance Teams.</h2>
+        <p class="mt-5 text-lg muted max-w-2xl mx-auto">ArthaShield turns high-risk operational signals into explainable, auditable, and defensible intelligence — by design</p>
+        <a href="arthashieldfeatures.html#contact" class="btn-primary mt-8">Request Early Access</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-alt border-t hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <a href="knowledge-graph.html" class="group mb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl kg-stage px-6 py-5 text-white">
+        <div>
+          <div class="text-xs font-medium text-white/60">New</div>
+          <div class="text-lg font-semibold tracking-tight">The ArthaShield Knowledge Graph</div>
+        </div>
+        <span class="inline-flex items-center gap-1 text-sm font-medium text-sky-300 group-hover:underline underline-offset-4">Connect the dots <span aria-hidden="true">›</span></span>
+      </a>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+        <div>
+          <h4 class="font-semibold mb-4">Solutions</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="pdi-maintenance.html" class="hover:text-[color:var(--text)]">Complaint Intelligence</a></li>
+            <li><a href="pdi-maintenance.html" class="hover:text-[color:var(--text)]">AI Based KYC Risk Detection</a></li>
+            <li><a href="autopilot-assistant.html" class="hover:text-[color:var(--text)]">Regulatory Copilot</a></li>
+            <li><a href="#" class="hover:text-[color:var(--text)]">Dispute Resolution Engine</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Flagship Offering</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="CaseIntelligence.html" class="hover:text-[color:var(--text)]">AI based Case Intelligence</a></li>
+            <li><a href="responsible-design.html" class="hover:text-[color:var(--text)]">Responsible Design Loop™ ♾️</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Data Security</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="ai-security.html#llm-judge" class="hover:text-[color:var(--text)]">LLM-as-Judge</a></li>
+            <li><a href="ai-security.html#agentic-security" class="hover:text-[color:var(--text)]">Agentic Security</a></li>
+            <li><a href="#" class="hover:text-[color:var(--text)]">NIST AI RMF</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2.5 muted">
+            <li><a href="knowledge-graph.html" class="font-medium text-[color:var(--text)] hover:underline underline-offset-4">Knowledge Graph</a></li>
+            <li><a href="arthashield-graph-js/index.html" class="hover:text-[color:var(--text)]">Intelligence Modeler</a></li>
+            <li><a href="agentic-use-cases.html" class="hover:text-[color:var(--text)]">Agentic AI Use Cases</a></li>
+            <li><a href="how-case-intel-works.html" class="hover:text-[color:var(--text)]">Case Intelligence Architecture</a></li>
+            <li><a href="api-platform.html" class="hover:text-[color:var(--text)]">API Documentation</a></li>
+          </ul>
+        </div>
       </div>
 
-      <h3 class="font-semibold text-slate-900 dark:text-white">
-        Learning Without Drift
-      </h3>
-
-      <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
-        System learning is governed, versioned, and policy-aware — avoiding silent behavioral drift.
-      </p>
-
-      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700">
-        <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          Product Principle
-        </p>
-        <p class="mt-2 text-sm text-slate-700 dark:text-slate-200">
-          Systems must evolve without violating institutional intent.
-        </p>
+      <div class="border-t hairline mt-14 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs muted">
+        <p>© 2026 ArthaShield. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-[color:var(--text)]">Privacy Policy</a>
+          <a href="#" class="hover:text-[color:var(--text)]">Terms of Service</a>
+        </div>
       </div>
     </div>
+  </footer>
 
-  </div>
-</section>
-
-
-<!-- ================= CTA ================= -->
-<section id="cta" class="mx-auto max-w-7xl px-6 py-6">
-  <div class="glass dark:glass-dark rounded-3xl p-10 text-center">
-    <h2 class="text-3xl font-semibold text-slate-900 dark:text-white">
-      Built for Compliance Teams
-    </h2>
-    <p class="mt-4 text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-      ArthaShield turns high-risk operational signals into explainable, auditable, and defensible intelligence — by design
-    </p>
-    <a href="arthashieldfeatures.html#contact"
-      class="inline-block mt-6 rounded-xl bg-blue-600 px-6 py-3 text-white font-medium hover:bg-blue-700">
-      Request Early Access
-    </a>
-  </div>
-</section>
-
-
-<footer class="bg-slate-900 text-slate-300">
-  <div class="max-w-7xl mx-auto px-6 py-16">
-    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-10">
-      <div>
-        <h4 class="text-m font-semibold text-white mb-4">Solutions</h4>
-        <ul class="space-y-2 text-m">
-          <li><a href="pdi-maintenance.html" class="hover:text-white">Complaint Intelligence</a></li>
-          <li><a href="pdi-maintenance.html" class="hover:text-white">AI Based KYC Risk Detection</a></li>
-          <li><a href="autopilot-assistant.html" class="hover:text-white">Regulatory Copilot</a></li>
-          <li><a href="#" class="hover:text-white">Dispute Resolution Engine</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-m font-semibold text-white mb-4">Flagship Offering</h4>
-        <ul class="space-y-2 text-m">
-          <li><a href="CaseIntelligence.html" class="hover:text-white">AI based Case Intelligence</a></li>
-          <li><a href="responsible-design.html" class="hover:text-white">Responsible Design Loop™ ♾️</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-m font-semibold text-white mb-4">Data Security</h4>
-        <ul class="space-y-2 text-m">
-          <li><a href="ai-security.html#llm-judge" class="hover:text-white">LLM-as-Judge</a></li>
-          <li><a href="ai-security.html#agentic-security" class="hover:text-white">Agentic Security</a></li>
-          <li><a href="#" class="hover:text-white">NIST AI RMF</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-m font-semibold text-white mb-4">Resources</h4>
-        <ul class="space-y-2 text-m">
-          <li><a href="knowledge-graph.html" class="hover:text-white">Knowledge Graph</a></li>
-          <li><a href="agentic-use-cases.html" class="hover:text-white">Agentic AI Use Cases</a></li>
-          <li><a href="arthashield-graph-js/index.html" class="hover:text-white">Intelligence Modeler</a></li>
-          <li><a href="how-case-intel-works.html" class="hover:text-white">Case Intelligence Architecture</a></li>
-          <li><a href="api-platform.html" class="hover:text-white">API Documentation</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="border-t border-slate-800 mt-14 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
-      <p>© 2026 ArthaShield. All rights reserved.</p>
-      <div class="flex space-x-6 mt-4 md:mt-0">
-        <a href="#" class="hover:text-white">Privacy Policy</a>
-        <a href="#" class="hover:text-white">Terms of Service</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-  <script>
-  (function(){
-    var mb=document.getElementById('menuButton'), mm=document.getElementById('mobileMenu');
-    if(mb&&mm){mb.addEventListener('click',function(){mm.classList.toggle('max-h-0');mm.classList.toggle('max-h-screen');});}
-    var mrb=document.getElementById('mobileResourcesBtn'), mrm=document.getElementById('mobileResourcesMenu'), mra=document.getElementById('mobileResourcesArrow');
-    if(mrb&&mrm){mrb.addEventListener('click',function(){mrm.classList.toggle('max-h-0');mrm.classList.toggle('max-h-96');if(mra)mra.classList.toggle('rotate-180');});}
-    var drb=document.getElementById('desktopResourcesBtn'), drm=document.getElementById('desktopResourcesMenu'), dra=document.getElementById('desktopResourcesArrow');
-    if(drb&&drm){drb.addEventListener('click',function(){drm.classList.toggle('max-h-0');drm.classList.toggle('max-h-96');if(dra)dra.classList.toggle('rotate-180');});}
-  })();
-  </script>
+<script src="js/site.js" defer></script>
 </body>
-
-<!-- Footer -->
-
-
 </html>
-	
