@@ -62,8 +62,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
+  <script src="js/relook-tailwind.js?v=1"></script>
   <link rel="stylesheet" href="css/arthashield.css?v=5"/>
-  <link rel="stylesheet" href="css/home.css?v=16"/>
+  <link rel="stylesheet" href="css/shell.css?v=1"/>
+  <link rel="stylesheet" href="css/home.css?v=17"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/relook.css?v=7"/>
+  <link rel="stylesheet" href="css/story.css?v=4"/>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
@@ -78,7 +83,7 @@
 
 </head>
 
-<body class="min-h-screen">
+<body class="relook home min-h-screen">
   <a href="#main" class="skip-link">Skip to content</a>
 
   <header class="sticky top-0 z-40">
@@ -131,9 +136,9 @@
               <span class="mt-1 block text-sm muted">Controlled AI Lifecycle — plan AI work, control AI agents, govern every action.</span>
             </a>
             <div class="mt-4 grid grid-cols-3 gap-2">
-              <a href="#cal" class="mega-link"><span class="font-semibold">Compass</span><span class="text-xs muted">Plan &amp; estimate</span><span class="mt-1 text-sm muted">Turn a business goal into a plan with effort, cost and timeline.</span></a>
-              <a href="#cal" class="mega-link"><span class="font-semibold">Anchor</span><span class="text-xs muted">Assign &amp; approve</span><span class="mt-1 text-sm muted">Clear limits for every agent and maker-checker sign-off.</span></a>
-              <a href="#cal" class="mega-link"><span class="font-semibold">Lighthouse</span><span class="text-xs muted">Monitor &amp; audit</span><span class="mt-1 text-sm muted">Alerts, AI spend and a full audit trail, with a kill switch.</span></a>
+              <a href="#cal" class="mega-link"><span class="font-semibold">Plan &amp; estimate</span><span class="mt-1 text-sm muted">Turn a business goal into a plan with effort, cost and timeline.</span></a>
+              <a href="#cal" class="mega-link"><span class="font-semibold">Assign &amp; approve</span><span class="mt-1 text-sm muted">Clear limits for every agent and maker-checker sign-off.</span></a>
+              <a href="#cal" class="mega-link"><span class="font-semibold">Monitor &amp; audit</span><span class="mt-1 text-sm muted">Alerts, AI spend and a full audit trail, with a kill switch.</span></a>
             </div>
           </div>
           <aside class="col-span-4 mega-side p-8">
@@ -293,7 +298,7 @@
           Turning Business Challenges into Intelligent Products and Decisions.
         </p>
         <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-          <a href="#platform" class="btn-primary">
+          <a href="#about" class="btn-primary">
             Explore Our Capabilities
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7M12 21V3"/></svg>
           </a>
@@ -302,262 +307,82 @@
       </div>
     </section>
 
-    <!-- Philosophy -->
-    <section id="about" class="bg-alt glow-top py-24 sm:py-28 scroll-mt-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto fade-up">
-          <p class="eyebrow">Our philosophy</p>
-          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">One discipline, end to end.</h2>
-          <p class="mt-5 text-lg muted">Enterprise AI, products and business design — all delivered through the same four stages.</p>
-        </div>
+    <!-- 01 Understand: who we work with -->
+    <section id="about" class="story stage-understand scroll-mt-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center fade-up">
+        <p class="chapter"><b>01</b> Understand</p>
+        <h2 class="headline">Built for <span class="accent-word">financial services.</span></h2>
+        <p class="story-lead">We start with the real business problem.</p>
+        <div class="sector-art" role="img" aria-label="City buildings labelled Banks, NBFC, Insurance and Fintech"></div>
+      </div>
+    </section>
 
-        <ol class="uda-track mt-16 fade-up" aria-label="Understand, Decide, Protect, Act">
-          <li class="uda-step">
-            <span class="uda-node" aria-hidden="true">01</span>
-            <h3 class="uda-word">Understand</h3>
-            <p class="mt-2 text-sm muted">Find the real business problem.</p>
+    <!-- 02 Decide: NEXUS business design -->
+    <section id="consulting" class="story stage-decide bg-alt scroll-mt-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center fade-up">
+        <p class="chapter"><b>02</b> Decide</p>
+        <h2 class="headline">Design the <span class="accent-word">right solution.</span></h2>
+        <p class="story-lead"><strong>NEXUS — Business Design &amp; Product Innovation.</strong> Consulting that takes you from an open question to a plan you can build.</p>
+        <ol class="story-steps">
+          <li>
+            <h3>Discover</h3>
+            <p>Get clarity on a problem you know you have.</p>
+            <span>Discovery &amp; Opportunity Report</span>
           </li>
-          <li class="uda-step">
-            <span class="uda-node" aria-hidden="true">02</span>
-            <h3 class="uda-word">Decide</h3>
-            <p class="mt-2 text-sm muted">Base decisions on connected evidence.</p>
+          <li>
+            <h3>Design</h3>
+            <p>Turn an opportunity into a product or solution.</p>
+            <span>Product &amp; Solution Blueprint</span>
           </li>
-          <li class="uda-step">
-            <span class="uda-node" aria-hidden="true">03</span>
-            <h3 class="uda-word">Protect</h3>
-            <p class="mt-2 text-sm muted">Put controls in place before AI goes live.</p>
-          </li>
-          <li class="uda-step">
-            <span class="uda-node" aria-hidden="true">04</span>
-            <h3 class="uda-word">Act</h3>
-            <p class="mt-2 text-sm muted">Run it with monitoring and an audit trail.</p>
+          <li>
+            <h3>Transform</h3>
+            <p>Move from strategy to implementation.</p>
+            <span>Transformation &amp; Execution Roadmap</span>
           </li>
         </ol>
+        <a href="get-started.html#nexus-packages" class="link-arrow story-more">Compare NEXUS packages <span aria-hidden="true">›</span></a>
       </div>
     </section>
 
-    <!-- Platform -->
-    <section id="platform" class="py-24 sm:py-28 scroll-mt-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto fade-up">
-          <p class="eyebrow">Platform</p>
-          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">Our platform.</h2>
-          <p class="mt-5 text-lg muted">Software for planning, controlling and governing enterprise AI.</p>
-        </div>
-
-      <div id="cal" class="kg-stage relative mt-14 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden text-white scroll-mt-24">
-        <div class="kg-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-
-        <!-- Arthi, the mascot: shared body and module colours, reused by the three module cards below -->
-        <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="arthiCompass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
-            <linearGradient id="arthiAnchor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
-            <linearGradient id="arthiLighthouse" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-            <linearGradient id="arthiBeamL" gradientUnits="userSpaceOnUse" x1="116" y1="0" x2="20" y2="0"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#e9d5ff" stop-opacity="0"/></linearGradient>
-            <linearGradient id="arthiBeamR" gradientUnits="userSpaceOnUse" x1="124" y1="0" x2="220" y2="0"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#e9d5ff" stop-opacity="0"/></linearGradient>
-            <g id="arthiBody">
-              <circle cx="46" cy="122" r="14"/>
-              <circle cx="194" cy="122" r="14"/>
-              <line x1="120" y1="48" x2="120" y2="26" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-              <rect x="50" y="48" width="140" height="150" rx="42"/>
-              <rect x="66" y="58" width="108" height="26" rx="13" fill="#ffffff" opacity="0.12"/>
-              <rect x="72" y="86" width="96" height="56" rx="28" fill="#0f172a"/>
-            </g>
-          </defs>
-        </svg>
-
-        <div class="relative px-5 pt-14 sm:px-12 sm:pt-16 text-center fade-up">
-          <div class="flex flex-wrap items-center justify-center gap-2"><span class="badge-gradient">Most popular</span><span class="status status-early">In testing</span></div>
-          <p class="cal-wordmark mt-8" aria-hidden="true">CAL</p>
-          <p class="mt-3 text-sm font-semibold uppercase tracking-[.2em] text-sky-300">Controlled AI Lifecycle</p>
-          <h2 id="cal-title" class="headline mt-6 text-3xl sm:text-5xl font-extrabold max-w-3xl mx-auto">
-            <span class="sr-only">CAL — Controlled AI Lifecycle. </span>Plan AI work. Control AI agents. <span class="text-gradient">Govern every action.</span>
-          </h2>
-        </div>
-
-        <div class="relative mx-auto max-w-5xl px-5 sm:px-8 mt-12 grid gap-4 md:grid-cols-3 fade-up">
-          <article class="cal-module m-compass">
-            <div class="cal-mascot">
-              <svg viewBox="0 0 240 270" class="arthi" role="img" aria-label="Arthi looking curious while planning with Compass">
-                <ellipse cx="120" cy="252" rx="60" ry="8" fill="#38bdf8" opacity="0.2"/>
-                <g class="arthi-float">
-                  <use href="#arthiBody" fill="url(#arthiCompass)"/>
-                  <circle cx="120" cy="17" r="8" fill="#7dd3fc"/>
-                  <g class="arthi-blink">
-                    <circle cx="104" cy="112" r="11" fill="#e0f2fe"/>
-                    <circle cx="136" cy="112" r="11" fill="#e0f2fe"/>
-                    <g class="arthi-glance">
-                      <circle cx="105" cy="112" r="4.5" fill="#0f172a"/>
-                      <circle cx="137" cy="112" r="4.5" fill="#0f172a"/>
-                    </g>
-                  </g>
-                  <path d="M94 97 Q103 94 112 97" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
-                  <path d="M128 95 Q137 88 146 94" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
-                  <ellipse cx="121" cy="131" rx="4.5" ry="4" fill="none" stroke="#7dd3fc" stroke-width="3"/>
-                  <circle cx="120" cy="173" r="19" fill="#ffffff" opacity="0.95"/>
-                  <g class="arthi-needle">
-                    <path d="M120 158 L125.5 173 L114.5 173 Z" fill="#2563eb"/>
-                    <path d="M120 188 L125.5 173 L114.5 173 Z" fill="#94a3b8"/>
-                  </g>
-                  <circle cx="120" cy="173" r="2.5" fill="#0f172a"/>
-                </g>
-              </svg>
-              <p class="arthi-say">Hmm, let's map this out.</p>
+    <!-- 03 Protect: CAL -->
+    <section id="platform" class="story stage-protect scroll-mt-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center fade-up">
+        <p class="chapter"><b>03</b> Protect</p>
+        <h2 id="cal-title" class="headline">Put AI <span class="accent-word">under control.</span></h2>
+        <div id="cal" class="kg-stage story-cal relative overflow-hidden text-white scroll-mt-24">
+          <div class="kg-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+          <div class="relative">
+            <div class="flex flex-wrap items-center justify-center gap-2"><span class="badge-gradient">Most popular</span><span class="status status-early">In testing</span></div>
+            <p class="cal-wordmark" aria-hidden="true">CAL</p>
+            <p class="text-sm font-semibold uppercase tracking-[.2em] text-sky-300"><span class="sr-only">CAL — </span>Controlled AI Lifecycle</p>
+            <p class="story-cal-line">Plan AI work. Control AI agents. <span class="text-gradient">Govern every action.</span></p>
+            <ul class="story-chips">
+              <li>Plan &amp; estimate</li>
+              <li>Assign &amp; approve</li>
+              <li>Monitor &amp; audit</li>
+            </ul>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5 mt-9">
+              <a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="btn-primary">Explore CAL <span aria-hidden="true">↗</span></a>
+              <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline underline-offset-4">Estimate your AI project — free <span aria-hidden="true">↗</span></a>
             </div>
-            <p class="cal-role mt-5">Plan &amp; estimate</p>
-            <h3 class="mt-3">Compass</h3>
-            <p class="mt-2 text-sm text-white/65 leading-relaxed">Turns a plain-language business goal into a project plan with an effort, cost and timeline estimate.</p>
-          </article>
-          <article class="cal-module m-anchor">
-            <div class="cal-mascot">
-              <svg viewBox="0 0 240 270" class="arthi" role="img" aria-label="Arthi looking calm and steady while approving work with Anchor">
-                <ellipse cx="120" cy="252" rx="64" ry="9" fill="#818cf8" opacity="0.22"/>
-                <g class="arthi-breathe">
-                  <use href="#arthiBody" fill="url(#arthiAnchor)"/>
-                  <circle cx="120" cy="17" r="8" fill="#a5b4fc"/>
-                  <path d="M95 114 Q104 104 113 114" stroke="#e0e7ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                  <path d="M127 114 Q136 104 145 114" stroke="#e0e7ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-                  <path d="M106 126 Q120 139 134 126" stroke="#a5b4fc" stroke-width="4" fill="none" stroke-linecap="round"/>
-                  <circle cx="88" cy="124" r="5" fill="#f472b6" opacity="0.35"/>
-                  <circle cx="152" cy="124" r="5" fill="#f472b6" opacity="0.35"/>
-                  <circle cx="120" cy="173" r="19" fill="#ffffff" opacity="0.95"/>
-                  <g fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="120" cy="162" r="3.5"/>
-                    <path d="M120 166 V186"/>
-                    <path d="M113 171 H127"/>
-                    <path d="M109 178 Q111 187 120 187 Q129 187 131 178"/>
-                  </g>
-                </g>
-              </svg>
-              <p class="arthi-say">Approved. Holding steady.</p>
-            </div>
-            <p class="cal-role mt-5">Assign &amp; approve</p>
-            <h3 class="mt-3">Anchor</h3>
-            <p class="mt-2 text-sm text-white/65 leading-relaxed">Assigns work to people, AI agents or workflows, with clear limits and maker-checker sign-off for high-risk tasks.</p>
-          </article>
-          <article class="cal-module m-lighthouse">
-            <div class="cal-mascot">
-              <svg viewBox="0 0 240 270" class="arthi" role="img" aria-label="Arthi looking alert while watching every agent with Lighthouse">
-                <ellipse cx="120" cy="252" rx="60" ry="8" fill="#c084fc" opacity="0.2"/>
-                <g class="arthi-float">
-                  <polygon class="arthi-beam" points="114,17 20,-6 20,40" fill="url(#arthiBeamL)"/>
-                  <polygon class="arthi-beam arthi-beam-late" points="126,17 220,-6 220,40" fill="url(#arthiBeamR)"/>
-                  <use href="#arthiBody" fill="url(#arthiLighthouse)"/>
-                  <circle class="arthi-halo" cx="120" cy="17" r="15" fill="#c4b5fd" opacity="0.35"/>
-                  <circle cx="120" cy="17" r="8" fill="#faf5ff"/>
-                  <path d="M93 96 L112 99" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M128 99 L147 96" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round"/>
-                  <g class="arthi-blink">
-                    <circle cx="104" cy="113" r="12" fill="#f5f3ff"/>
-                    <circle cx="136" cy="113" r="12" fill="#f5f3ff"/>
-                    <g class="arthi-scan">
-                      <circle cx="104" cy="113" r="4" fill="#0f172a"/>
-                      <circle cx="136" cy="113" r="4" fill="#0f172a"/>
-                    </g>
-                  </g>
-                  <path d="M111 131 H129" stroke="#d8b4fe" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M120 155 l18 7 v11 c0 12 -9 19 -18 24 c-9 -5 -18 -12 -18 -24 v-11 z" fill="#ffffff" opacity="0.95"/>
-                  <path d="M112 175 l6 6 l11 -12" stroke="#7c3aed" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-              </svg>
-              <p class="arthi-say">Eyes on every agent.</p>
-            </div>
-            <p class="cal-role mt-5">Monitor &amp; audit</p>
-            <h3 class="mt-3">Lighthouse</h3>
-            <p class="mt-2 text-sm text-white/65 leading-relaxed">Tracks every AI agent in one dashboard — alerts, AI spend and a full audit trail, plus a kill switch.</p>
-          </article>
+          </div>
         </div>
-
-        <div class="relative flex flex-col sm:flex-row items-center justify-center gap-5 px-5 pt-10 pb-14 sm:pb-16">
-          <a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="btn-primary">Explore CAL <span aria-hidden="true">↗</span></a>
-          <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline underline-offset-4">Estimate your AI project — free <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
       </div>
     </section>
 
-    <!-- Solutions -->
-    <section id="solutions" class="bg-alt glow-top py-24 sm:py-28 scroll-mt-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto fade-up">
-          <p class="eyebrow">Solutions</p>
-          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">Built for financial services.</h2>
-          <p class="mt-5 text-lg muted">Capabilities we configure and deliver with each institution.</p>
-        </div>
-
-        <div class="mt-14 grid gap-5 md:grid-cols-2 max-w-4xl mx-auto">
-          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-decide fade-up">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl font-bold tracking-tight">Connected Financial Data</h3>
-              <span class="status status-demo">Demo</span>
-            </div>
-            <p class="mt-3 text-sm muted leading-relaxed">A knowledge graph that connects customers, transactions, risks and regulations, so decisions rest on the full picture.</p>
-            <a href="knowledge-graph.html" class="link-arrow mt-auto pt-6 text-sm">Knowledge Graph <span aria-hidden="true">›</span></a>
-          </article>
-
-          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-act fade-up">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl font-bold tracking-tight">Case Triage</h3>
-              <span class="status status-early">Early access</span>
-            </div>
-            <p class="mt-3 text-sm muted leading-relaxed">Classify, prioritise and de-duplicate complaints and cases, with an audit trail at every step.</p>
-            <a href="CaseIntelligence.html" class="link-arrow mt-auto pt-6 text-sm">Case Triage <span aria-hidden="true">›</span></a>
-          </article>
-
-          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-protect fade-up">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl font-bold tracking-tight">RBI AI Guidance</h3>
-              <span class="status status-live">Advisory</span>
-            </div>
-            <p class="mt-3 text-sm muted leading-relaxed">Prepare for RBI's AI expectations: the FREE-AI recommendations and draft model risk guidance, from model inventory to board oversight.</p>
-            <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="link-arrow mt-auto pt-6 text-sm">Request a readiness review <span aria-hidden="true">›</span></a>
-          </article>
-
-          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-understand fade-up">
-            <div class="flex items-start justify-between gap-3">
-              <h3 class="text-xl font-bold tracking-tight">DPDP Solutions</h3>
-              <span class="status status-live">Advisory</span>
-            </div>
-            <p class="mt-3 text-sm muted leading-relaxed">Readiness for the Digital Personal Data Protection Act: data discovery, consent and notices, rights requests, retention and breach response.</p>
-            <a href="get-started.html#dpdp" class="link-arrow mt-auto pt-6 text-sm">See DPDP services <span aria-hidden="true">›</span></a>
-          </article>
-        </div>
-
-        <p class="mt-8 text-center text-xs muted fade-up">Demo: working prototype. Early access: being built with a limited set of institutions. Advisory: delivered as a consulting engagement.</p>
-        <p class="mt-2 text-center text-xs muted max-w-3xl mx-auto fade-up">RBI's FREE-AI report sets out recommendations, and its June 2026 model risk guidance was issued as a draft. ArthaShield is not affiliated with the RBI, and this is not legal advice.</p>
-      </div>
-    </section>
-
-    <!-- Consulting -->
-    <section id="consulting" class="py-24 sm:py-28 scroll-mt-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto fade-up">
-          <p class="eyebrow">Consulting</p>
-          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">Find the right opportunity. Then build it properly.</h2>
-        </div>
-
-        <div class="mt-14 grid gap-10 md:grid-cols-3">
-          <div class="rule-top tint-understand fade-up">
-            <p class="text-xs font-semibold uppercase tracking-[.14em] tinted">Understand</p>
-            <h3 class="mt-2 text-xl font-bold tracking-tight">Business Design &amp; Product Strategy</h3>
-            <p class="mt-3 text-sm muted leading-relaxed">Business design, product discovery, strategy and roadmaps, and innovation workshops.</p>
-          </div>
-          <div class="rule-top tint-decide fade-up">
-            <p class="text-xs font-semibold uppercase tracking-[.14em] tinted">Decide · Protect</p>
-            <h3 class="mt-2 text-xl font-bold tracking-tight">AI &amp; Technology Advisory</h3>
-            <p class="mt-3 text-sm muted leading-relaxed">Enterprise AI strategy, readiness assessments, architecture and responsible AI governance.</p>
-          </div>
-          <div class="rule-top tint-act fade-up">
-            <p class="text-xs font-semibold uppercase tracking-[.14em] tinted">Act</p>
-            <h3 class="mt-2 text-xl font-bold tracking-tight">Transformation &amp; Implementation</h3>
-            <p class="mt-3 text-sm muted leading-relaxed">Proofs of concept, AI implementation, workflow automation and solution architecture.</p>
-          </div>
-        </div>
-
-        <div class="mt-12 text-center fade-up">
-          <a href="#contact" class="link-arrow">Discuss an engagement <span aria-hidden="true">›</span></a>
-        </div>
+    <!-- 04 Act: solutions -->
+    <section id="solutions" class="story stage-act bg-alt scroll-mt-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 text-center fade-up">
+        <p class="chapter"><b>04</b> Act</p>
+        <h2 class="headline">Start <span class="accent-word">where you are.</span></h2>
+        <p class="story-lead">Capabilities we configure and deliver with each institution.</p>
+        <ul class="story-list">
+          <li><a href="knowledge-graph.html"><h3>Connected Financial Data</h3><span class="status status-demo">Demo</span><p>Relationships between customers, transactions and risks.</p></a></li>
+          <li><a href="CaseIntelligence.html"><h3>Case Triage</h3><span class="status status-early">Early access</span><p>Classification, prioritisation and duplicate detection for cases.</p></a></li>
+          <li><a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai"><h3>RBI AI Guidance</h3><span class="status status-live">Advisory</span><p>Prepare for RBI's AI recommendations and draft model risk guidance.</p></a></li>
+          <li><a href="get-started.html#dpdp"><h3>DPDP Solutions</h3><span class="status status-live">Advisory</span><p>Readiness for the Digital Personal Data Protection Act, 2023.</p></a></li>
+        </ul>
+        <p class="story-note">Demo: working prototype. Early access: being built with a limited set of institutions. Advisory: delivered as a consulting engagement. RBI's FREE-AI report sets out recommendations, and its June 2026 model risk guidance was issued as a draft. ArthaShield is not affiliated with the RBI, and this is not legal advice.</p>
       </div>
     </section>
 
@@ -597,6 +422,10 @@
     </section>
 
   </main>
+
+  <div class="footer-art" aria-hidden="true">
+    <svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V44C1380 70 1320 72 1260 52S1140 22 1080 46S960 88 900 64S780 24 720 44S600 90 540 70S420 26 360 46S240 90 180 66S60 36 0 58Z"/></svg>
+  </div>
 
   <footer class="bg-alt border-t hairline">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">

@@ -1,0 +1,10 @@
+/* Robot footer artwork for the older pages that do not load relook.css */
+footer.has-robots { background: linear-gradient(180deg, #2a1266, #14092e) !important; overflow: hidden; }
+footer .footer-robots { width: 100%; aspect-ratio: 1440 / 420; min-height: 210px; max-height: 440px; background: #2a1266 url("../images/footer-robots-night.svg") center bottom / auto 100% no-repeat; }
+@media (max-width: 640px) {
+  footer .footer-robots { aspect-ratio: auto; height: 240px; background-image: url("../images/footer-robots-night-phone.svg"); }
+}
+
+/* SCFShieldArchitecture centres its content with flexbox; the footer goes underneath at full width */
+body.has-stacked-footer { flex-direction: column; overflow-y: auto; }
+body.has-stacked-footer > footer { align-self: stretch; margin-top: 3rem; }

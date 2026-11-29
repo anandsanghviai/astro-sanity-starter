@@ -20,6 +20,7 @@
     .risk-low { border-left: 4px solid #10b981; }
     .bubble { display: inline-block; }
   </style>
+  <link rel="stylesheet" href="css/footer-robots.css?v=2"/>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
 
@@ -175,16 +176,29 @@
     document.getElementById('trigger-detail').classList.add('hidden');
   }
 
+  function addBubble(output, text, tone){
+    const row = document.createElement('div');
+    const bubble = document.createElement('div');
+    bubble.className = "bubble px-4 py-2 rounded-lg text-slate-900 dark:text-slate-100 " + tone;
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    output.appendChild(row);
+  }
+
   function sendChat(){
     const input = document.getElementById('chat-input');
     const output = document.getElementById('chat-output');
-    if(input.value.trim()==="") return;
-    const userMsg = `<div class="bubble glass px-4 py-2 rounded-lg bg-blue-100 dark:bg-blue-800 text-slate-900 dark:text-slate-100">You: ${input.value}</div>`;
-    output.innerHTML += userMsg;
+    const question = input.value.trim();
+    if(question==="") return;
+    addBubble(output, "You: " + question, "bg-blue-100 dark:bg-blue-800");
     // Simulate AI response
-    const aiMsg = `<div class="bubble glass px-4
+    addBubble(output, "Co-Pilot (simulated reply): select an alert above to see its recommended steps and references.", "bg-slate-200 dark:bg-slate-800");
+    input.value = "";
+  }
+</script>
 
-<footer class="bg-slate-900 text-slate-300">
+<footer class="has-robots bg-slate-900 text-slate-300">
+  <div class="footer-robots" aria-hidden="true"></div>
   <div class="max-w-7xl mx-auto px-6 py-16">
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-10">
       <div>
@@ -242,3 +256,5 @@
     if(drb&&drm){drb.addEventListener('click',function(){drm.classList.toggle('max-h-0');drm.classList.toggle('max-h-96');if(dra)dra.classList.toggle('rotate-180');});}
   })();
   </script>
+</body>
+</html>

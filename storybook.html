@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
+  <script src="js/relook-tailwind.js?v=1"></script>
   <link rel="stylesheet" href="css/arthashield.css?v=5"/>
   <style>
     /* Storybook chrome only (sb-*). Components themselves come from css/arthashield.css, never from here. */
@@ -57,9 +58,11 @@
     .sb-swatch-chip { height: 4.5rem; border-bottom: 1px solid var(--line); }
     .sb-demo-box { border: 1px dashed var(--line); border-radius: 1rem; padding: 1.25rem; }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/relook.css?v=7"/>
 </head>
 
-<body class="min-h-screen">
+<body class="relook min-h-screen">
 
   <header class="sticky top-0 z-40">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -291,6 +294,8 @@
           <div class="sb-preview is-flush"></div>
           <details class="sb-code"><summary>Code</summary><button type="button" class="sb-copy">Copy</button><pre><code></code></pre></details>
           <template>
+  <div class="footer-art" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V44C1380 70 1320 72 1260 52S1140 22 1080 46S960 88 900 64S780 24 720 44S600 90 540 70S420 26 360 46S240 90 180 66S60 36 0 58Z"/></svg></div>
+
 <footer class="bg-alt border-t hairline">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
     <a href="knowledge-graph.html" class="group mb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl kg-stage px-6 py-5 text-white">

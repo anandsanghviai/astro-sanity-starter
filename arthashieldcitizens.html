@@ -6,6 +6,7 @@
   <title>Arthasheild AI - Complaint Analysis</title>
   <meta name="description" content="Modern AI platform for BFSI: risk, fraud, KYC, complaints, and agentic workflows with transparent, compliant UX."/>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/relook-tailwind.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,8 +24,10 @@
     .shimmer::after{content:""; position:absolute; inset:-120% -120% auto auto; width:60%; transform: rotate(20deg); height:300%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%); animation: shine 8s linear infinite}
     @keyframes shine{0%{left:-150%}100%{left:150%}}
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/relook.css?v=7"/>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<body class="relook relook-legacy relook-auto bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
   <!-- Gradient background blobs -->
   <div class="pointer-events-none fixed inset-0 -z-10">
     <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full blur-3xl opacity-25 animate-float"
@@ -502,6 +505,8 @@
 		  filePreview.classList.remove("hidden");
 		});
   </script>
+
+  <div class="footer-art" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V44C1380 70 1320 72 1260 52S1140 22 1080 46S960 88 900 64S780 24 720 44S600 90 540 70S420 26 360 46S240 90 180 66S60 36 0 58Z"/></svg></div>
 
 <footer class="bg-slate-900 text-slate-300">
   <div class="max-w-7xl mx-auto px-6 py-16">
