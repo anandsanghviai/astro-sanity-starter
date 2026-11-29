@@ -86,12 +86,10 @@
 .site-shell.standalone .hairline, .site-shell.standalone.hairline { border-color: var(--line); }
 .site-shell.standalone .link-arrow { display: inline-flex; align-items: center; gap: .25rem; font-weight: 500; color: var(--accent); }
 .site-shell.standalone .theme-toggle { display: none; }
-@media (prefers-color-scheme: dark) {
-  .site-shell.standalone {
+.dark .site-shell.standalone {
     --bg: #000000; --bg-alt: #0a0a0c; --surface: #111114; --text: #f5f5f7; --muted: #a1a1a6;
     --line: rgba(255, 255, 255, .1); --accent: #60a5fa; --line-strong: rgba(255, 255, 255, .2);
     --c-understand: #ffffff; --c-decide: #38bdf8; --c-protect: #818cf8; --c-act: #a78bfa;
-  }
-  .site-shell.standalone .glass { background: rgba(22, 22, 26, .72); }
-  .site-shell.standalone .mega-link:hover { background: rgba(255, 255, 255, .05); }
 }
+.dark .site-shell.standalone .glass { background: rgba(22, 22, 26, .72); }
+.dark .site-shell.standalone .mega-link:hover { background: rgba(255, 255, 255, .05); }

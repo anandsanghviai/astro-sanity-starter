@@ -6,6 +6,7 @@
   <title>ArthaShield Academy | AI Compliance Pre-Deployment Checks</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/relook-tailwind.js?v=1"></script>
+  <script>tailwind.config = { ...tailwind.config, darkMode: 'class' };</script>
   <style>
     body { font-family: 'Inter', sans-serif; transition: background 0.5s, color 0.5s; }
     .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); }
@@ -18,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/relook.css?v=7"/>
+  <link rel="stylesheet" href="css/relook.css?v=8"/>
 </head>
-<body class="relook relook-legacy relook-auto bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 text-slate-800 dark:text-slate-200 min-h-screen">
+<body class="relook relook-legacy bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 text-slate-800 dark:text-slate-200 min-h-screen">
 
   <!-- HEADER -->
   <header class="sticky top-0 z-40">
@@ -243,7 +244,6 @@
     topics.forEach(btn => btn.addEventListener("click", () => handleInput(btn.textContent)));
 
     // Theme toggle
-    document.documentElement.classList.add('dark');
 
     document.getElementById("themeToggle").addEventListener("click", () => {
       document.documentElement.classList.toggle("dark");

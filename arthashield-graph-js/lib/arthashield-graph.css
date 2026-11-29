@@ -89,17 +89,15 @@
 .asg-wrap.connect .asg-node:hover { border-color: #2563eb; }
 .asg-wrap.connect { cursor: crosshair; }
 
-@media (prefers-color-scheme: dark) {
-  .asg-wrap {
+.dark .asg-wrap {
     background-color: #0f172a;
     background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.22) 1px, transparent 0);
-  }
-  .asg-node {
+}
+.dark .asg-node {
     background: #1e293b;
     border-color: #334155;
     color: #e2e8f0;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  }
-  .asg-edge { stroke: #64748b; }
-  .asg-edge.dashed { stroke: #475569; }
 }
+.dark .asg-edge { stroke: #64748b; }
+.dark .asg-edge.dashed { stroke: #475569; }

@@ -92,10 +92,4 @@
     });
   });
 
-  // Follow OS changes only until the visitor has picked a theme themselves
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (err) {}
-    if (!saved) document.documentElement.classList.toggle('dark', e.matches);
-  });
 })();

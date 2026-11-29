@@ -1,6 +1,6 @@
 /* Site visual layer for every page with class "relook" on <body>: warm paper / deep ink themes,
    light display type, robot footer artwork and violet footer. Loaded last; changes appearance only.
-   body.home = homepage, body.relook-legacy = older light pages, body.relook-auto = follows the device theme. */
+   body.home = homepage, body.relook-legacy = older light pages. Light is the default; dark applies with the dark class. */
 :root {
   --bg: #f4efe6; --bg-alt: #ede7da; --surface: #fffcf6; --text: #17142b; --muted: #5c5773;
   --line: rgba(23, 20, 43, .11); --line-strong: rgba(23, 20, 43, .22); --accent: #6d28d9;
@@ -90,14 +90,14 @@ body.relook .rule-top::before {
 
 /* Footer: three robots by the river (sunset or night) flowing into a violet footer */
 body.relook .footer-art { position: relative; height: clamp(260px, 32vw, 440px); background: #7c3aed url("../images/footer-robots-day.svg") center bottom / auto 100% no-repeat; }
-.dark body.relook:not(.relook-legacy) .footer-art { background: #2a1266 url("../images/footer-robots-night.svg") center bottom / auto 100% no-repeat; }
+.dark body.relook .footer-art { background: #2a1266 url("../images/footer-robots-night.svg") center bottom / auto 100% no-repeat; }
 body.relook .footer-art .wave { fill: var(--bg); }
 body.relook footer, body.relook footer.site-shell.standalone {
   --text: #ffffff; --muted: rgba(255, 255, 255, .76); --line: rgba(255, 255, 255, .2);
   --c-understand: #ffffff; --c-decide: #bae6fd; --c-protect: #c7d2fe; --c-act: #e9d5ff;
   border-top: 0; color: var(--text); background: linear-gradient(180deg, #5b21b6, #3b0a7a);
 }
-.dark body.relook:not(.relook-legacy) footer, .dark body.relook:not(.relook-legacy) footer.site-shell.standalone { background: linear-gradient(180deg, #2a1266, #14092e); }
+.dark body.relook footer, .dark body.relook footer.site-shell.standalone { background: linear-gradient(180deg, #2a1266, #14092e); }
 
 body.relook .footer-art.on-alt .wave { fill: var(--bg-alt); }
 
@@ -105,30 +105,18 @@ body.relook .footer-art.on-alt .wave { fill: var(--bg-alt); }
 body.relook .tab-active, body.relook .seg-btn.active { background: linear-gradient(120deg, #6d28d9, #4f46e5); box-shadow: 0 10px 15px -3px rgba(109, 40, 217, .3); }
 
 /* Older pages: paper background, cream cards; colours come from js/relook-tailwind.js */
-body.relook-legacy { background-color: #f4efe6; background-image: none; }
-body.relook-legacy .bg-white { background-color: #fffcf6; }
-body.relook-legacy .footer-art .wave { fill: #f4efe6; }
+html:not(.dark) body.relook-legacy { background-color: #f4efe6; background-image: none; }
+html:not(.dark) body.relook-legacy .bg-white { background-color: #fffcf6; }
+html:not(.dark) body.relook-legacy .footer-art .wave { fill: #f4efe6; }
 body.relook .site-shell.standalone {
   --bg: #f4efe6; --bg-alt: #ede7da; --surface: #fffcf6; --text: #17142b; --muted: #5c5773;
   --line: rgba(23, 20, 43, .11); --accent: #6d28d9; font-family: 'DM Sans', system-ui, sans-serif;
 }
 body.relook footer.site-shell.standalone { --text: #ffffff; --muted: rgba(255, 255, 255, .76); --line: rgba(255, 255, 255, .2); }
-@media (prefers-color-scheme: dark) {
-  body.relook-auto { background-color: #0f0b1f; }
-  body.relook-auto .footer-art .wave { fill: #0f0b1f; }
-  body.relook-auto .footer-art { background: #2a1266 url("../images/footer-robots-night.svg") center bottom / auto 100% no-repeat; }
-  body.relook-auto footer, body.relook-auto footer.site-shell.standalone { background: linear-gradient(180deg, #2a1266, #14092e); }
-  body.relook-auto header.site-shell.standalone { --bg: #0f0b1f; --bg-alt: #151028; --surface: #1b1534; --text: #f4f0ff; --muted: #ada6c9; --line: rgba(255, 255, 255, .1); --accent: #b9a0ff; }
-}
-
 @media (max-width: 640px) {
   body.relook .footer-art { height: 270px; background-image: url("../images/footer-robots-day-phone.svg"); }
-  .dark body.relook:not(.relook-legacy) .footer-art { background-image: url("../images/footer-robots-night-phone.svg"); }
+  .dark body.relook .footer-art { background-image: url("../images/footer-robots-night-phone.svg"); }
 }
-@media (max-width: 640px) and (prefers-color-scheme: dark) {
-  body.relook-auto .footer-art { background-image: url("../images/footer-robots-night-phone.svg"); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   body.home #solutions article { transition: none; }
 }

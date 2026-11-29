@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Shaping What's Next — Top 10 Agentic AI Use Cases | ArthaShield</title>
   <meta name="description" content="The Top 10 agentic AI use cases for RRBs, UCBs, NBFCs and Fintechs — where autonomous, human-approved agents create the most value, grounded in ArthaShield's Challenge → Insight → Action model."/>
-  <meta name="color-scheme" content="light dark"/>
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"/>
+  <meta name="color-scheme" content="light"/>
+  <meta name="theme-color" content="#ffffff"/>
   <!-- Runs before paint so a saved night-mode choice never flashes white -->
   <script>
     (function () {
       var root = document.documentElement;
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var isDark = saved ? saved === 'dark' : true;
+      var isDark = saved === 'dark';
       root.classList.toggle('dark', isDark);
       root.classList.add('js');
     })();
@@ -26,7 +25,7 @@
   <script>tailwind.config = { darkMode: 'class' };</script>
   <script src="js/relook-tailwind.js?v=1"></script>
   <link rel="stylesheet" href="css/arthashield.css?v=5"/>
-  <link rel="stylesheet" href="css/shell.css?v=1"/>
+  <link rel="stylesheet" href="css/shell.css?v=2"/>
   <style>
     /* Filter chips: same shape as .choice but compact and pill-shaped, since these toggle a live filter, not a form answer */
     .seg-btn {
@@ -40,7 +39,7 @@
     .filter-bar { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/relook.css?v=7"/>
+  <link rel="stylesheet" href="css/relook.css?v=8"/>
 </head>
 
 <body class="relook min-h-screen">
@@ -422,6 +421,6 @@
   });
   render('all');
 </script>
-<script src="js/site.js?v=4" defer></script>
+<script src="js/site.js?v=5" defer></script>
 </body>
 </html>

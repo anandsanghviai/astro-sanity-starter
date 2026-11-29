@@ -6,6 +6,7 @@
   <title>ArthaShield API Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/relook-tailwind.js?v=1"></script>
+  <script>tailwind.config = { ...tailwind.config, darkMode: 'class' };</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,11 +21,11 @@
     .mask { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace }
     .kbd { border:1px solid rgba(100,116,139,.35); border-radius:.375rem; padding:.125rem .375rem; font-size:.75rem }
   </style>
-  <link rel="stylesheet" href="css/shell.css?v=1"/>
+  <link rel="stylesheet" href="css/shell.css?v=2"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/relook.css?v=7"/>
+  <link rel="stylesheet" href="css/relook.css?v=8"/>
 </head>
-<body class="relook relook-legacy relook-auto bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<body class="relook relook-legacy bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
   <!-- top gradient blobs (subtle) -->
   <div class="pointer-events-none fixed inset-0 -z-10">
     <div class="absolute -top-24 -left-24 h-80 w-80 rounded-full blur-3xl opacity-20"
@@ -554,6 +555,6 @@
     </div>
   </footer>
 
-<script src="js/site.js?v=4" defer></script>
+<script src="js/site.js?v=5" defer></script>
 </body>
 </html>
