@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Get Started — NEXUS and CAL | ArthaShield</title>
+  <meta name="description" content="Tell us what you want to achieve and we'll recommend a NEXUS business design engagement or a CAL subscription, and explain why."/>
+  <link rel="canonical" href="https://arthashield.org/get-started.html"/>
+  <link rel="icon" type="image/webp" href="artha_shield_logo.webp"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"/>
+
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="ArthaShield"/>
+  <meta property="og:url" content="https://arthashield.org/get-started.html"/>
+  <meta property="og:title" content="Get Started with ArthaShield — NEXUS and CAL"/>
+  <meta property="og:description" content="Find the right NEXUS engagement or CAL subscription for your organisation."/>
+  <meta property="og:image" content="https://arthashield.org/artha_shield_logo.webp"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Get Started with ArthaShield — NEXUS and CAL"/>
+  <meta name="twitter:description" content="Find the right NEXUS engagement or CAL subscription for your organisation."/>
+
+  <!-- Runs before paint so a saved night-mode choice never flashes white -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var isDark = saved ? saved === 'dark' : true;
+      root.classList.toggle('dark', isDark);
+      root.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="css/arthashield.css?v=5"/>
+  <link rel="stylesheet" href="css/home.css?v=16"/>
+
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8L28KXK8PM');
+</script>
+<script async defer src="https://beampipe.io/js/tracker.js" data-beampipe-domain="arthashield.org"></script>
+
+</head>
+
+<body class="min-h-screen">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mt-3 flex items-center justify-between rounded-2xl px-3 py-2 glass">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+          <img loading="eager" decoding="async" src="artha_shield_logo.webp" alt="" width="36" height="36" class="h-9 w-9 rounded-xl bg-white object-contain"/>
+          <span>ArthaShield</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-sm muted">
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaPlatform">Platform <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaSolutions">Solutions <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaConsulting">Consulting <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <a href="get-started.html" aria-current="page" class="nav-item">Get Started</a>
+        </nav>
+
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" class="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full muted hover:bg-black/5 dark:hover:bg-white/10" aria-label="Toggle night mode" title="Toggle night mode">
+            <svg class="icon-moon w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <svg class="icon-sun w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke-width="2"/>
+              <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+          </button>
+          <a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="cal-glow cal-pill">Explore CAL<span class="sr-only"> (opens in a new tab)</span></a>
+          <button id="menuButton" type="button" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-width mega menus (desktop) -->
+    <div id="megaPlatform" class="mega hidden lg:block" role="region" aria-label="Platform">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8">
+            <p class="mega-label">Platform</p>
+            <a href="index.html#cal" class="mega-feature mt-4">
+              <span class="flex flex-wrap items-center gap-2">
+                <span class="text-2xl font-extrabold tracking-tight">CAL</span>
+                <span class="badge-gradient">Most popular</span>
+                <span class="status status-early">In testing</span>
+              </span>
+              <span class="mt-1 block text-sm muted">Controlled AI Lifecycle — plan AI work, control AI agents, govern every action.</span>
+            </a>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <a href="index.html#cal" class="mega-link"><span class="font-semibold">Compass</span><span class="text-xs muted">Plan &amp; estimate</span><span class="mt-1 text-sm muted">Turn a business goal into a plan with effort, cost and timeline.</span></a>
+              <a href="index.html#cal" class="mega-link"><span class="font-semibold">Anchor</span><span class="text-xs muted">Assign &amp; approve</span><span class="mt-1 text-sm muted">Clear limits for every agent and maker-checker sign-off.</span></a>
+              <a href="index.html#cal" class="mega-link"><span class="font-semibold">Lighthouse</span><span class="text-xs muted">Monitor &amp; audit</span><span class="mt-1 text-sm muted">Alerts, AI spend and a full audit trail, with a kill switch.</span></a>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">Trending</p>
+            <a href="https://cal.arthashield.org/register" target="_blank" rel="noopener" class="mega-promo mt-4">
+              <span class="font-semibold">Free demo workspace <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">Explore CAL with demo bank data. Your account stays in your browser.</span>
+            </a>
+            <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="mega-promo mt-3">
+              <span class="font-semibold">AI project estimator <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">Timeline, budget and delivery risk in about two minutes. Free, no sign-up.</span>
+            </a>
+            <a href="https://cal.arthashield.org/tco" target="_blank" rel="noopener" class="mega-promo mt-3">
+              <span class="font-semibold">Delivery &amp; TCO Engine <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">First-year TCO, roadmap and risk for your programme.</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="megaSolutions" class="mega hidden lg:block" role="region" aria-label="Solutions">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8 grid grid-cols-2 gap-8">
+            <div>
+              <p class="font-semibold">Connected Financial Data</p>
+              <span class="status status-demo mt-2">Demo</span>
+              <p class="mt-3 text-sm muted">Relationships between customers, transactions and risks.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="knowledge-graph.html" class="mega-link">Knowledge Graph</a>
+                <a href="arthashield-graph-js/index.html" class="mega-link">Graph Modeler</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">Case Triage</p>
+              <span class="status status-early mt-2">Early access</span>
+              <p class="mt-3 text-sm muted">Classification, prioritisation and duplicate detection for cases.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="CaseIntelligence.html" class="mega-link">Overview</a>
+                <a href="how-case-intel-works.html" class="mega-link">How it works</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">RBI AI Guidance</p>
+              <span class="status status-live mt-2">Advisory</span>
+              <p class="mt-3 text-sm muted">Prepare for RBI's AI recommendations and draft model risk guidance.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="mega-link">Request a readiness review</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">DPDP Solutions</p>
+              <span class="status status-live mt-2">Advisory</span>
+              <p class="mt-3 text-sm muted">Readiness for the Digital Personal Data Protection Act, 2023.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="get-started.html#dpdp" class="mega-link">DPDP services</a>
+              </div>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">See it in action</p>
+            <a href="autopilot-assistant.html" class="mega-promo mt-4">
+              <span class="font-semibold">Regulatory Copilot</span>
+              <span class="text-sm muted">Map RBI, DPDP and compliance frameworks to your workflows. Simulated demo.</span>
+            </a>
+            <p class="mega-label mt-7">Integrations</p>
+            <a href="integration-agent.html" class="mega-promo mt-4">
+              <span class="font-semibold">Integration Agent</span>
+              <span class="text-sm muted">CRM, core banking, email, APIs, chatbots and analytics.</span>
+            </a>
+            <a href="api-platform.html" class="link-arrow mt-5 text-sm">API Platform <span aria-hidden="true">›</span></a>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="megaConsulting" class="mega hidden lg:block" role="region" aria-label="Consulting">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8">
+            <p class="mega-label">Consulting · NEXUS</p>
+            <p class="mt-3 text-lg font-bold tracking-tight">NEXUS — Business Design &amp; Product Innovation</p>
+            <p class="mt-1 text-sm muted">Turning Business Challenges into Intelligent Products and Decisions.</p>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <a href="get-started.html?offering=nexus&amp;package=discover" class="mega-link"><span class="font-semibold">Discover</span><span class="text-xs muted">Discovery &amp; Opportunity Report</span><span class="mt-1 text-sm muted">Get clarity on a problem you know you have.</span></a>
+              <a href="get-started.html?offering=nexus&amp;package=design" class="mega-link"><span class="font-semibold">Design</span><span class="text-xs muted">Product &amp; Solution Blueprint</span><span class="mt-1 text-sm muted">Turn an opportunity into a product or solution.</span></a>
+              <a href="get-started.html?offering=nexus&amp;package=transform" class="mega-link"><span class="font-semibold">Transform</span><span class="text-xs muted">Transformation &amp; Execution Roadmap</span><span class="mt-1 text-sm muted">Move from strategy to implementation.</span></a>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">How NEXUS works</p>
+            <p class="mt-4 text-sm muted">Consulting engagements, scoped and priced per engagement. Not software subscriptions.</p>
+            <div class="mt-5 grid justify-items-start gap-3 text-sm">
+              <a href="get-started.html#nexus-packages" class="link-arrow">Compare NEXUS packages <span aria-hidden="true">›</span></a>
+              <a href="index.html#consulting" class="link-arrow">All consulting services <span aria-hidden="true">›</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out lg:hidden">
+      <nav aria-label="Mobile" class="mx-4 mt-2 rounded-2xl glass shadow-xl p-5 space-y-4 text-[15px] max-h-[80vh] overflow-y-auto">
+        <div>
+          <button id="mobileCalBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileCalMenu">
+            <span>Platform</span>
+            <svg id="mobileCalArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileCalMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm">
+            <a href="index.html#cal" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3"><span class="font-semibold">CAL</span><span class="flex gap-1.5"><span class="badge-gradient">Most popular</span><span class="status status-early">In testing</span></span></a>
+            <a href="https://cal.arthashield.org/register" target="_blank" rel="noopener" class="block pt-3 muted">Free demo workspace <span aria-hidden="true">↗</span></a>
+            <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="block pt-3 muted">AI project estimator <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div>
+          <button id="mobileSolutionsBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileSolutionsMenu">
+            <span>Solutions</span>
+            <svg id="mobileSolutionsArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileSolutionsMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm muted">
+            <a href="knowledge-graph.html" class="block pt-3">Connected Financial Data</a>
+            <a href="CaseIntelligence.html" class="block pt-3">Case Triage</a>
+            <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="block pt-3">RBI AI Guidance</a>
+            <a href="get-started.html#dpdp" class="block pt-3">DPDP Solutions</a>
+            <a href="autopilot-assistant.html" class="block pt-3">See it in action: Regulatory Copilot</a>
+          </div>
+        </div>
+        <div>
+          <button id="mobileNexusBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileNexusMenu">
+            <span>Consulting</span>
+            <svg id="mobileNexusArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileNexusMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm muted">
+            <a href="get-started.html?offering=nexus&amp;package=discover" class="block pt-3">NEXUS Discover</a>
+            <a href="get-started.html?offering=nexus&amp;package=design" class="block pt-3">NEXUS Design</a>
+            <a href="get-started.html?offering=nexus&amp;package=transform" class="block pt-3">NEXUS Transform</a>
+            <a href="index.html#consulting" class="block pt-3 accent">All consulting services</a>
+          </div>
+        </div>
+        <a href="get-started.html" aria-current="page" class="nav-item block">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="relative -mt-16 pt-36 pb-10 sm:pt-44 sm:pb-12 hero-glow overflow-hidden">
+      <div class="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-3xl px-4 sm:px-6 text-center">
+        <p class="eyebrow">Get started</p>
+        <h1 class="headline mt-4 text-4xl sm:text-6xl font-extrabold">Let's find the <span class="text-gradient">right place to start.</span></h1>
+        <p class="mt-6 text-lg sm:text-xl muted leading-relaxed">Answer a few questions and we'll recommend a NEXUS engagement or a CAL subscription, and explain why.</p>
+      </div>
+    </section>
+
+    <!-- Guided journey -->
+    <section id="start" class="pb-24 scroll-mt-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+
+        <div id="gsConfirm" class="surface rounded-3xl p-8 sm:p-12 text-center" role="status" tabindex="-1" hidden>
+          <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-blue-600 to-violet-600 text-white text-2xl" aria-hidden="true">✓</span>
+          <h2 class="headline mt-6 text-3xl sm:text-4xl font-extrabold">Thank you. We've received your request.</h2>
+          <p id="gsConfirmSummary" class="mt-4 text-lg muted">We'll reply by email to arrange next steps.</p>
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="index.html" class="btn-secondary">Back to home</a>
+            <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="link-arrow">Try the AI project estimator <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <form id="gsForm" name="get-started" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/get-started.html?submitted=true" class="surface rounded-3xl wizard">
+          <input type="hidden" name="form-name" value="get-started">
+          <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+          <input type="hidden" name="recommended_package" id="fRecommended">
+          <input type="hidden" name="selected_package" id="fSelected">
+          <input type="hidden" name="recommendation_reason" id="fReason">
+          <input type="hidden" name="topic" id="fTopic">
+
+          <div class="wizard-head">
+            <div class="flex items-center justify-between gap-4 text-sm">
+              <p id="stepCount" class="font-semibold">Step 1 of 5</p>
+              <button type="button" id="objectiveChip" class="objective-chip" hidden></button>
+            </div>
+            <div class="wizard-bar" aria-hidden="true"><span id="stepBar"></span></div>
+            <ol class="wizard-steps">
+              <li><button type="button" data-goto="1">Objective</button></li>
+              <li><button type="button" data-goto="2">Organisation</button></li>
+              <li><button type="button" data-goto="3">Challenge</button></li>
+              <li><button type="button" data-goto="4">Recommendation</button></li>
+              <li><button type="button" data-goto="5">Request</button></li>
+            </ol>
+          </div>
+
+          <!-- Step 1 -->
+          <fieldset class="wizard-step" data-step="1">
+            <legend class="wizard-title" tabindex="-1">What are you looking to achieve?</legend>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <label class="choice-card">
+                <input type="radio" name="offering" value="NEXUS" required>
+                <span class="choice-eyebrow">Option A · NEXUS</span>
+                <span class="choice-title">Business design &amp; product innovation</span>
+                <span class="choice-desc">Understand a business problem, design a product or define a transformation roadmap.</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="offering" value="CAL" required>
+                <span class="choice-eyebrow">Option B · CAL</span>
+                <span class="choice-title">Enterprise AI platform</span>
+                <span class="choice-desc">Adopt, manage, control and monitor AI systems and workflows.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset class="wizard-step" data-step="2">
+            <legend class="wizard-title" tabindex="-1">Tell us about your organisation</legend>
+            <p class="wizard-sub">Just the basics. Please don't share anything confidential.</p>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <label class="block sm:col-span-2">
+                <span class="block text-sm font-medium mb-1.5">Organisation name</span>
+                <input type="text" name="organisation" autocomplete="organization" maxlength="120" class="field" required>
+              </label>
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Industry</span>
+                <select name="industry" class="field" required>
+                  <option value="">Choose one</option>
+                  <option>Banking</option>
+                  <option>NBFC</option>
+                  <option>Insurance</option>
+                  <option>Fintech</option>
+                  <option>Regulator or financial institution</option>
+                  <option>Large enterprise, other sector</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Your role</span>
+                <select name="role" class="field" required>
+                  <option value="">Choose one</option>
+                  <option>Executive leadership</option>
+                  <option>Risk, compliance or audit</option>
+                  <option>Technology, data or AI</option>
+                  <option>Product or business</option>
+                  <option>Operations or customer service</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="block sm:col-span-2">
+                <span class="block text-sm font-medium mb-1.5">Organisation size</span>
+                <select name="size" id="fSize" class="field" required>
+                  <option value="">Choose one</option>
+                  <option>1–50 people</option>
+                  <option>51–250 people</option>
+                  <option>251–1,000 people</option>
+                  <option>1,001–5,000 people</option>
+                  <option>More than 5,000 people</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset class="wizard-step" data-step="3">
+            <legend class="wizard-title" tabindex="-1">Describe your challenge</legend>
+            <p class="wizard-sub">Pick the closest match. You can add detail later in a conversation.</p>
+
+            <div class="mt-6" data-offering="NEXUS">
+              <p class="text-sm font-semibold">Where are you today?</p>
+              <div class="mt-3 grid gap-2">
+                <label class="choice"><input type="radio" name="challenge" value="We know there's a problem but not its shape" data-level="0" required><span class="key" aria-hidden="true">A</span><span class="choice-title-sm">We know there's a problem but not its shape</span></label>
+                <label class="choice"><input type="radio" name="challenge" value="We see an opportunity and need a product or solution" data-level="1" required><span class="key" aria-hidden="true">B</span><span class="choice-title-sm">We see an opportunity and need a product or solution</span></label>
+                <label class="choice"><input type="radio" name="challenge" value="We have a strategy and need to execute it" data-level="2" required><span class="key" aria-hidden="true">C</span><span class="choice-title-sm">We have a strategy and need to execute it</span></label>
+                <label class="choice"><input type="radio" name="challenge" value="It's complex or spans several of these" data-level="" required><span class="key" aria-hidden="true">D</span><span class="choice-title-sm">It's complex or spans several of these</span></label>
+              </div>
+              <p class="mt-6 text-sm font-semibold">What outcome do you want?</p>
+              <div class="mt-3 grid gap-2">
+                <label class="choice"><input type="radio" name="outcome" value="Clarity on the problem and opportunities" data-level="0" required><span class="key" aria-hidden="true">A</span><span class="choice-title-sm">Clarity on the problem and opportunities</span></label>
+                <label class="choice"><input type="radio" name="outcome" value="A product and solution blueprint" data-level="1" required><span class="key" aria-hidden="true">B</span><span class="choice-title-sm">A product and solution blueprint</span></label>
+                <label class="choice"><input type="radio" name="outcome" value="A plan to deliver and measure results" data-level="2" required><span class="key" aria-hidden="true">C</span><span class="choice-title-sm">A plan to deliver and measure results</span></label>
+              </div>
+            </div>
+
+            <div class="mt-6" data-offering="CAL">
+              <p class="text-sm font-semibold">Where are you with AI today?</p>
+              <div class="mt-3 grid gap-2">
+                <label class="choice"><input type="radio" name="challenge" value="Exploring how to adopt AI with control" data-level="0" required><span class="key" aria-hidden="true">A</span><span class="choice-title-sm">Exploring how to adopt AI with control</span></label>
+                <label class="choice"><input type="radio" name="challenge" value="A team is building or running AI systems" data-level="1" required><span class="key" aria-hidden="true">B</span><span class="choice-title-sm">A team is building or running AI systems</span></label>
+                <label class="choice"><input type="radio" name="challenge" value="We need control across many teams and AI systems" data-level="2" required><span class="key" aria-hidden="true">C</span><span class="choice-title-sm">We need control across many teams and AI systems</span></label>
+                <label class="choice"><input type="radio" name="challenge" value="Not sure yet" data-level="" required><span class="key" aria-hidden="true">D</span><span class="choice-title-sm">Not sure yet</span></label>
+              </div>
+              <p class="mt-6 text-sm font-semibold">What outcome do you want?</p>
+              <div class="mt-3 grid gap-2">
+                <label class="choice"><input type="radio" name="outcome" value="Plan AI projects with realistic cost and timelines" data-level="0" required><span class="key" aria-hidden="true">A</span><span class="choice-title-sm">Plan AI projects with realistic cost and timelines</span></label>
+                <label class="choice"><input type="radio" name="outcome" value="Run AI work with approvals and monitoring" data-level="1" required><span class="key" aria-hidden="true">B</span><span class="choice-title-sm">Run AI work with approvals and monitoring</span></label>
+                <label class="choice"><input type="radio" name="outcome" value="Govern AI across the organisation" data-level="2" required><span class="key" aria-hidden="true">C</span><span class="choice-title-sm">Govern AI across the organisation</span></label>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Timeline</span>
+                <select name="timeline" id="fTimeline" class="field" required>
+                  <option value="">Choose one</option>
+                  <option>Within a month</option>
+                  <option>1–3 months</option>
+                  <option>3–6 months</option>
+                  <option>6–12 months</option>
+                  <option>Just exploring</option>
+                </select>
+              </label>
+              <label class="block sm:col-span-2">
+                <span class="block text-sm font-medium mb-1.5">Anything else? <span class="muted font-normal">(optional, no confidential details)</span></span>
+                <textarea name="notes" rows="2" maxlength="500" class="field"></textarea>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Step 4 -->
+          <fieldset class="wizard-step" data-step="4">
+            <legend class="wizard-title" tabindex="-1">Our recommendation</legend>
+            <div id="recoBox" class="mt-6" aria-live="polite"></div>
+            <p class="mega-label mt-8">Or choose for yourself</p>
+            <div id="packageChoices" class="mt-3 grid gap-3" role="radiogroup" aria-label="Packages"></div>
+            <noscript><p class="mt-4 muted">Turn on JavaScript to see a recommendation. You can still send your request below.</p></noscript>
+          </fieldset>
+
+          <!-- Step 5 -->
+          <fieldset class="wizard-step" data-step="5">
+            <legend class="wizard-title" tabindex="-1" id="requestTitle">Request a conversation</legend>
+            <p id="requestSummary" class="wizard-sub"></p>
+            <div class="mt-6 grid gap-2" id="requestTypes">
+              <label class="choice" data-for="NEXUS"><input type="radio" name="request_type" value="Consultation" required><span class="choice-title-sm">Consultation</span><span class="ml-auto text-sm muted">Talk through scope and approach</span></label>
+              <label class="choice" data-for="CAL"><input type="radio" name="request_type" value="Product demonstration" required><span class="choice-title-sm">Product demonstration</span><span class="ml-auto text-sm muted">See CAL with your use case</span></label>
+              <label class="choice" data-for="CAL"><input type="radio" name="request_type" value="Pricing quote" required><span class="choice-title-sm">Pricing quote</span><span class="ml-auto text-sm muted">Get enterprise pricing</span></label>
+              <label class="choice" data-for="ANY"><input type="radio" name="request_type" value="Discovery conversation" required><span class="choice-title-sm">Discovery conversation</span><span class="ml-auto text-sm muted">Not sure yet? Start here</span></label>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Your name</span>
+                <input type="text" name="name" autocomplete="name" maxlength="100" class="field" required>
+              </label>
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Work email</span>
+                <input type="email" name="email" autocomplete="email" maxlength="150" class="field" required>
+              </label>
+            </div>
+            <label class="mt-5 flex items-start gap-3 text-sm">
+              <input type="checkbox" name="consent" value="yes" class="mt-1 h-4 w-4 accent-blue-600" required>
+              <span class="muted">ArthaShield may contact me about this request. My details are used only to respond, and I haven't shared confidential information.</span>
+            </label>
+            <noscript><button type="submit" class="btn-primary w-full justify-center mt-6">Send request</button></noscript>
+          </fieldset>
+
+          <p id="wizardError" class="wizard-error" role="alert" hidden></p>
+
+          <div class="wizard-nav">
+            <button type="button" id="btnBack" class="btn-secondary">Back</button>
+            <button type="button" id="btnNext" class="btn-primary">Continue</button>
+            <button type="submit" id="btnSubmit" class="btn-primary" hidden>Send request</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Packages and plans -->
+    <section id="packages" class="bg-alt glow-top py-24 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="eyebrow">Packages and plans</p>
+          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">Two ways to work with us.</h2>
+          <p class="mt-5 text-lg muted">NEXUS engagements are consulting projects. CAL is a software subscription. We keep them separate.</p>
+        </div>
+
+        <div id="nexus-packages" class="mt-16 scroll-mt-24">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+            <div>
+              <p class="eyebrow">NEXUS · Business Design &amp; Product Innovation</p>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">Consulting engagements</h3>
+            </div>
+            <p class="text-sm muted md:max-w-sm md:text-right">Scoped and priced per engagement. These are consulting packages, not software subscriptions.</p>
+          </div>
+          <div class="mt-8 grid gap-5 md:grid-cols-3">
+            <article class="plan">
+              <h4 class="text-lg font-bold tracking-tight">NEXUS Discover</h4>
+              <p class="mt-2 text-sm muted">For organisations that know they have a problem but need clarity.</p>
+              <p class="plan-deliverable"><span>Deliverable</span>Business Discovery &amp; Opportunity Report</p>
+              <ul class="plan-list">
+                <li>Business problem discovery</li>
+                <li>Stakeholder discussions</li>
+                <li>Current-state assessment</li>
+                <li>Opportunity identification</li>
+                <li>Initial recommendations</li>
+                <li>Business challenge definition</li>
+              </ul>
+              <p class="plan-pricing">Fixed-scope engagement · priced per scope</p>
+              <button type="button" class="btn-secondary w-full justify-center mt-4" data-choose="NEXUS:discover">Start with Discover</button>
+            </article>
+            <article class="plan plan-featured">
+              <h4 class="text-lg font-bold tracking-tight">NEXUS Design</h4>
+              <p class="mt-2 text-sm muted">For organisations ready to translate opportunities into products and solutions.</p>
+              <p class="plan-deliverable"><span>Deliverable</span>Product &amp; Solution Blueprint</p>
+              <ul class="plan-list">
+                <li class="plan-note">Everything in Discover, as applicable, plus</li>
+                <li>Product vision</li>
+                <li>Business requirements</li>
+                <li>Product architecture</li>
+                <li>Process and experience design</li>
+                <li>Technology assessment</li>
+                <li>Feasibility analysis</li>
+                <li>Prioritised product roadmap</li>
+              </ul>
+              <p class="plan-pricing">Project-based engagement · priced per scope</p>
+              <button type="button" class="btn-primary w-full justify-center mt-4" data-choose="NEXUS:design">Build My Blueprint</button>
+            </article>
+            <article class="plan">
+              <h4 class="text-lg font-bold tracking-tight">NEXUS Transform</h4>
+              <p class="mt-2 text-sm muted">For organisations ready to move from strategy to implementation.</p>
+              <p class="plan-deliverable"><span>Deliverable</span>Business Transformation &amp; Execution Roadmap</p>
+              <ul class="plan-list">
+                <li class="plan-note">Everything in Design, as applicable, plus</li>
+                <li>Transformation roadmap</li>
+                <li>Implementation planning</li>
+                <li>Operating model recommendations</li>
+                <li>Delivery governance</li>
+                <li>Technology implementation advisory</li>
+                <li>Outcome and KPI framework</li>
+              </ul>
+              <p class="plan-pricing">Advisory engagement or retainer · priced per scope</p>
+              <button type="button" class="btn-secondary w-full justify-center mt-4" data-choose="NEXUS:transform">Discuss Transformation</button>
+            </article>
+          </div>
+        </div>
+
+        <div id="cal-plans" class="mt-20 scroll-mt-24">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+            <div>
+              <p class="eyebrow">CAL · Controlled AI Lifecycle</p>
+              <h3 class="mt-2 flex flex-wrap items-center gap-3 text-2xl sm:text-3xl font-extrabold tracking-tight">SaaS subscriptions <span class="status status-early">In testing</span></h3>
+            </div>
+            <p class="text-sm muted md:max-w-sm md:text-right">Annual subscriptions. Every capability listed can be demonstrated in the CAL MVP today.</p>
+          </div>
+          <div class="mt-8 grid gap-5 md:grid-cols-3">
+            <article class="plan">
+              <h4 class="text-lg font-bold tracking-tight">CAL Explore</h4>
+              <p class="mt-2 text-sm muted">For organisations exploring controlled enterprise AI adoption.</p>
+              <ul class="plan-list">
+                <li>AI project estimator for timeline, budget and run cost</li>
+                <li>Delivery and TCO modelling for your AI programme</li>
+                <li>Compass initiative planning with requirements, data, model, testing, security and approval points</li>
+                <li>AI initiative portfolio with risk classification</li>
+                <li>Dashboard of work done by people, AI agents and workflows</li>
+              </ul>
+              <p class="plan-pricing">Contact us for enterprise pricing.</p>
+              <button type="button" class="btn-secondary w-full justify-center mt-4" data-choose="CAL:explore">Request a demo</button>
+            </article>
+            <article class="plan plan-featured">
+              <h4 class="text-lg font-bold tracking-tight">CAL Professional</h4>
+              <p class="mt-2 text-sm muted">For teams implementing and managing AI systems.</p>
+              <ul class="plan-list">
+                <li class="plan-note">Everything in Explore, plus</li>
+                <li>Anchor work board for people, AI agents, teams and workflows</li>
+                <li>Agent Registry with an owner, model, data clearance and allowed tools for every agent</li>
+                <li>Maker-checker approvals for high-risk work</li>
+                <li>Lighthouse security and governance alerts with an audit trail</li>
+                <li>Kill switch and AI spend budgets per agent and initiative</li>
+                <li>Administrator, approver, engineer and executive roles</li>
+              </ul>
+              <p class="plan-pricing">Contact us for enterprise pricing.</p>
+              <button type="button" class="btn-primary w-full justify-center mt-4" data-choose="CAL:professional">Request a demo</button>
+            </article>
+            <article class="plan">
+              <h4 class="text-lg font-bold tracking-tight">CAL Enterprise</h4>
+              <p class="mt-2 text-sm muted">For organisations that need enterprise-wide AI control.</p>
+              <ul class="plan-list">
+                <li class="plan-note">Everything in Professional, plus</li>
+                <li>A governance record for every AI initiative: named owners, risk, data sensitivity, oversight model, security approval and audit log</li>
+                <li>Organisation-wide rollout across teams and initiatives</li>
+                <li>Implementation and onboarding by ArthaShield</li>
+                <li>Deployment, identity and integration needs scoped with you</li>
+              </ul>
+              <p class="plan-pricing">Contact us for enterprise pricing.</p>
+              <button type="button" class="btn-secondary w-full justify-center mt-4" data-choose="CAL:enterprise">Request a quote</button>
+            </article>
+          </div>
+          <div class="mt-8 grid gap-4 md:grid-cols-2">
+            <a href="https://cal.arthashield.org/register" target="_blank" rel="noopener" class="mega-promo card-lift">
+              <span class="font-semibold">Try the free demo workspace <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">Explore CAL with demo bank data as an administrator, approver or engineer. Your account stays in your browser.</span>
+            </a>
+            <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="mega-promo card-lift">
+              <span class="font-semibold">Estimate your AI project <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">Timeline, budget and run cost in about two minutes. No sign-up.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DPDP -->
+    <section id="dpdp" class="py-24 scroll-mt-20" aria-labelledby="dpdp-title">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="lg:col-span-5">
+          <p class="eyebrow">DPDP Act, 2023</p>
+          <h2 id="dpdp-title" class="headline mt-4 text-3xl sm:text-4xl font-extrabold">DPDP readiness, step by step.</h2>
+          <p class="mt-5 text-lg muted">We help you prepare for India's Digital Personal Data Protection Act as a consulting engagement. Each area sits in a NEXUS package.</p>
+          <button type="button" class="btn-primary mt-8" data-choose="NEXUS:discover" data-topic="dpdp">Start a DPDP readiness check</button>
+          <p class="mt-6 text-xs muted">These are advisory services, not features of CAL. They support your compliance programme; they are not legal advice and do not by themselves make an organisation compliant.</p>
+        </div>
+        <ul class="lg:col-span-7 dpdp-list">
+          <li><span>DPDP readiness assessment</span><span class="tier-tag">Discover</span></li>
+          <li><span>Personal data discovery and mapping</span><span class="tier-tag">Discover</span></li>
+          <li><span>Consent and notice design</span><span class="tier-tag">Design</span></li>
+          <li><span>Data principal requests: access, correction, erasure and grievance</span><span class="tier-tag">Design</span></li>
+          <li><span>Retention and erasure policy</span><span class="tier-tag">Design</span></li>
+          <li><span>Breach intimation process for the Board and affected people</span><span class="tier-tag">Transform</span></li>
+          <li><span>Children's data and verifiable parental consent</span><span class="tier-tag">Transform</span></li>
+          <li><span>Impact assessment and audit support for Significant Data Fiduciaries</span><span class="tier-tag">Transform</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-alt border-t hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+            <img loading="lazy" decoding="async" src="artha_shield_logo.webp" alt="" width="32" height="32" class="h-8 w-8 rounded-lg bg-white object-contain"/>
+            <span>ArthaShield</span>
+          </a>
+          <p class="mt-4 text-base font-bold tracking-tight"><span class="t-understand">Understand.</span> <span class="t-decide">Decide.</span> <span class="t-protect">Protect.</span> <span class="t-act">Act.</span></p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+          <div>
+            <h3 class="font-semibold mb-4">Platform</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="hover:text-[color:var(--text)]">CAL</a></li>
+              <li>Studio</li>
+              <li>Vault</li>
+              <li>Forge</li>
+              <li>Shield</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Solutions</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="knowledge-graph.html" class="hover:text-[color:var(--text)]">Connected Financial Data</a></li>
+              <li><a href="CaseIntelligence.html" class="hover:text-[color:var(--text)]">Case Triage</a></li>
+              <li><a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="hover:text-[color:var(--text)]">RBI AI Guidance</a></li>
+              <li><a href="get-started.html#dpdp" class="hover:text-[color:var(--text)]">DPDP Solutions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Resources</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="arthashield-graph-js/index.html" class="hover:text-[color:var(--text)]">Graph Modeler</a></li>
+              <li><a href="agentic-use-cases.html" class="hover:text-[color:var(--text)]">Agentic AI Use Cases</a></li>
+              <li><a href="api-platform.html" class="hover:text-[color:var(--text)]">API Documentation</a></li>
+              <li><a href="general-blog.html" class="hover:text-[color:var(--text)]">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Company</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="index.html#about" class="hover:text-[color:var(--text)]">About</a></li>
+              <li><a href="careers.html" class="hover:text-[color:var(--text)]">Careers</a></li>
+              <li><a href="survey.html" class="hover:text-[color:var(--text)]">Practitioner survey</a></li>
+              <li><a href="index.html#contact" class="hover:text-[color:var(--text)]">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t hairline mt-12 pt-6 text-xs muted">
+        <p>© 2026 ArthaShield. All rights reserved. <a href="https://www.linkedin.com/company/arthashield/home/" target="_blank" rel="noopener noreferrer" aria-label="ArthaShield on LinkedIn (opens in a new tab)" style="display:inline-flex;align-items:center;gap:.35rem;vertical-align:middle;margin-left:.75rem;font-weight:600"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/site.js?v=4" defer></script>
+<script src="js/get-started.js?v=7" defer></script>
+</body>
+</html>

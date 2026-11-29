@@ -479,7 +479,7 @@
       if (isolated.length > 0 && nodes.length > 1) out.push({
         level: 'info',
         title: isolated.length + ' entit' + (isolated.length === 1 ? 'y is' : 'ies are') + ' not yet connected.',
-        why: 'Intelligence comes from relationships. Disconnected entities are data, not context.',
+        why: 'Insight comes from relationships. Disconnected entities are data, not context.',
         action: 'Connect the dots — that is where ArthaShield adds value.'
       });
 

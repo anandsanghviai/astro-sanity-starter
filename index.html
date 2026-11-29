@@ -3,11 +3,49 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Arthasheild  - Financial Platform</title>
-  <meta name="description" content="Turn regulatory change, financial risk signals and fragmented data into informed decisions and controlled action."/>
+  <title>ArthaShield Financial Platform — Understand. Decide. Protect. Act.</title>
+  <meta name="description" content="Enterprise AI, product innovation and business design for financial services: a platform featuring CAL, with BFSI solutions and consulting."/>
+  <link rel="canonical" href="https://arthashield.org/"/>
+  <link rel="icon" type="image/webp" href="artha_shield_logo.webp"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"/>
+
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="ArthaShield"/>
+  <meta property="og:url" content="https://arthashield.org/"/>
+  <meta property="og:title" content="ArthaShield Financial Platform — Understand. Decide. Protect. Act."/>
+  <meta property="og:description" content="Turning business challenges into intelligent products and decisions."/>
+  <meta property="og:image" content="https://arthashield.org/artha_shield_logo.webp"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="ArthaShield Financial Platform — Understand. Decide. Protect. Act."/>
+  <meta name="twitter:description" content="Turning business challenges into intelligent products and decisions."/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://arthashield.org/#organization",
+        "name": "ArthaShield",
+        "url": "https://arthashield.org/",
+        "logo": "https://arthashield.org/artha_shield_logo.webp",
+        "slogan": "Understand. Decide. Protect. Act.",
+        "description": "Enterprise AI, product innovation and business design organisation."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CAL — Controlled AI Lifecycle",
+        "url": "https://cal.arthashield.org/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Plan AI work, control AI agents and govern every action.",
+        "publisher": { "@id": "https://arthashield.org/#organization" }
+      }
+    ]
+  }
+  </script>
+
   <!-- Runs before paint so a saved night-mode choice never flashes white -->
   <script>
     (function () {
@@ -25,6 +63,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <link rel="stylesheet" href="css/arthashield.css?v=5"/>
+  <link rel="stylesheet" href="css/home.css?v=16"/>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
@@ -40,60 +79,36 @@
 </head>
 
 <body class="min-h-screen">
-
-  <div class="bg-alt border-b hairline px-4 py-2.5 text-center text-xs sm:text-sm muted">
-    Handle complaints, cases or compliance at a bank, NBFC or fintech? Two minutes. No pitch.
-    <a href="survey.html" class="link-arrow whitespace-nowrap">Take the survey <span aria-hidden="true">›</span></a>
-  </div>
+  <a href="#main" class="skip-link">Skip to content</a>
 
   <header class="sticky top-0 z-40">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="mt-3 flex items-center justify-between rounded-2xl px-3 py-2 glass">
         <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
-          <img loading="eager" decoding="async" src="artha_shield_logo.webp" alt="ArthaShield Logo" class="h-9 w-9 rounded-xl bg-white object-contain"/>
+          <img loading="eager" decoding="async" src="artha_shield_logo.webp" alt="" width="36" height="36" class="h-9 w-9 rounded-xl bg-white object-contain"/>
           <span>ArthaShield</span>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm muted">
-          <a href="autopilot-assistant.html" class="hover:text-[color:var(--text)] transition">Solution</a>
-          <a href="#knowledge-graph" class="relative hover:text-[color:var(--text)] transition">
-            Knowledge Graph
-            <span class="absolute -top-1 -right-2.5 h-1.5 w-1.5 rounded-full bg-gradient-to-tr from-blue-500 to-violet-500"></span>
-          </a>
-          <a href="arthashieldfeatures.html" class="hover:text-[color:var(--text)] transition">Features</a>
-          <a href="#credibility" class="hover:text-[color:var(--text)] transition">Global Alignment</a>
-
-          <div class="relative">
-            <button id="desktopResourcesBtn" class="flex items-center gap-1 hover:text-[color:var(--text)] focus:outline-none transition">
-              <span>Resources</span>
-              <svg id="desktopResourcesArrow" class="w-4 h-4 mt-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </button>
-            <div id="desktopResourcesMenu" class="absolute right-0 mt-3 w-48 surface rounded-xl shadow-xl overflow-hidden max-h-0 transition-all duration-300 z-50">
-              <a href="ai-agents.html" class="block px-4 py-2.5 text-sm hover:bg-black/5 dark:hover:bg-white/5">Arthasheild Agents</a>
-              <a href="pdi-maintenance.html" class="block px-4 py-2.5 text-sm hover:bg-black/5 dark:hover:bg-white/5">AI Risk Monitor</a>
-              <a href="ai-hub.html" class="block px-4 py-2.5 text-sm hover:bg-black/5 dark:hover:bg-white/5">✨ Explore AI Hub</a>
-              <a href="general-blog.html" class="block px-4 py-2.5 text-sm hover:bg-black/5 dark:hover:bg-white/5">Blog</a>
-            </div>
-          </div>
-
-          <a href="arthashieldfeatures.html#contact" class="hover:text-[color:var(--text)] transition">Contact</a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-sm muted">
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaPlatform">Platform <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaSolutions">Solutions <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaConsulting">Consulting <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <a href="get-started.html" class="nav-item">Get Started</a>
         </nav>
 
-        <div class="flex items-center gap-1">
-          <button type="button" class="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full muted hover:bg-black/5 dark:hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-label="Toggle night mode" title="Toggle night mode">
-            <svg class="icon-moon w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" class="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full muted hover:bg-black/5 dark:hover:bg-white/10" aria-label="Toggle night mode" title="Toggle night mode">
+            <svg class="icon-moon w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
             </svg>
-            <svg class="icon-sun w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="icon-sun w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="4" stroke-width="2"/>
               <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
             </svg>
           </button>
-          <a href="autopilot-assistant.html" class="hidden md:inline-flex ml-1 rounded-full bg-[color:var(--text)] text-[color:var(--bg)] px-4 py-1.5 text-sm font-medium hover:opacity-85 transition">Try Autopilot</a>
-          <button id="menuButton" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full focus:outline-none" aria-label="Open menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="cal-glow cal-pill">Explore CAL<span class="sr-only"> (opens in a new tab)</span></a>
+          <button id="menuButton" type="button" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
             </svg>
           </button>
@@ -101,341 +116,482 @@
       </div>
     </div>
 
-    <div id="mobileMenu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out md:hidden">
-      <div class="mx-4 mt-2 rounded-2xl glass shadow-xl p-5 space-y-4 text-[15px]">
-        <a href="autopilot-assistant.html" class="block">Solution</a>
-        <a href="#knowledge-graph" class="flex items-center gap-2">Knowledge Graph <span class="rounded-full bg-gradient-to-tr from-blue-600 to-violet-600 px-2 py-0.5 text-[10px] font-semibold text-white">NEW</span></a>
-        <a href="arthashieldfeatures.html" class="block">Features</a>
-        <a href="#credibility" class="block">Global Alignment</a>
+    <!-- Full-width mega menus (desktop) -->
+    <div id="megaPlatform" class="mega hidden lg:block" role="region" aria-label="Platform">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8">
+            <p class="mega-label">Platform</p>
+            <a href="#cal" class="mega-feature mt-4">
+              <span class="flex flex-wrap items-center gap-2">
+                <span class="text-2xl font-extrabold tracking-tight">CAL</span>
+                <span class="badge-gradient">Most popular</span>
+                <span class="status status-early">In testing</span>
+              </span>
+              <span class="mt-1 block text-sm muted">Controlled AI Lifecycle — plan AI work, control AI agents, govern every action.</span>
+            </a>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <a href="#cal" class="mega-link"><span class="font-semibold">Compass</span><span class="text-xs muted">Plan &amp; estimate</span><span class="mt-1 text-sm muted">Turn a business goal into a plan with effort, cost and timeline.</span></a>
+              <a href="#cal" class="mega-link"><span class="font-semibold">Anchor</span><span class="text-xs muted">Assign &amp; approve</span><span class="mt-1 text-sm muted">Clear limits for every agent and maker-checker sign-off.</span></a>
+              <a href="#cal" class="mega-link"><span class="font-semibold">Lighthouse</span><span class="text-xs muted">Monitor &amp; audit</span><span class="mt-1 text-sm muted">Alerts, AI spend and a full audit trail, with a kill switch.</span></a>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">Trending</p>
+            <a href="https://cal.arthashield.org/register" target="_blank" rel="noopener" class="mega-promo mt-4">
+              <span class="font-semibold">Free demo workspace <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">Explore CAL with demo bank data. Your account stays in your browser.</span>
+            </a>
+            <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="mega-promo mt-3">
+              <span class="font-semibold">AI project estimator <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">Timeline, budget and delivery risk in about two minutes. Free, no sign-up.</span>
+            </a>
+            <a href="https://cal.arthashield.org/tco" target="_blank" rel="noopener" class="mega-promo mt-3">
+              <span class="font-semibold">Delivery &amp; TCO Engine <span aria-hidden="true">↗</span></span>
+              <span class="text-sm muted">First-year TCO, roadmap and risk for your programme.</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="megaSolutions" class="mega hidden lg:block" role="region" aria-label="Solutions">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8 grid grid-cols-2 gap-8">
+            <div>
+              <p class="font-semibold">Connected Financial Data</p>
+              <span class="status status-demo mt-2">Demo</span>
+              <p class="mt-3 text-sm muted">Relationships between customers, transactions and risks.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="knowledge-graph.html" class="mega-link">Knowledge Graph</a>
+                <a href="arthashield-graph-js/index.html" class="mega-link">Graph Modeler</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">Case Triage</p>
+              <span class="status status-early mt-2">Early access</span>
+              <p class="mt-3 text-sm muted">Classification, prioritisation and duplicate detection for cases.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="CaseIntelligence.html" class="mega-link">Overview</a>
+                <a href="how-case-intel-works.html" class="mega-link">How it works</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">RBI AI Guidance</p>
+              <span class="status status-live mt-2">Advisory</span>
+              <p class="mt-3 text-sm muted">Prepare for RBI's AI recommendations and draft model risk guidance.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="mega-link">Request a readiness review</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">DPDP Solutions</p>
+              <span class="status status-live mt-2">Advisory</span>
+              <p class="mt-3 text-sm muted">Readiness for the Digital Personal Data Protection Act, 2023.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="get-started.html#dpdp" class="mega-link">DPDP services</a>
+              </div>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">See it in action</p>
+            <a href="autopilot-assistant.html" class="mega-promo mt-4">
+              <span class="font-semibold">Regulatory Copilot</span>
+              <span class="text-sm muted">Map RBI, DPDP and compliance frameworks to your workflows. Simulated demo.</span>
+            </a>
+            <p class="mega-label mt-7">Integrations</p>
+            <a href="integration-agent.html" class="mega-promo mt-4">
+              <span class="font-semibold">Integration Agent</span>
+              <span class="text-sm muted">CRM, core banking, email, APIs, chatbots and analytics.</span>
+            </a>
+            <a href="api-platform.html" class="link-arrow mt-5 text-sm">API Platform <span aria-hidden="true">›</span></a>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="megaConsulting" class="mega hidden lg:block" role="region" aria-label="Consulting">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8">
+            <p class="mega-label">Consulting · NEXUS</p>
+            <p class="mt-3 text-lg font-bold tracking-tight">NEXUS — Business Design &amp; Product Innovation</p>
+            <p class="mt-1 text-sm muted">Turning Business Challenges into Intelligent Products and Decisions.</p>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <a href="get-started.html?offering=nexus&amp;package=discover" class="mega-link"><span class="font-semibold">Discover</span><span class="text-xs muted">Discovery &amp; Opportunity Report</span><span class="mt-1 text-sm muted">Get clarity on a problem you know you have.</span></a>
+              <a href="get-started.html?offering=nexus&amp;package=design" class="mega-link"><span class="font-semibold">Design</span><span class="text-xs muted">Product &amp; Solution Blueprint</span><span class="mt-1 text-sm muted">Turn an opportunity into a product or solution.</span></a>
+              <a href="get-started.html?offering=nexus&amp;package=transform" class="mega-link"><span class="font-semibold">Transform</span><span class="text-xs muted">Transformation &amp; Execution Roadmap</span><span class="mt-1 text-sm muted">Move from strategy to implementation.</span></a>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">How NEXUS works</p>
+            <p class="mt-4 text-sm muted">Consulting engagements, scoped and priced per engagement. Not software subscriptions.</p>
+            <div class="mt-5 grid justify-items-start gap-3 text-sm">
+              <a href="get-started.html#nexus-packages" class="link-arrow">Compare NEXUS packages <span aria-hidden="true">›</span></a>
+              <a href="#consulting" class="link-arrow">All consulting services <span aria-hidden="true">›</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out lg:hidden">
+      <nav aria-label="Mobile" class="mx-4 mt-2 rounded-2xl glass shadow-xl p-5 space-y-4 text-[15px] max-h-[80vh] overflow-y-auto">
         <div>
-          <button id="mobileResourcesBtn" class="flex items-center justify-between w-full focus:outline-none">
-            <span>Resources</span>
-            <svg id="mobileResourcesArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-            </svg>
+          <button id="mobileCalBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileCalMenu">
+            <span>Platform</span>
+            <svg id="mobileCalArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div id="mobileResourcesMenu" class="overflow-hidden max-h-0 transition-all duration-300 pl-3 muted text-sm">
-            <a href="ai-agents.html" class="block pt-3">Arthasheild Agents</a>
-            <a href="pdi-maintenance.html" class="block pt-3">AI Risk Monitor</a>
-            <a href="ai-hub.html" class="block pt-3">✨ Explore AI Hub</a>
-            <a href="general-blog.html" class="block pt-3">Blog</a>
+          <div id="mobileCalMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm">
+            <a href="#cal" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3"><span class="font-semibold">CAL</span><span class="flex gap-1.5"><span class="badge-gradient">Most popular</span><span class="status status-early">In testing</span></span></a>
+            <a href="https://cal.arthashield.org/register" target="_blank" rel="noopener" class="block pt-3 muted">Free demo workspace <span aria-hidden="true">↗</span></a>
+            <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="block pt-3 muted">AI project estimator <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a href="arthashieldfeatures.html#contact" class="block">Contact</a>
-        <a href="autopilot-assistant.html" class="btn-primary w-full justify-center">Try Autopilot</a>
-      </div>
+        <div>
+          <button id="mobileSolutionsBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileSolutionsMenu">
+            <span>Solutions</span>
+            <svg id="mobileSolutionsArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileSolutionsMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm muted">
+            <a href="knowledge-graph.html" class="block pt-3">Connected Financial Data</a>
+            <a href="CaseIntelligence.html" class="block pt-3">Case Triage</a>
+            <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="block pt-3">RBI AI Guidance</a>
+            <a href="get-started.html#dpdp" class="block pt-3">DPDP Solutions</a>
+            <a href="autopilot-assistant.html" class="block pt-3">See it in action: Regulatory Copilot</a>
+          </div>
+        </div>
+        <div>
+          <button id="mobileNexusBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileNexusMenu">
+            <span>Consulting</span>
+            <svg id="mobileNexusArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileNexusMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm muted">
+            <a href="get-started.html?offering=nexus&amp;package=discover" class="block pt-3">NEXUS Discover</a>
+            <a href="get-started.html?offering=nexus&amp;package=design" class="block pt-3">NEXUS Design</a>
+            <a href="get-started.html?offering=nexus&amp;package=transform" class="block pt-3">NEXUS Transform</a>
+            <a href="#consulting" class="block pt-3 accent">All consulting services</a>
+          </div>
+        </div>
+        <a href="get-started.html" class="nav-item block">Get Started</a>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
-    <section id="story" class="relative -mt-16 pt-36 pb-20 sm:pt-44 sm:pb-28 hero-glow overflow-hidden">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center">
+    <!-- Hero -->
+    <section id="top" class="relative -mt-16 pt-36 pb-20 sm:pt-44 sm:pb-28 hero-glow overflow-hidden">
+      <div class="hero-dots absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-5xl px-4 sm:px-6 text-center">
         <p class="text-lg sm:text-xl font-semibold accent mb-5 tracking-tight">ArthaShield Financial Platform</p>
         <h1 class="headline text-4xl sm:text-6xl lg:text-7xl font-extrabold">
-          Understand. Decide.<br/><span class="text-gradient">Protect. Act.</span>
+          <span class="t-understand">Understand.</span> <span class="t-decide">Decide.</span><br/><span class="t-protect">Protect.</span> <span class="t-act">Act.</span>
         </h1>
         <p class="mt-7 text-lg sm:text-xl muted max-w-2xl mx-auto leading-relaxed">
-          Turn regulatory change, financial risk signals and fragmented data into informed decisions and controlled action.
+          Turning Business Challenges into Intelligent Products and Decisions.
         </p>
         <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-          <a href="#knowledge-graph" class="btn-primary">
-            Explore the Knowledge Graph
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7M12 21V3"/></svg>
+          <a href="#platform" class="btn-primary">
+            Explore Our Capabilities
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7M12 21V3"/></svg>
           </a>
-          <a href="arthashieldfeatures.html" class="link-arrow">See all features <span aria-hidden="true">›</span></a>
+          <a href="#contact" class="link-arrow">Start a Conversation <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </section>
 
-    <section id="knowledge-graph" class="px-3 sm:px-6 pb-24 sm:pb-32 scroll-mt-20">
-      <div class="kg-stage relative mx-auto max-w-7xl rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden text-white">
-        <div class="kg-grid absolute inset-0 pointer-events-none"></div>
+    <!-- Philosophy -->
+    <section id="about" class="bg-alt glow-top py-24 sm:py-28 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto fade-up">
+          <p class="eyebrow">Our philosophy</p>
+          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">One discipline, end to end.</h2>
+          <p class="mt-5 text-lg muted">Enterprise AI, products and business design — all delivered through the same four stages.</p>
+        </div>
 
-        <div class="relative px-5 pt-14 sm:px-12 sm:pt-20 text-center fade-up">
-          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
-            <span class="h-1.5 w-1.5 rounded-full bg-gradient-to-tr from-sky-400 to-violet-400"></span>
-            Introducing the ArthaShield Knowledge Graph
-          </span>
-          <h2 class="headline mt-6 text-4xl sm:text-6xl font-extrabold max-w-4xl mx-auto">
-            Connect the dots behind<br class="hidden sm:block"/> every financial decision.
+        <ol class="uda-track mt-16 fade-up" aria-label="Understand, Decide, Protect, Act">
+          <li class="uda-step">
+            <span class="uda-node" aria-hidden="true">01</span>
+            <h3 class="uda-word">Understand</h3>
+            <p class="mt-2 text-sm muted">Find the real business problem.</p>
+          </li>
+          <li class="uda-step">
+            <span class="uda-node" aria-hidden="true">02</span>
+            <h3 class="uda-word">Decide</h3>
+            <p class="mt-2 text-sm muted">Base decisions on connected evidence.</p>
+          </li>
+          <li class="uda-step">
+            <span class="uda-node" aria-hidden="true">03</span>
+            <h3 class="uda-word">Protect</h3>
+            <p class="mt-2 text-sm muted">Put controls in place before AI goes live.</p>
+          </li>
+          <li class="uda-step">
+            <span class="uda-node" aria-hidden="true">04</span>
+            <h3 class="uda-word">Act</h3>
+            <p class="mt-2 text-sm muted">Run it with monitoring and an audit trail.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Platform -->
+    <section id="platform" class="py-24 sm:py-28 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto fade-up">
+          <p class="eyebrow">Platform</p>
+          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">Our platform.</h2>
+          <p class="mt-5 text-lg muted">Software for planning, controlling and governing enterprise AI.</p>
+        </div>
+
+      <div id="cal" class="kg-stage relative mt-14 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden text-white scroll-mt-24">
+        <div class="kg-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Arthi, the mascot: shared body and module colours, reused by the three module cards below -->
+        <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="arthiCompass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+            <linearGradient id="arthiAnchor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+            <linearGradient id="arthiLighthouse" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+            <linearGradient id="arthiBeamL" gradientUnits="userSpaceOnUse" x1="116" y1="0" x2="20" y2="0"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#e9d5ff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="arthiBeamR" gradientUnits="userSpaceOnUse" x1="124" y1="0" x2="220" y2="0"><stop offset="0" stop-color="#f5f3ff"/><stop offset="1" stop-color="#e9d5ff" stop-opacity="0"/></linearGradient>
+            <g id="arthiBody">
+              <circle cx="46" cy="122" r="14"/>
+              <circle cx="194" cy="122" r="14"/>
+              <line x1="120" y1="48" x2="120" y2="26" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+              <rect x="50" y="48" width="140" height="150" rx="42"/>
+              <rect x="66" y="58" width="108" height="26" rx="13" fill="#ffffff" opacity="0.12"/>
+              <rect x="72" y="86" width="96" height="56" rx="28" fill="#0f172a"/>
+            </g>
+          </defs>
+        </svg>
+
+        <div class="relative px-5 pt-14 sm:px-12 sm:pt-16 text-center fade-up">
+          <div class="flex flex-wrap items-center justify-center gap-2"><span class="badge-gradient">Most popular</span><span class="status status-early">In testing</span></div>
+          <p class="cal-wordmark mt-8" aria-hidden="true">CAL</p>
+          <p class="mt-3 text-sm font-semibold uppercase tracking-[.2em] text-sky-300">Controlled AI Lifecycle</p>
+          <h2 id="cal-title" class="headline mt-6 text-3xl sm:text-5xl font-extrabold max-w-3xl mx-auto">
+            <span class="sr-only">CAL — Controlled AI Lifecycle. </span>Plan AI work. Control AI agents. <span class="text-gradient">Govern every action.</span>
           </h2>
-          <p class="mt-6 text-base sm:text-lg text-white/65 max-w-2xl mx-auto leading-relaxed">
-            One contextual intelligence layer across customers, transactions, products, risks, regulations and operations — connecting what existing systems keep separate.
-          </p>
         </div>
 
-        <div class="relative mx-auto max-w-5xl px-2 sm:px-8 mt-6 sm:mt-10">
-          <svg id="kgSvg" role="img" aria-label="ArthaShield knowledge graph linking customers, accounts, transactions, loans, merchants, counterparties, risk signals, regulations, controls, complaints, cases, KYC profiles, AI recommendations, workflows and audit trails"></svg>
-          <p id="kgCaption" class="mt-2 min-h-[8rem] sm:min-h-[7rem] text-center text-sm sm:text-base text-white/70 transition-opacity duration-300" aria-live="polite">Hover or tap a node to see how ArthaShield connects it.</p>
-        </div>
-
-        <div class="relative mt-14 grid sm:grid-cols-3 border-t border-white/10">
-          <div class="px-8 py-8 sm:py-10 border-b sm:border-b-0 sm:border-r border-white/10">
-            <div class="text-3xl font-bold tracking-tight">10</div>
-            <p class="mt-1 text-sm text-white/60">connected entity types, from customer to regulation.</p>
-          </div>
-          <div class="px-8 py-8 sm:py-10 border-b sm:border-b-0 sm:border-r border-white/10">
-            <div class="text-3xl font-bold tracking-tight">1 layer</div>
-            <p class="mt-1 text-sm text-white/60">of context over the systems you already run.</p>
-          </div>
-          <div class="px-8 py-8 sm:py-10">
-            <div class="text-3xl font-bold tracking-tight">Every link</div>
-            <p class="mt-1 text-sm text-white/60">traceable — so every recommendation can be explained.</p>
-          </div>
-        </div>
-
-        <div class="relative flex flex-col sm:flex-row items-center justify-center gap-5 px-5 pb-14 sm:pb-16 pt-4">
-          <a href="knowledge-graph.html" class="btn-primary">Explore the Knowledge Graph</a>
-          <a href="arthashield-graph-js/index.html" class="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline underline-offset-4">Open the live modeler <span aria-hidden="true">›</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-alt py-24 sm:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-3xl mx-auto fade-up">
-          <h2 class="headline text-4xl sm:text-5xl font-extrabold">Built for how finance<br class="hidden sm:block"/> actually works.</h2>
-          <p class="mt-5 text-lg muted">Fraud, audits and compliance shouldn't live in separate rooms. Scattered data becomes controlled action.</p>
-        </div>
-
-                <div class="mt-16 surface rounded-3xl overflow-hidden grid md:grid-cols-5 fade-up">
-          <div class="md:col-span-2 bg-black flex items-center justify-center">
-            <img loading="lazy" decoding="async" src="images/safe-trusted-ai.webp" alt="Safe and trusted AI: a shield and padlock over a human silhouette" width="900" height="900" class="block w-full max-w-md md:max-w-none aspect-square h-auto object-contain"/>
-          </div>
-          <div class="md:col-span-3 p-8 sm:p-10 flex flex-col justify-center">
-            <p class="text-xs font-semibold uppercase tracking-wider accent">Secure Controls Framework</p>
-            <h3 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">Every capability runs inside the controls.</h3>
-            <p class="mt-4 text-sm sm:text-base muted leading-relaxed">ArthaShield makes your CRM and workflows smarter, with safe, human-in-the-loop oversight. Each step is governed, explainable and audit-ready.</p>
-            <ul class="mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
-              <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Human in the loop on decisions</li>
-              <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Explainable, audit-ready outputs</li>
-              <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Governance controls before go-live</li>
-              <li class="flex gap-3"><span class="accent" aria-hidden="true">›</span>Ongoing monitoring of AI behaviour</li>
-            </ul>
-            <div class="mt-7 pt-6 border-t hairline">
-              <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Orchestration agents that act</p>
-              <div class="mt-3 flex flex-wrap gap-2 text-xs font-medium">
-                <span class="rounded-full border hairline px-3 py-1">KYC Risk Agent</span>
-                <span class="rounded-full border hairline px-3 py-1">Fraud Agent</span>
-                <span class="rounded-full border hairline px-3 py-1">Case Agent</span>
-                <span class="rounded-full border hairline px-3 py-1">Reg Search Agent</span>
-              </div>
-            </div>
-            <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href="arthashieldfeatures.html" class="btn-primary">See all features</a>
-              <a href="ai-security.html" class="link-arrow">How we secure AI <span aria-hidden="true">›</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-24 sm:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-3xl mx-auto fade-up">
-          <h2 class="headline text-4xl sm:text-5xl font-extrabold">How ArthaShield works.</h2>
-          <p class="mt-5 text-lg muted">Risk readiness, ongoing monitoring, governance controls and audit-ready outputs — generated automatically, in one platform.</p>
-        </div>
-
-        <div class="mt-16 grid gap-px md:grid-cols-3 rounded-3xl overflow-hidden border hairline bg-[color:var(--line)] fade-up">
-          <div class="bg-[color:var(--bg)] p-8 sm:p-10">
-            <div class="text-sm font-semibold muted">01</div>
-            <h3 class="mt-6 text-2xl font-bold tracking-tight">AI Risk Readiness</h3>
-            <p class="mt-3 text-sm muted leading-relaxed">Pre-deployment risk checks so every AI model is compliant, explainable and audit-ready before go-live.</p>
-            <a href="pdi-maintenance.html" class="link-arrow mt-6 text-sm">AI Risk Monitor <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="bg-[color:var(--bg)] p-8 sm:p-10">
-            <div class="text-sm font-semibold muted">02</div>
-            <h3 class="mt-6 text-2xl font-bold tracking-tight">Ongoing Monitoring</h3>
-            <p class="mt-3 text-sm muted leading-relaxed">Classifies and analyses incoming cases to detect drift, anomalies and compliance violations.</p>
-            <a href="pdi-maintenance.html#ongoing-autopilot" class="link-arrow mt-6 text-sm">Control Center <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="bg-[color:var(--bg)] p-8 sm:p-10">
-            <div class="text-sm font-semibold muted">03</div>
-            <h3 class="mt-6 text-2xl font-bold tracking-tight">Governance &amp; Audit</h3>
-            <p class="mt-3 text-sm muted leading-relaxed">Role-based approvals, audit-ready dashboards and ISO-aligned governance controls.</p>
-            <a href="governance-audit.html" class="link-arrow mt-6 text-sm">Governance <span aria-hidden="true">›</span></a>
-          </div>
-        </div>
-
-        <div class="mt-12 text-center">
-          <a href="autopilot-assistant.html" class="btn-primary">See ArthaShield in Action</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="px-3 sm:px-6 pb-24 sm:pb-32">
-      <style>
-        @keyframes aswFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-        @keyframes aswSpark { 0%,100%{opacity:.45;transform:scale(.85)} 50%{opacity:1;transform:scale(1.15)} }
-        @keyframes aswBlink { 0%,92%,100%{transform:scaleY(1)} 96%{transform:scaleY(.12)} }
-        .asw-float{ animation:aswFloat 4s ease-in-out infinite; transform-origin:center; }
-        .asw-spark{ animation:aswSpark 2s ease-in-out infinite; transform-origin:120px 16px; }
-        .asw-eyes{ animation:aswBlink 5s ease-in-out infinite; transform-origin:120px 110px; }
-        @media (prefers-reduced-motion: reduce){ .asw-float,.asw-spark,.asw-eyes{ animation:none; } }
-      </style>
-      <div class="mx-auto max-w-6xl surface rounded-[2rem] overflow-hidden fade-up">
-        <div class="grid md:grid-cols-2 items-center gap-8 p-8 sm:p-14">
-          <div class="order-2 md:order-1 flex justify-center">
-            <div class="relative">
-              <div class="absolute -top-1 right-0 sm:-right-6 bg-[color:var(--text)] text-[color:var(--bg)] text-xs font-medium px-3 py-1.5 rounded-full rounded-br-sm shadow-lg">What should happen next?</div>
-              <svg viewBox="0 0 240 270" class="w-56 h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arthi, the ArthaShield agent mascot">
-                <defs>
-                  <linearGradient id="aswGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#4f46e5"/>
-                  </linearGradient>
-                </defs>
-                <ellipse cx="120" cy="252" rx="64" ry="9" fill="#6366f1" opacity="0.18"/>
-                <g class="asw-float">
-                  <circle cx="46" cy="122" r="14" fill="url(#aswGrad)"/>
-                  <circle cx="194" cy="122" r="14" fill="url(#aswGrad)"/>
-                  <line x1="120" y1="48" x2="120" y2="24" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-                  <g class="asw-spark">
-                    <circle cx="120" cy="16" r="8" fill="#818cf8"/>
-                    <circle cx="120" cy="16" r="3" fill="#ffffff"/>
+        <div class="relative mx-auto max-w-5xl px-5 sm:px-8 mt-12 grid gap-4 md:grid-cols-3 fade-up">
+          <article class="cal-module m-compass">
+            <div class="cal-mascot">
+              <svg viewBox="0 0 240 270" class="arthi" role="img" aria-label="Arthi looking curious while planning with Compass">
+                <ellipse cx="120" cy="252" rx="60" ry="8" fill="#38bdf8" opacity="0.2"/>
+                <g class="arthi-float">
+                  <use href="#arthiBody" fill="url(#arthiCompass)"/>
+                  <circle cx="120" cy="17" r="8" fill="#7dd3fc"/>
+                  <g class="arthi-blink">
+                    <circle cx="104" cy="112" r="11" fill="#e0f2fe"/>
+                    <circle cx="136" cy="112" r="11" fill="#e0f2fe"/>
+                    <g class="arthi-glance">
+                      <circle cx="105" cy="112" r="4.5" fill="#0f172a"/>
+                      <circle cx="137" cy="112" r="4.5" fill="#0f172a"/>
+                    </g>
                   </g>
-                  <rect x="50" y="48" width="140" height="150" rx="42" fill="url(#aswGrad)"/>
-                  <rect x="66" y="58" width="108" height="26" rx="13" fill="#ffffff" opacity="0.12"/>
-                  <rect x="72" y="86" width="96" height="56" rx="28" fill="#0f172a"/>
-                  <g class="asw-eyes">
-                    <circle cx="104" cy="110" r="11" fill="#e0f2fe"/>
-                    <circle cx="107" cy="112" r="4" fill="#1e293b"/>
-                    <circle cx="100" cy="106" r="2.4" fill="#ffffff"/>
-                    <circle cx="136" cy="110" r="11" fill="#e0f2fe"/>
-                    <circle cx="139" cy="112" r="4" fill="#1e293b"/>
-                    <circle cx="132" cy="106" r="2.4" fill="#ffffff"/>
+                  <path d="M94 97 Q103 94 112 97" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path d="M128 95 Q137 88 146 94" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="121" cy="131" rx="4.5" ry="4" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+                  <circle cx="120" cy="173" r="19" fill="#ffffff" opacity="0.95"/>
+                  <g class="arthi-needle">
+                    <path d="M120 158 L125.5 173 L114.5 173 Z" fill="#2563eb"/>
+                    <path d="M120 188 L125.5 173 L114.5 173 Z" fill="#94a3b8"/>
                   </g>
-                  <path d="M108 127 Q120 137 132 127" stroke="#38bdf8" stroke-width="4" fill="none" stroke-linecap="round"/>
-                  <circle cx="88" cy="123" r="5" fill="#f472b6" opacity="0.35"/>
-                  <circle cx="152" cy="123" r="5" fill="#f472b6" opacity="0.35"/>
-                  <path d="M120 152 l18 7 v12 c0 13 -9 20 -18 25 c-9 -5 -18 -12 -18 -25 v-12 z" fill="#ffffff" opacity="0.95"/>
-                  <path d="M112 173 l6 6 l11 -12" stroke="#2563eb" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="120" cy="173" r="2.5" fill="#0f172a"/>
                 </g>
               </svg>
+              <p class="arthi-say">Hmm, let's map this out.</p>
             </div>
-          </div>
+            <p class="cal-role mt-5">Plan &amp; estimate</p>
+            <h3 class="mt-3">Compass</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">Turns a plain-language business goal into a project plan with an effort, cost and timeline estimate.</p>
+          </article>
+          <article class="cal-module m-anchor">
+            <div class="cal-mascot">
+              <svg viewBox="0 0 240 270" class="arthi" role="img" aria-label="Arthi looking calm and steady while approving work with Anchor">
+                <ellipse cx="120" cy="252" rx="64" ry="9" fill="#818cf8" opacity="0.22"/>
+                <g class="arthi-breathe">
+                  <use href="#arthiBody" fill="url(#arthiAnchor)"/>
+                  <circle cx="120" cy="17" r="8" fill="#a5b4fc"/>
+                  <path d="M95 114 Q104 104 113 114" stroke="#e0e7ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                  <path d="M127 114 Q136 104 145 114" stroke="#e0e7ff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                  <path d="M106 126 Q120 139 134 126" stroke="#a5b4fc" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="88" cy="124" r="5" fill="#f472b6" opacity="0.35"/>
+                  <circle cx="152" cy="124" r="5" fill="#f472b6" opacity="0.35"/>
+                  <circle cx="120" cy="173" r="19" fill="#ffffff" opacity="0.95"/>
+                  <g fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="120" cy="162" r="3.5"/>
+                    <path d="M120 166 V186"/>
+                    <path d="M113 171 H127"/>
+                    <path d="M109 178 Q111 187 120 187 Q129 187 131 178"/>
+                  </g>
+                </g>
+              </svg>
+              <p class="arthi-say">Approved. Holding steady.</p>
+            </div>
+            <p class="cal-role mt-5">Assign &amp; approve</p>
+            <h3 class="mt-3">Anchor</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">Assigns work to people, AI agents or workflows, with clear limits and maker-checker sign-off for high-risk tasks.</p>
+          </article>
+          <article class="cal-module m-lighthouse">
+            <div class="cal-mascot">
+              <svg viewBox="0 0 240 270" class="arthi" role="img" aria-label="Arthi looking alert while watching every agent with Lighthouse">
+                <ellipse cx="120" cy="252" rx="60" ry="8" fill="#c084fc" opacity="0.2"/>
+                <g class="arthi-float">
+                  <polygon class="arthi-beam" points="114,17 20,-6 20,40" fill="url(#arthiBeamL)"/>
+                  <polygon class="arthi-beam arthi-beam-late" points="126,17 220,-6 220,40" fill="url(#arthiBeamR)"/>
+                  <use href="#arthiBody" fill="url(#arthiLighthouse)"/>
+                  <circle class="arthi-halo" cx="120" cy="17" r="15" fill="#c4b5fd" opacity="0.35"/>
+                  <circle cx="120" cy="17" r="8" fill="#faf5ff"/>
+                  <path d="M93 96 L112 99" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M128 99 L147 96" stroke="#d8b4fe" stroke-width="3" stroke-linecap="round"/>
+                  <g class="arthi-blink">
+                    <circle cx="104" cy="113" r="12" fill="#f5f3ff"/>
+                    <circle cx="136" cy="113" r="12" fill="#f5f3ff"/>
+                    <g class="arthi-scan">
+                      <circle cx="104" cy="113" r="4" fill="#0f172a"/>
+                      <circle cx="136" cy="113" r="4" fill="#0f172a"/>
+                    </g>
+                  </g>
+                  <path d="M111 131 H129" stroke="#d8b4fe" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M120 155 l18 7 v11 c0 12 -9 19 -18 24 c-9 -5 -18 -12 -18 -24 v-11 z" fill="#ffffff" opacity="0.95"/>
+                  <path d="M112 175 l6 6 l11 -12" stroke="#7c3aed" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+              <p class="arthi-say">Eyes on every agent.</p>
+            </div>
+            <p class="cal-role mt-5">Monitor &amp; audit</p>
+            <h3 class="mt-3">Lighthouse</h3>
+            <p class="mt-2 text-sm text-white/65 leading-relaxed">Tracks every AI agent in one dashboard — alerts, AI spend and a full audit trail, plus a kill switch.</p>
+          </article>
+        </div>
 
-          <div class="order-1 md:order-2 text-center md:text-left">
-            <p class="text-sm font-semibold accent mb-3">Shaping what's next</p>
-            <h2 class="headline text-4xl sm:text-5xl font-extrabold">Meet the agents behind the next move.</h2>
-            <p class="mt-5 muted max-w-lg mx-auto md:mx-0 leading-relaxed">
-              Autonomous, human-approved AI agents for RRBs, UCBs, NBFCs and Fintechs — across KYC, AML, credit, collections, settlement and complaints. Each one turns a challenge into an action.
-            </p>
-            <a href="agentic-use-cases.html" class="btn-primary mt-8">
-              Explore the top 10 agentic use cases
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5-5 5M6 12h12"/></svg>
-            </a>
+        <div class="relative flex flex-col sm:flex-row items-center justify-center gap-5 px-5 pt-10 pb-14 sm:pb-16">
+          <a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="btn-primary">Explore CAL <span aria-hidden="true">↗</span></a>
+          <a href="https://cal.arthashield.org/estimate" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-medium text-sky-300 hover:underline underline-offset-4">Estimate your AI project — free <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Solutions -->
+    <section id="solutions" class="bg-alt glow-top py-24 sm:py-28 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto fade-up">
+          <p class="eyebrow">Solutions</p>
+          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">Built for financial services.</h2>
+          <p class="mt-5 text-lg muted">Capabilities we configure and deliver with each institution.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-2 max-w-4xl mx-auto">
+          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-decide fade-up">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-xl font-bold tracking-tight">Connected Financial Data</h3>
+              <span class="status status-demo">Demo</span>
+            </div>
+            <p class="mt-3 text-sm muted leading-relaxed">A knowledge graph that connects customers, transactions, risks and regulations, so decisions rest on the full picture.</p>
+            <a href="knowledge-graph.html" class="link-arrow mt-auto pt-6 text-sm">Knowledge Graph <span aria-hidden="true">›</span></a>
+          </article>
+
+          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-act fade-up">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-xl font-bold tracking-tight">Case Triage</h3>
+              <span class="status status-early">Early access</span>
+            </div>
+            <p class="mt-3 text-sm muted leading-relaxed">Classify, prioritise and de-duplicate complaints and cases, with an audit trail at every step.</p>
+            <a href="CaseIntelligence.html" class="link-arrow mt-auto pt-6 text-sm">Case Triage <span aria-hidden="true">›</span></a>
+          </article>
+
+          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-protect fade-up">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-xl font-bold tracking-tight">RBI AI Guidance</h3>
+              <span class="status status-live">Advisory</span>
+            </div>
+            <p class="mt-3 text-sm muted leading-relaxed">Prepare for RBI's AI expectations: the FREE-AI recommendations and draft model risk guidance, from model inventory to board oversight.</p>
+            <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="link-arrow mt-auto pt-6 text-sm">Request a readiness review <span aria-hidden="true">›</span></a>
+          </article>
+
+          <article class="surface rounded-3xl p-8 flex flex-col card-lift card-accent tint-understand fade-up">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="text-xl font-bold tracking-tight">DPDP Solutions</h3>
+              <span class="status status-live">Advisory</span>
+            </div>
+            <p class="mt-3 text-sm muted leading-relaxed">Readiness for the Digital Personal Data Protection Act: data discovery, consent and notices, rights requests, retention and breach response.</p>
+            <a href="get-started.html#dpdp" class="link-arrow mt-auto pt-6 text-sm">See DPDP services <span aria-hidden="true">›</span></a>
+          </article>
+        </div>
+
+        <p class="mt-8 text-center text-xs muted fade-up">Demo: working prototype. Early access: being built with a limited set of institutions. Advisory: delivered as a consulting engagement.</p>
+        <p class="mt-2 text-center text-xs muted max-w-3xl mx-auto fade-up">RBI's FREE-AI report sets out recommendations, and its June 2026 model risk guidance was issued as a draft. ArthaShield is not affiliated with the RBI, and this is not legal advice.</p>
+      </div>
+    </section>
+
+    <!-- Consulting -->
+    <section id="consulting" class="py-24 sm:py-28 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto fade-up">
+          <p class="eyebrow">Consulting</p>
+          <h2 class="headline mt-4 text-4xl sm:text-5xl font-extrabold">Find the right opportunity. Then build it properly.</h2>
+        </div>
+
+        <div class="mt-14 grid gap-10 md:grid-cols-3">
+          <div class="rule-top tint-understand fade-up">
+            <p class="text-xs font-semibold uppercase tracking-[.14em] tinted">Understand</p>
+            <h3 class="mt-2 text-xl font-bold tracking-tight">Business Design &amp; Product Strategy</h3>
+            <p class="mt-3 text-sm muted leading-relaxed">Business design, product discovery, strategy and roadmaps, and innovation workshops.</p>
           </div>
+          <div class="rule-top tint-decide fade-up">
+            <p class="text-xs font-semibold uppercase tracking-[.14em] tinted">Decide · Protect</p>
+            <h3 class="mt-2 text-xl font-bold tracking-tight">AI &amp; Technology Advisory</h3>
+            <p class="mt-3 text-sm muted leading-relaxed">Enterprise AI strategy, readiness assessments, architecture and responsible AI governance.</p>
+          </div>
+          <div class="rule-top tint-act fade-up">
+            <p class="text-xs font-semibold uppercase tracking-[.14em] tinted">Act</p>
+            <h3 class="mt-2 text-xl font-bold tracking-tight">Transformation &amp; Implementation</h3>
+            <p class="mt-3 text-sm muted leading-relaxed">Proofs of concept, AI implementation, workflow automation and solution architecture.</p>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center fade-up">
+          <a href="#contact" class="link-arrow">Discuss an engagement <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </section>
 
-    <section id="credibility" class="bg-alt py-24 sm:py-32 scroll-mt-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="text-center max-w-3xl mx-auto fade-up">
-          <h2 class="headline text-4xl sm:text-5xl font-extrabold">Built on global<br class="hidden sm:block"/> compliance standards.</h2>
-          <p class="mt-5 text-lg muted">We align with leading AI governance programmes and research to keep our approach auditable, principled and regulator-friendly.</p>
+    <!-- Contact -->
+    <section id="contact" class="glow-bottom py-24 sm:py-28 scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-12 gap-12 lg:items-center">
+        <div class="lg:col-span-5 fade-up">
+          <p class="eyebrow">Contact</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Let's Understand the Challenge. <span class="text-gradient">Build the Right Solution.</span></h2>
+          <p class="mt-6 text-lg muted">Tell us what you're working on. We'll get back to you.</p>
+          <p class="mt-6 text-sm muted">Or email <a href="mailto:anandsanghvi@arthashield.org" class="link-arrow">anandsanghvi@arthashield.org</a></p>
         </div>
 
-        <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="surface rounded-3xl p-8 flex flex-col gap-5 fade-up">
-            <div class="flex items-center gap-4">
-              <img loading="lazy" decoding="async" src="scf-media.png" alt="Secure Controls Framework logo" class="h-12 w-12 rounded-xl bg-white object-contain p-1"/>
-              <h3 class="text-lg font-semibold tracking-tight">Secure Controls Framework (SCF)</h3>
+        <div class="lg:col-span-7 fade-up">
+          <p id="contactThanks" class="mb-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 px-5 py-4 text-sm" role="status" hidden>Thank you — your message has been sent. We'll be in touch shortly.</p>
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?submitted=true#contact" class="surface rounded-3xl p-6 sm:p-8 space-y-4">
+            <input type="hidden" name="form-name" value="contact">
+            <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Name</span>
+                <input type="text" name="name" autocomplete="name" class="field" required>
+              </label>
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Work email</span>
+                <input type="email" name="email" autocomplete="email" class="field" required>
+              </label>
             </div>
-            <p class="text-sm muted leading-relaxed">A comprehensive open-source cybersecurity and privacy control library that unifies fragmented requirements into a single, auditable control system — enabling faster execution, simpler audits and scalable governance as regulations evolve.</p>
-            <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
-              <a href="https://securecontrolsframework.com/free-scf-content/scf-download/" target="_blank" rel="noopener noreferrer" class="link-arrow text-sm">Download SCF <span aria-hidden="true">↗</span></a>
-              <div class="flex gap-2 text-xs muted">
-                <span class="px-2.5 py-1 rounded-full border hairline">Research-backed</span>
-                <span class="px-2.5 py-1 rounded-full border hairline">Auditable</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="surface rounded-3xl p-8 flex flex-col gap-5 fade-up">
-            <div class="flex items-center gap-4">
-              <img loading="lazy" decoding="async" src="world-economic-forum-1.svg" alt="World Economic Forum logo" class="h-12 w-12 rounded-xl object-contain"/>
-              <h3 class="text-lg font-semibold tracking-tight">World Economic Forum — AI Governance Alliance</h3>
-            </div>
-            <p class="text-sm muted leading-relaxed">Practical, multi-stakeholder playbooks for aligning AI deployment with public interest and regulatory expectations. We use its cross-industry standards and checklists for governance-ready product design and stakeholder reporting.</p>
-            <div class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
-              <a href="https://initiatives.weforum.org/ai-governance-alliance/home" target="_blank" rel="noopener noreferrer" class="link-arrow text-sm">Explore WEF Alliance <span aria-hidden="true">↗</span></a>
-              <div class="flex gap-2 text-xs muted">
-                <span class="px-2.5 py-1 rounded-full border hairline">Multi-stakeholder</span>
-                <span class="px-2.5 py-1 rounded-full border hairline">Practical</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <p class="mt-8 text-center text-xs muted">We reference these programmes to show our alignment with global governance thinking.</p>
-      </div>
-    </section>
-
-    <section id="trust-compliance" class="py-24 sm:py-32">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col lg:flex-row gap-12 lg:items-center">
-          <div class="flex-1 fade-up">
-            <h2 class="headline text-4xl sm:text-5xl font-extrabold">Trust, by design.</h2>
-            <p class="mt-5 text-lg muted max-w-2xl">Every AI decision is traceable and audit-ready. No black-box risk.</p>
-
-            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
-              <div class="flex items-start gap-4">
-                <svg class="h-6 w-6 flex-shrink-0 accent" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-                </svg>
-                <div>
-                  <div class="font-semibold">Explainable decisions</div>
-                  <div class="mt-1 text-sm muted">Traceable reasoning for model outputs, designed for auditor review.</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-4">
-                <svg class="h-6 w-6 flex-shrink-0 accent" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7h18M3 12h18M3 17h18"/>
-                </svg>
-                <div>
-                  <div class="font-semibold">Audit trail &amp; versioning</div>
-                  <div class="mt-1 text-sm muted">Immutable logs of model changes, decision contexts and compliance actions.</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-4">
-                <svg class="h-6 w-6 flex-shrink-0 accent" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                <div>
-                  <div class="font-semibold">Governance controls</div>
-                  <div class="mt-1 text-sm muted">Role-based approvals, policy guardrails and human-in-the-loop checkpoints.</div>
-                </div>
-              </div>
-              <div class="flex items-start gap-4">
-                <svg class="h-6 w-6 flex-shrink-0 accent" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>
-                </svg>
-                <div>
-                  <div class="font-semibold">Certification readiness</div>
-                  <div class="mt-1 text-sm muted">Designed to align with ISO/IEC 42001:2023 AI management systems.</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-10 flex flex-wrap items-center gap-6">
-              <a href="api-platform.html" class="btn-primary">API Reference</a>
-              <a href="arthashieldfeatures.html#contact" class="link-arrow">Request a technical brief <span aria-hidden="true">›</span></a>
-            </div>
-          </div>
-
-          <div class="w-full lg:w-80 flex-shrink-0 fade-up">
-            <div class="surface rounded-3xl p-8 text-center">
-              <img loading="lazy" decoding="async" src="ISO-42001-2023-1.webp" alt="ISO/IEC 42001:2023 badge" class="mx-auto h-24 w-24 rounded-2xl bg-white object-contain p-2"/>
-              <div class="mt-5 font-semibold">ISO/IEC 42001:2023</div>
-              <div class="mt-2 text-sm muted">Aligned AI management practices for governance &amp; safety.</div>
-              <div class="mt-4 text-xs muted leading-relaxed">Designed with ISO alignment in mind — supporting the auditability, governance and explainability modern regulators require.</div>
-            </div>
-          </div>
+            <label class="block">
+              <span class="block text-sm font-medium mb-1.5">What would you like to discuss?</span>
+              <textarea name="message" rows="4" class="field" required></textarea>
+            </label>
+            <button type="submit" class="btn-primary w-full justify-center">Start a Conversation</button>
+          </form>
         </div>
       </div>
     </section>
@@ -443,63 +599,71 @@
   </main>
 
   <footer class="bg-alt border-t hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <a href="knowledge-graph.html" class="group mb-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl kg-stage px-6 py-5 text-white">
-        <div>
-          <div class="text-xs font-medium text-white/60">New</div>
-          <div class="text-lg font-semibold tracking-tight">The ArthaShield Knowledge Graph</div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+            <img loading="lazy" decoding="async" src="artha_shield_logo.webp" alt="" width="32" height="32" class="h-8 w-8 rounded-lg bg-white object-contain"/>
+            <span>ArthaShield</span>
+          </a>
+          <p class="mt-4 text-base font-bold tracking-tight"><span class="t-understand">Understand.</span> <span class="t-decide">Decide.</span> <span class="t-protect">Protect.</span> <span class="t-act">Act.</span></p>
         </div>
-        <span class="inline-flex items-center gap-1 text-sm font-medium text-sky-300 group-hover:underline underline-offset-4">Connect the dots <span aria-hidden="true">›</span></span>
-      </a>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
-        <div>
-          <h4 class="font-semibold mb-4">Solutions</h4>
-          <ul class="space-y-2.5 muted">
-            <li><a href="pdi-maintenance.html" class="hover:text-[color:var(--text)]">Complaint Intelligence</a></li>
-            <li><a href="pdi-maintenance.html" class="hover:text-[color:var(--text)]">AI Based KYC Risk Detection</a></li>
-            <li><a href="autopilot-assistant.html" class="hover:text-[color:var(--text)]">Regulatory Copilot</a></li>
-            <li><a href="#" class="hover:text-[color:var(--text)]">Dispute Resolution Engine</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold mb-4">Flagship Offering</h4>
-          <ul class="space-y-2.5 muted">
-            <li><a href="CaseIntelligence.html" class="hover:text-[color:var(--text)]">AI based Case Intelligence</a></li>
-            <li><a href="responsible-design.html" class="hover:text-[color:var(--text)]">Responsible Design Loop™ ♾️</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold mb-4">Data Security</h4>
-          <ul class="space-y-2.5 muted">
-            <li><a href="ai-security.html#llm-judge" class="hover:text-[color:var(--text)]">LLM-as-Judge</a></li>
-            <li><a href="ai-security.html#agentic-security" class="hover:text-[color:var(--text)]">Agentic Security</a></li>
-            <li><a href="#" class="hover:text-[color:var(--text)]">NIST AI RMF</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold mb-4">Resources</h4>
-          <ul class="space-y-2.5 muted">
-            <li><a href="knowledge-graph.html" class="font-medium text-[color:var(--text)] hover:underline underline-offset-4">Knowledge Graph</a></li>
-            <li><a href="arthashield-graph-js/index.html" class="hover:text-[color:var(--text)]">Intelligence Modeler</a></li>
-            <li><a href="agentic-use-cases.html" class="hover:text-[color:var(--text)]">Agentic AI Use Cases</a></li>
-            <li><a href="how-case-intel-works.html" class="hover:text-[color:var(--text)]">Case Intelligence Architecture</a></li>
-            <li><a href="api-platform.html" class="hover:text-[color:var(--text)]">API Documentation</a></li>
-          </ul>
+        <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+          <div>
+            <h3 class="font-semibold mb-4">Platform</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="hover:text-[color:var(--text)]">CAL</a></li>
+              <li>Studio</li>
+              <li>Vault</li>
+              <li>Forge</li>
+              <li>Shield</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Solutions</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="knowledge-graph.html" class="hover:text-[color:var(--text)]">Connected Financial Data</a></li>
+              <li><a href="CaseIntelligence.html" class="hover:text-[color:var(--text)]">Case Triage</a></li>
+              <li><a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="hover:text-[color:var(--text)]">RBI AI Guidance</a></li>
+              <li><a href="get-started.html#dpdp" class="hover:text-[color:var(--text)]">DPDP Solutions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Resources</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="arthashield-graph-js/index.html" class="hover:text-[color:var(--text)]">Graph Modeler</a></li>
+              <li><a href="agentic-use-cases.html" class="hover:text-[color:var(--text)]">Agentic AI Use Cases</a></li>
+              <li><a href="api-platform.html" class="hover:text-[color:var(--text)]">API Documentation</a></li>
+              <li><a href="general-blog.html" class="hover:text-[color:var(--text)]">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Company</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="#about" class="hover:text-[color:var(--text)]">About</a></li>
+              <li><a href="careers.html" class="hover:text-[color:var(--text)]">Careers</a></li>
+              <li><a href="survey.html" class="hover:text-[color:var(--text)]">Practitioner survey</a></li>
+              <li><a href="#contact" class="hover:text-[color:var(--text)]">Contact</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div class="border-t hairline mt-14 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs muted">
-        <p>© 2026 ArthaShield. All rights reserved.</p>
-        <div class="flex gap-6">
-          <a href="#" class="hover:text-[color:var(--text)]">Privacy Policy</a>
-          <a href="#" class="hover:text-[color:var(--text)]">Terms of Service</a>
-        </div>
+      <div class="border-t hairline mt-12 pt-6 text-xs muted">
+        <p>© 2026 ArthaShield. All rights reserved. <a href="https://www.linkedin.com/company/arthashield/home/" target="_blank" rel="noopener noreferrer" aria-label="ArthaShield on LinkedIn (opens in a new tab)" style="display:inline-flex;align-items:center;gap:.35rem;vertical-align:middle;margin-left:.75rem;font-weight:600"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></p>
       </div>
     </div>
   </footer>
 
-<script src="js/site.js" defer></script>
-<script src="js/knowledge-graph.js" defer></script>
+<script src="js/site.js?v=4" defer></script>
+<script>
+  if (new URLSearchParams(location.search).get('submitted') === 'true') {
+    var thanks = document.getElementById('contactThanks');
+    if (thanks) thanks.hidden = false;
+    // Wait for the Tailwind CDN to finish styling, or the jump lands short of the section
+    window.addEventListener('load', function () { document.getElementById('contact').scrollIntoView(); });
+  }
+</script>
 </body>
 </html>
