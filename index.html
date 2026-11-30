@@ -67,7 +67,7 @@
   <link rel="stylesheet" href="css/home.css?v=17"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/relook.css?v=8"/>
-  <link rel="stylesheet" href="css/story.css?v=4"/>
+  <link rel="stylesheet" href="css/story.css?v=11"/>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
@@ -297,8 +297,8 @@
           Turning Business Challenges into Intelligent Products and Decisions.
         </p>
         <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-          <a href="#about" class="btn-primary">
-            Explore Our Capabilities
+          <a href="#solutions" class="btn-primary">
+            See How We Help
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7M12 21V3"/></svg>
           </a>
           <a href="#contact" class="link-arrow">Start a Conversation <span aria-hidden="true">›</span></a>
@@ -306,13 +306,110 @@
       </div>
     </section>
 
-    <!-- 01 Understand: who we work with -->
+    <!-- 01 Understand: who we work with, and how we help -->
     <section id="about" class="story stage-understand scroll-mt-20">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center fade-up">
         <p class="chapter"><b>01</b> Understand</p>
         <h2 class="headline">Built for <span class="accent-word">financial services.</span></h2>
-        <p class="story-lead">We start with the real business problem.</p>
+        <p class="story-lead">Customer, risk and compliance data sits in separate systems. We connect it, add context and help your teams act on it.</p>
         <div class="sector-art" role="img" aria-label="City buildings labelled Banks, NBFC, Insurance and Fintech"></div>
+
+        <div id="solutions" class="scroll-mt-24">
+          <h3 class="story-how">How we help</h3>
+          <div class="how" data-carousel role="region" aria-roledescription="carousel" aria-label="How we help">
+            <div class="how-tabs" role="group" aria-label="Choose a card">
+              <button type="button" data-go="0" aria-current="true">Connected Data</button>
+              <button type="button" data-go="1">Case Triage</button>
+              <button type="button" data-go="2">Knowledge Graph</button>
+            </div>
+            <ol class="how-track">
+              <li class="how-card how-data" aria-roledescription="slide" aria-label="1 of 3">
+                <div class="how-copy">
+                  <div class="how-meta"><p class="how-step">Connect</p><span class="status status-demo">Demo</span></div>
+                  <h4>Connected Financial Data</h4>
+                  <p>Connect fragmented financial information, systems and knowledge to establish a complete picture.</p>
+                  <a class="how-go" href="integration-agent.html">See how systems connect <span aria-hidden="true">›</span></a>
+                </div>
+                <div class="how-shot">
+                  <figure class="mac-window" role="img" aria-label="Illustration: a few lines of code connect Account Aggregator, GST, credit bureau, payment gateway, enterprise systems, mail and proprietary data into one view, with consent required">
+                    <div class="mac-bar"><span class="mac-dots"><i></i><i></i><i></i></span><span class="mac-title">connect.js</span></div>
+<pre><code><span class="c-dim">$</span> <span class="c-cmd">npm install</span> @arthashield/sdk
+
+<span class="c-key">import</span> { connect }
+  <span class="c-key">from</span> <span class="c-str">"@arthashield/sdk"</span>;
+
+<span class="c-key">await</span> connect({
+  sources: [
+    <span class="c-str">"account-aggregator"</span>, <span class="c-str">"gst"</span>,
+    <span class="c-str">"credit-bureau"</span>,
+    <span class="c-str">"payment-gateway"</span>,
+    <span class="c-str">"enterprise-systems"</span>,
+    <span class="c-str">"mail"</span>, <span class="c-str">"proprietary-data"</span>,
+  ],
+  consent: <span class="c-str">"required"</span>,
+});</code></pre>
+                    <div class="shot-foot"><span><b>✓</b> Consent first</span><span><b>✓</b> One connected view</span></div>
+                  </figure>
+                </div>
+              </li>
+              <li class="how-card how-triage" aria-roledescription="slide" aria-label="2 of 3">
+                <div class="how-copy">
+                  <div class="how-meta"><p class="how-step">Act</p><span class="status status-early">Early access</span></div>
+                  <h4>Case Triage</h4>
+                  <p>Complaint ingestion, classification, prioritisation, deduplication, routing and audit trails.</p>
+                  <a class="how-go" href="CaseIntelligence.html">See Case Triage <span aria-hidden="true">›</span></a>
+                </div>
+                <div class="how-shot">
+                  <figure class="mac-window" role="img" aria-label="Illustration: a complaint queue showing a high priority UPI case routed to the payments team, a linked duplicate, a medium priority card case, and the audit trail of the first case">
+                    <div class="mac-bar"><span class="mac-dots"><i></i><i></i><i></i></span><span class="mac-title">Case Triage queue</span></div>
+                    <ul class="queue">
+                      <li class="is-open"><strong>UPI debit not reversed</strong><span class="tag tag-high">High</span><small>CT-1042 · Payments → Payments team</small></li>
+                      <li><strong>Money debited, UPI failed</strong><span class="tag tag-dup">Duplicate</span><small>CT-1043 · Linked to CT-1042</small></li>
+                      <li><strong>Fee on a closed card</strong><span class="tag tag-mid">Medium</span><small>CT-1044 · Cards → Card services</small></li>
+                    </ul>
+                    <div class="trail">
+                      <p>Audit trail · CT-1042</p>
+                      <ol><li>Received</li><li>Classified</li><li>Prioritised</li><li>Routed</li></ol>
+                    </div>
+                    <div class="shot-foot"><span><b>✓</b> A person can override any step</span></div>
+                  </figure>
+                </div>
+              </li>
+              <li class="how-card how-graph" aria-roledescription="slide" aria-label="3 of 3">
+                <div class="how-copy">
+                  <div class="how-meta"><p class="how-step">Add context</p><span class="status status-demo">Demo</span></div>
+                  <h4>Financial Knowledge Graph</h4>
+                  <p>Connects customers, transactions, risks, regulations and operations into contextual intelligence.</p>
+                  <a class="how-go" href="knowledge-graph.html">Explore the Knowledge Graph <span aria-hidden="true">›</span></a>
+                </div>
+                <div class="how-shot">
+                  <figure class="mac-window" role="img" aria-label="Illustration: a graph linking a customer, account, transaction, merchant, regulation and operations, with a highlighted path to a risk signal and a suggested next step to review the transaction history">
+                    <div class="mac-bar"><span class="mac-dots"><i></i><i></i><i></i></span><span class="mac-title">Knowledge Graph</span></div>
+                    <div class="kg">
+                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                        <path class="kg-link" d="M15 50 L37 76 M37 76 L41 20 M37 76 L65 85 M65 85 L84 62 M84 62 L83 13 M65 41 L84 62"/>
+                        <path class="kg-path" d="M15 50 L41 20 L65 41 L83 13"/>
+                      </svg>
+                      <span class="kg-node is-on" style="left:15%;top:50%">Customer</span>
+                      <span class="kg-node is-on" style="left:41%;top:20%">Transaction</span>
+                      <span class="kg-node is-on" style="left:65%;top:41%">Merchant</span>
+                      <span class="kg-node is-risk" style="left:83%;top:13%">Risk signal</span>
+                      <span class="kg-node" style="left:37%;top:76%">Account</span>
+                      <span class="kg-node" style="left:65%;top:85%">Regulation</span>
+                      <span class="kg-node" style="left:84%;top:62%">Operations</span>
+                    </div>
+                    <div class="kg-insight"><b>Why it matters</b> Recent transactions differ from this customer's usual pattern.<em>Next step: review transaction history</em></div>
+                  </figure>
+                </div>
+              </li>
+            </ol>
+            <div class="how-arrows">
+              <button type="button" data-step="-1" aria-label="Previous card"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+              <button type="button" data-step="1" aria-label="Next card"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <p class="story-note">Demo: working prototype. Early access: being built with a limited set of institutions.</p>
+        </div>
       </div>
     </section>
 
@@ -369,19 +466,17 @@
       </div>
     </section>
 
-    <!-- 04 Act: solutions -->
-    <section id="solutions" class="story stage-act bg-alt scroll-mt-20">
+    <!-- 04 Act: regulatory advisory -->
+    <section id="act" class="story stage-act bg-alt scroll-mt-20">
       <div class="mx-auto max-w-4xl px-4 sm:px-6 text-center fade-up">
         <p class="chapter"><b>04</b> Act</p>
         <h2 class="headline">Start <span class="accent-word">where you are.</span></h2>
-        <p class="story-lead">Capabilities we configure and deliver with each institution.</p>
+        <p class="story-lead">Advisory engagements to help you prepare for new rules.</p>
         <ul class="story-list">
-          <li><a href="knowledge-graph.html"><h3>Connected Financial Data</h3><span class="status status-demo">Demo</span><p>Relationships between customers, transactions and risks.</p></a></li>
-          <li><a href="CaseIntelligence.html"><h3>Case Triage</h3><span class="status status-early">Early access</span><p>Classification, prioritisation and duplicate detection for cases.</p></a></li>
           <li><a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai"><h3>RBI AI Guidance</h3><span class="status status-live">Advisory</span><p>Prepare for RBI's AI recommendations and draft model risk guidance.</p></a></li>
           <li><a href="get-started.html#dpdp"><h3>DPDP Solutions</h3><span class="status status-live">Advisory</span><p>Readiness for the Digital Personal Data Protection Act, 2023.</p></a></li>
         </ul>
-        <p class="story-note">Demo: working prototype. Early access: being built with a limited set of institutions. Advisory: delivered as a consulting engagement. RBI's FREE-AI report sets out recommendations, and its June 2026 model risk guidance was issued as a draft. ArthaShield is not affiliated with the RBI, and this is not legal advice.</p>
+        <p class="story-note">Advisory: delivered as a consulting engagement. RBI's FREE-AI report sets out recommendations, and its June 2026 model risk guidance was issued as a draft. ArthaShield is not affiliated with the RBI, and this is not legal advice.</p>
       </div>
     </section>
 
@@ -439,13 +534,10 @@
 
         <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
           <div>
-            <h3 class="font-semibold mb-4">Platform</h3>
+            <h3 class="font-semibold mb-4">Offerings</h3>
             <ul class="space-y-2.5 muted">
               <li><a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="hover:text-[color:var(--text)]">CAL</a></li>
-              <li>Studio</li>
-              <li>Vault</li>
-              <li>Forge</li>
-              <li>Shield</li>
+              <li><a href="get-started.html#nexus-packages" class="hover:text-[color:var(--text)]">NEXUS</a></li>
             </ul>
           </div>
           <div>
@@ -485,6 +577,7 @@
   </footer>
 
 <script src="js/site.js?v=5" defer></script>
+<script src="js/home-carousel.js?v=4" defer></script>
 <script>
   if (new URLSearchParams(location.search).get('submitted') === 'true') {
     var thanks = document.getElementById('contactThanks');
