@@ -112,6 +112,12 @@ body.relook .site-shell.standalone {
   --bg: #f4efe6; --bg-alt: #ede7da; --surface: #fffcf6; --text: #17142b; --muted: #5c5773;
   --line: rgba(23, 20, 43, .11); --accent: #6d28d9; font-family: 'DM Sans', system-ui, sans-serif;
 }
+/* The light-mode block above outranks shell.css's .dark toggle (an extra element selector raises its
+   specificity), so header/footer text stays dark-on-dark unless night mode is restated here too. */
+.dark body.relook .site-shell.standalone:not(footer) {
+  --bg: #0f0b1f; --bg-alt: #151028; --surface: #1b1534; --text: #f4f0ff; --muted: #ada6c9;
+  --line: rgba(255, 255, 255, .1); --accent: #b9a0ff;
+}
 body.relook footer.site-shell.standalone { --text: #ffffff; --muted: rgba(255, 255, 255, .76); --line: rgba(255, 255, 255, .2); }
 @media (max-width: 640px) {
   body.relook .footer-art { height: 270px; background-image: url("../images/footer-robots-day-phone.svg"); }

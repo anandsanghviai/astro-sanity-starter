@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ArthaShield Connect — Connect Financial Data | ArthaShield</title>
+  <meta name="description" content="A developer-first toolkit to ingest, map and relate financial data from the systems you already have. Distributed through npm. Local-first, no vendor partnership required."/>
+  <link rel="canonical" href="https://arthashield.org/connect.html"/>
+  <link rel="icon" type="image/webp" href="artha_shield_logo.webp"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#0f0b1f" media="(prefers-color-scheme: dark)"/>
+
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="ArthaShield"/>
+  <meta property="og:url" content="https://arthashield.org/connect.html"/>
+  <meta property="og:title" content="ArthaShield Connect — Connect Financial Data"/>
+  <meta property="og:description" content="A developer-first toolkit to ingest, map and relate financial data. Distributed through npm. Local-first, no vendor partnership required."/>
+  <meta property="og:image" content="https://arthashield.org/artha_shield_logo.webp"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="ArthaShield Connect — Connect Financial Data"/>
+  <meta name="twitter:description" content="A developer-first toolkit to ingest, map and relate financial data. Distributed through npm."/>
+
+  <!-- Runs before paint so a saved night-mode choice never flashes white -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved) root.classList.toggle('dark', saved === 'dark');
+      root.classList.add('js');
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/relook-tailwind.js?v=1"></script>
+  <script>tailwind.config = { ...tailwind.config, darkMode: 'class' };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/shell.css?v=2"/>
+  <link rel="stylesheet" href="css/relook.css?v=9"/>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8L28KXK8PM');
+  </script>
+  <script async defer src="https://beampipe.io/js/tracker.js" data-beampipe-domain="arthashield.org"></script>
+
+  <style>
+    html,body{font-family:'Inter',system-ui,-apple-system,sans-serif}
+    body.relook h1,body.relook h2,body.relook h3{font-family:'Space Grotesk','DM Sans',system-ui,sans-serif}
+    .headline{letter-spacing:-0.03em;line-height:1.08}
+    .tag-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+    .tag-label::before{content:"";width:.4rem;height:.4rem;border-radius:9999px;background:var(--accent)}
+
+    .btn-primary{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;padding:.8rem 1.6rem;font-weight:600;font-size:.95rem;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 14px 30px -14px rgba(109,40,217,.65);transition:transform .2s,box-shadow .2s}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 18px 36px -12px rgba(109,40,217,.8)}
+    .btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;padding:.8rem 1.6rem;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--text);transition:background-color .2s,border-color .2s}
+    .btn-secondary:hover{background:rgba(0,0,0,.04);border-color:var(--line-strong)}
+    .dark .btn-secondary:hover{background:rgba(255,255,255,.08)}
+    .field{width:100%;border-radius:.75rem;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
+    .field::placeholder{color:var(--muted)}
+    .field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+
+    .card{border-radius:1.25rem;border:1px solid var(--line);background:var(--surface);padding:1.5rem;transition:border-color .2s,box-shadow .2s,transform .2s}
+    .card:hover{border-color:var(--line-strong);box-shadow:0 22px 44px -28px rgba(37,99,235,.45);transform:translateY(-2px)}
+    .card .ic{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:.75rem;background:color-mix(in srgb, var(--accent) 12%, transparent);color:var(--accent)}
+    .card .ic svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+    /* Developer-console code window, matching the homepage's connect.js illustration */
+    .code-window{overflow:hidden;border-radius:1rem;background:#150f2c;color:#ece9ff;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -30px rgba(21,15,44,.75)}
+    .code-bar{display:grid;grid-template-columns:3.75rem 1fr 3.75rem;align-items:center;padding:.65rem .9rem;border-bottom:1px solid rgba(255,255,255,.08);background:#231a43}
+    .code-dots{display:flex;gap:.4rem}
+    .code-dots i{width:.65rem;height:.65rem;border-radius:50%;background:#ff5f57}
+    .code-dots i:nth-child(2){background:#febc2e}
+    .code-dots i:nth-child(3){background:#a78bfa}
+    .code-title{text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.75rem;color:#bdb6dc}
+    .code-window pre{margin:0;padding:1.1rem 1.25rem;overflow-x:auto;font:400 .825rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .code-window code{font:inherit}
+    .c-dim{color:#8f87b8}.c-cmd{color:#f9a8d4}.c-key{color:#c4b5fd}.c-str{color:#7dd3fc}.c-fn{color:#93c5fd}.c-com{color:#6b6490;font-style:italic}
+    .shot-foot{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;padding:.7rem 1.1rem;border-top:1px solid rgba(255,255,255,.08);background:#1b1437;font-size:.75rem;color:#d9d4f5}
+    .copy-btn{margin-left:auto;font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.04em;color:#bdb6dc;border:1px solid rgba(255,255,255,.18);border-radius:.4rem;padding:.2rem .55rem;transition:background-color .2s,color .2s}
+    .copy-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+
+    /* Five-step workflow */
+    .steps{display:grid;gap:1.5rem;list-style:none;margin:0;padding:0}
+    .steps li{position:relative;padding-left:3.25rem}
+    .steps li::before{content:attr(data-n);position:absolute;left:0;top:0;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:9999px;border:1px solid var(--line-strong);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;color:var(--accent)}
+    .steps li:not(:last-child)::after{content:"";position:absolute;left:1.2rem;top:2.4rem;width:1px;height:calc(100% - 1.4rem);background:var(--line)}
+    @media (min-width:768px){ .steps{grid-template-columns:1fr;gap:1.75rem} }
+
+    /* Architecture flow */
+    .flow{display:flex;flex-direction:column;gap:0;border-radius:1rem;overflow:hidden;background:#150f2c;border:1px solid rgba(255,255,255,.1);padding:1.5rem}
+    .flow-step{display:flex;align-items:center;gap:.75rem;padding:.6rem .9rem;border-radius:.65rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font:500 .85rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#ece9ff}
+    .flow-arrow{display:flex;justify-content:center;padding:.3rem 0;color:#6b6490;font-size:1rem}
+    @media (min-width:768px){
+      .flow{flex-direction:row;align-items:center;flex-wrap:wrap}
+      .flow-step{flex:1 1 auto}
+      .flow-arrow{padding:0 .4rem}
+    }
+
+    /* FAQ accordion */
+    .acc{border-top:1px solid var(--line)}
+    .acc details{border-bottom:1px solid var(--line)}
+    .acc summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;cursor:pointer;list-style:none;font-size:1.05rem;font-weight:600;letter-spacing:-0.01em}
+    .acc summary::-webkit-details-marker{display:none}
+    .acc summary:hover{color:var(--accent)}
+    .acc-icon{position:relative;flex-shrink:0;width:1.85rem;height:1.85rem;border-radius:9999px;border:1px solid var(--line-strong);color:var(--muted);transition:transform .3s ease,border-color .3s,color .3s}
+    .acc-icon::before,.acc-icon::after{content:"";position:absolute;left:50%;top:50%;width:.7rem;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+    .acc-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+    .acc details[open] .acc-icon{transform:rotate(45deg);border-color:var(--accent);color:var(--accent)}
+    .acc-body{padding:0 2.5rem 1.4rem 0;color:var(--muted);line-height:1.65}
+
+    .pill-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+    .pill{padding:.4rem 1rem;border:1px solid var(--line);border-radius:9999px;background:var(--surface);font-size:.8125rem;font-weight:500;color:var(--muted)}
+  </style>
+</head>
+
+<body class="relook relook-legacy bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-shell standalone sticky top-0 z-40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mt-3 flex items-center justify-between rounded-2xl px-3 py-2 glass">
+        <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+          <img loading="eager" decoding="async" src="artha_shield_logo.webp" alt="" width="36" height="36" class="h-9 w-9 rounded-xl bg-white object-contain"/>
+          <span>ArthaShield</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-7 text-sm muted">
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaPlatform">Platform <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaSolutions">Solutions <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button type="button" class="mega-trigger" data-mega aria-expanded="false" aria-controls="megaConsulting">Consulting <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <a href="get-started.html" class="nav-item">Get Started</a>
+        </nav>
+
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" class="theme-toggle inline-flex h-9 w-9 items-center justify-center rounded-full muted hover:bg-black/5 dark:hover:bg-white/10" aria-label="Toggle night mode" title="Toggle night mode">
+            <svg class="icon-moon w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <svg class="icon-sun w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke-width="2"/>
+              <path stroke-linecap="round" stroke-width="2" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+          </button>
+          <a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="cal-glow cal-pill">Explore CAL<span class="sr-only"> (opens in a new tab)</span></a>
+          <button id="menuButton" type="button" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="megaPlatform" class="mega hidden lg:block" role="region" aria-label="Platform">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8">
+            <p class="mega-label">Platform</p>
+            <a href="index.html#cal" class="mega-feature mt-4">
+              <span class="flex flex-wrap items-center gap-2">
+                <span class="text-2xl font-extrabold tracking-tight">CAL</span>
+                <span class="badge-gradient">Most popular</span>
+                <span class="status status-early">In testing</span>
+              </span>
+              <span class="mt-1 block text-sm muted">Controlled AI Lifecycle — plan AI work, control AI agents, govern every action.</span>
+            </a>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <a href="index.html#cal" class="mega-link"><span class="font-semibold">Compass</span><span class="text-xs muted">Plan &amp; estimate</span><span class="mt-1 text-sm muted">Turn a business goal into a plan with effort, cost and timeline.</span></a>
+              <a href="index.html#cal" class="mega-link"><span class="font-semibold">Anchor</span><span class="text-xs muted">Assign &amp; approve</span><span class="mt-1 text-sm muted">Clear limits for every agent and maker-checker sign-off.</span></a>
+              <a href="index.html#cal" class="mega-link"><span class="font-semibold">Lighthouse</span><span class="text-xs muted">Monitor &amp; audit</span><span class="mt-1 text-sm muted">Alerts, AI spend and a full audit trail, with a kill switch.</span></a>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">Developers</p>
+            <a href="connect.html" aria-current="page" class="mega-promo mt-4">
+              <span class="font-semibold">ArthaShield Connect</span>
+              <span class="text-sm muted">Ingest, map and relate financial data. npm-distributed, local-first.</span>
+            </a>
+            <a href="get-started.html" class="link-arrow mt-6 text-sm">Plans and free tiers <span aria-hidden="true">›</span></a>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="megaSolutions" class="mega hidden lg:block" role="region" aria-label="Solutions">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8 grid grid-cols-2 gap-8">
+            <div>
+              <p class="font-semibold">Connected Financial Data</p>
+              <span class="status status-demo mt-2">Demo</span>
+              <p class="mt-3 text-sm muted">Relationships between customers, transactions and risks.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="knowledge-graph.html" class="mega-link">Knowledge Graph</a>
+                <a href="arthashield-graph-js/index.html" class="mega-link">Graph Modeler</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">Case Triage</p>
+              <span class="status status-early mt-2">Early access</span>
+              <p class="mt-3 text-sm muted">Classification, prioritisation and duplicate detection for cases.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="CaseIntelligence.html" class="mega-link">Overview</a>
+                <a href="how-case-intel-works.html" class="mega-link">How it works</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">RBI AI Guidance</p>
+              <span class="status status-live mt-2">Advisory</span>
+              <p class="mt-3 text-sm muted">Prepare for RBI's AI recommendations and draft model risk guidance.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="mega-link">Request a readiness review</a>
+              </div>
+            </div>
+            <div>
+              <p class="font-semibold">DPDP Solutions</p>
+              <span class="status status-live mt-2">Advisory</span>
+              <p class="mt-3 text-sm muted">Readiness for the Digital Personal Data Protection Act, 2023.</p>
+              <div class="mt-4 grid gap-1 text-sm">
+                <a href="get-started.html#dpdp" class="mega-link">DPDP services</a>
+              </div>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">See it in action</p>
+            <a href="autopilot-assistant.html" class="mega-promo mt-4">
+              <span class="font-semibold">Regulatory Copilot</span>
+              <span class="text-sm muted">Map RBI, DPDP and compliance frameworks to your workflows. Simulated demo.</span>
+            </a>
+            <p class="mega-label mt-7">Integrations</p>
+            <a href="connect.html" class="mega-promo mt-4">
+              <span class="font-semibold">ArthaShield Connect</span>
+              <span class="text-sm muted">Developer-first npm toolkit for financial data.</span>
+            </a>
+            <a href="integration-agent.html" class="mega-promo mt-3">
+              <span class="font-semibold">Integration Agent</span>
+              <span class="text-sm muted">CRM, core banking, email, APIs, chatbots and analytics.</span>
+            </a>
+            <a href="api-platform.html" class="link-arrow mt-5 text-sm">API Platform <span aria-hidden="true">›</span></a>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="megaConsulting" class="mega hidden lg:block" role="region" aria-label="Consulting">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mega-card grid grid-cols-12">
+          <div class="col-span-8 p-8">
+            <p class="mega-label">Consulting · NEXUS</p>
+            <p class="mt-3 text-lg font-bold tracking-tight">NEXUS — Business Design &amp; Product Innovation</p>
+            <p class="mt-1 text-sm muted">Turning Business Challenges into Intelligent Products and Decisions.</p>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <a href="get-started.html?offering=nexus&amp;package=discover" class="mega-link"><span class="font-semibold">Discover</span><span class="text-xs muted">Discovery &amp; Opportunity Report</span><span class="mt-1 text-sm muted">Get clarity on a problem you know you have.</span></a>
+              <a href="get-started.html?offering=nexus&amp;package=design" class="mega-link"><span class="font-semibold">Design</span><span class="text-xs muted">Product &amp; Solution Blueprint</span><span class="mt-1 text-sm muted">Turn an opportunity into a product or solution.</span></a>
+              <a href="get-started.html?offering=nexus&amp;package=transform" class="mega-link"><span class="font-semibold">Transform</span><span class="text-xs muted">Transformation &amp; Execution Roadmap</span><span class="mt-1 text-sm muted">Move from strategy to implementation.</span></a>
+            </div>
+          </div>
+          <aside class="col-span-4 mega-side p-8">
+            <p class="mega-label">How NEXUS works</p>
+            <p class="mt-4 text-sm muted">Consulting engagements, scoped and priced per engagement. Not software subscriptions.</p>
+            <div class="mt-5 grid justify-items-start gap-3 text-sm">
+              <a href="get-started.html#nexus-packages" class="link-arrow">Compare NEXUS packages <span aria-hidden="true">›</span></a>
+              <a href="index.html#consulting" class="link-arrow">All consulting services <span aria-hidden="true">›</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out lg:hidden">
+      <nav aria-label="Mobile" class="mx-4 mt-2 rounded-2xl glass shadow-xl p-5 space-y-4 text-[15px] max-h-[80vh] overflow-y-auto">
+        <div>
+          <button id="mobileCalBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileCalMenu">
+            <span>Platform</span>
+            <svg id="mobileCalArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileCalMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm">
+            <a href="index.html#cal" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-3"><span class="font-semibold">CAL</span><span class="flex gap-1.5"><span class="badge-gradient">Most popular</span><span class="status status-early">In testing</span></span></a>
+            <a href="connect.html" class="block pt-3 muted">ArthaShield Connect · developer toolkit</a>
+            <a href="get-started.html" class="block pt-3 muted">Plans and free tiers</a>
+          </div>
+        </div>
+        <div>
+          <button id="mobileSolutionsBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileSolutionsMenu">
+            <span>Solutions</span>
+            <svg id="mobileSolutionsArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileSolutionsMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm muted">
+            <a href="knowledge-graph.html" class="block pt-3">Connected Financial Data</a>
+            <a href="CaseIntelligence.html" class="block pt-3">Case Triage</a>
+            <a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="block pt-3">RBI AI Guidance</a>
+            <a href="get-started.html#dpdp" class="block pt-3">DPDP Solutions</a>
+            <a href="autopilot-assistant.html" class="block pt-3">See it in action: Regulatory Copilot</a>
+          </div>
+        </div>
+        <div>
+          <button id="mobileNexusBtn" type="button" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mobileNexusMenu">
+            <span>Consulting</span>
+            <svg id="mobileNexusArrow" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="mobileNexusMenu" class="dropdown overflow-hidden max-h-0 transition-all duration-300 pl-3 text-sm muted">
+            <a href="get-started.html?offering=nexus&amp;package=discover" class="block pt-3">NEXUS Discover</a>
+            <a href="get-started.html?offering=nexus&amp;package=design" class="block pt-3">NEXUS Design</a>
+            <a href="get-started.html?offering=nexus&amp;package=transform" class="block pt-3">NEXUS Transform</a>
+            <a href="index.html#consulting" class="block pt-3 accent">All consulting services</a>
+          </div>
+        </div>
+        <a href="get-started.html" class="nav-item block">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 glow-top overflow-hidden">
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 text-center">
+        <p class="tag-label justify-center">ArthaShield Connect <span class="status status-early" style="margin-left:.35rem">In development</span></p>
+        <h1 class="headline mt-5 text-4xl sm:text-6xl font-extrabold">Make financial data <span class="text-gradient">connected.</span></h1>
+        <p class="mt-6 text-lg sm:text-xl muted max-w-2xl mx-auto leading-relaxed">A developer-first toolkit to ingest, map and relate financial data from the systems you already have — so you're not rebuilding the same plumbing for every project.</p>
+
+        <div class="mt-10 mx-auto max-w-lg">
+          <figure class="code-window text-left">
+            <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-title">terminal</span></div>
+            <pre><code><span class="c-dim">$</span> <span class="c-cmd">npm install</span> @arthashield/sdk</code></pre>
+          </figure>
+        </div>
+
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#waitlist" class="btn-primary">Join Early Access</a>
+          <a href="#quickstart" class="link-arrow">View the quickstart <span aria-hidden="true">›</span></a>
+        </div>
+
+        <div class="mt-10 pill-row">
+          <span class="pill">Local-first</span>
+          <span class="pill">Your data stays on your infrastructure</span>
+          <span class="pill">No vendor partnership required</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- The problem -->
+    <section class="py-20 scroll-mt-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="tag-label">The problem</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Financial data is fragmented. Connecting it shouldn't be complicated.</h2>
+          <p class="mt-5 text-lg muted">Every fintech team runs into the same wall before they can build the product they actually set out to build.</p>
+        </div>
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+          <li class="card"><p>Customer records are spread across applications, each with its own shape.</p></li>
+          <li class="card"><p>Account and transaction information arrives in different structures from different sources.</p></li>
+          <li class="card"><p>Developers end up writing the same data-transformation logic on every new project.</p></li>
+          <li class="card"><p>Relationships between customers, accounts and transactions are hard to build and harder to maintain.</p></li>
+          <li class="card sm:col-span-2"><p>Every new financial application starts with integration work before any actual product work begins.</p></li>
+        </ul>
+        <p class="mt-8 text-lg muted max-w-2xl">You should be able to work with the financial data you already have — not rebuild connectivity infrastructure from scratch for every project.</p>
+      </div>
+    </section>
+
+    <!-- The solution: four primitives -->
+    <section class="bg-alt py-20 scroll-mt-20" id="primitives">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="tag-label justify-center">The approach</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Four primitives. One connected foundation.</h2>
+        </div>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></div>
+            <h3 class="mt-4 font-bold text-lg">Ingest</h3>
+            <p class="mt-2 text-sm muted">Bring data in from CSV, JSON, Excel and other supported local sources.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h6M4 12h6M4 17h6M16 7h4M16 17h4M14 12h6M10 7v10"/></svg></div>
+            <h3 class="mt-4 font-bold text-lg">Map</h3>
+            <p class="mt-2 text-sm muted">Map different source structures onto a common financial data model.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2L10 16M15.8 7.2L14 16M8.5 6h7"/></svg></div>
+            <h3 class="mt-4 font-bold text-lg">Relate</h3>
+            <p class="mt-2 text-sm muted">Establish relationships between customers, accounts and transactions.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg></div>
+            <h3 class="mt-4 font-bold text-lg">Query</h3>
+            <p class="mt-2 text-sm muted">Retrieve entities and explore their relationships through a simple programmatic interface.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-20 scroll-mt-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5">
+          <p class="tag-label">How it works</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">From raw files to connected answers, in five steps.</h2>
+          <p class="mt-5 text-lg muted">The first version runs on your own machine. No ArthaShield cloud account and no institutional vendor partnership required to get started.</p>
+        </div>
+        <ol class="steps lg:col-span-7">
+          <li data-n="1"><h3 class="font-semibold text-lg">Install the npm package</h3><p class="mt-1 muted">Add the SDK to your project with a single install command.</p></li>
+          <li data-n="2"><h3 class="font-semibold text-lg">Load your existing financial data</h3><p class="mt-1 muted">Point it at the CSV, JSON or Excel exports you already have.</p></li>
+          <li data-n="3"><h3 class="font-semibold text-lg">Map source fields to financial entities</h3><p class="mt-1 muted">Describe how your fields line up with customers, accounts and transactions.</p></li>
+          <li data-n="4"><h3 class="font-semibold text-lg">Define relationships between entities</h3><p class="mt-1 muted">Tell it how records connect — by customer ID, account number, or your own key.</p></li>
+          <li data-n="5"><h3 class="font-semibold text-lg">Query connected financial information</h3><p class="mt-1 muted">Ask for an entity and the related records come back with it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Developer quickstart -->
+    <section class="bg-alt py-20 scroll-mt-20" id="quickstart">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="tag-label justify-center">Developer quickstart</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">A few lines, not a few sprints.</h2>
+        </div>
+
+        <figure class="code-window mt-10 text-left">
+          <div class="code-bar"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-title">quickstart.js</span><button type="button" class="copy-btn" data-copy-target="qsCode">Copy</button></div>
+          <pre id="qsCode"><code><span class="c-dim">$</span> <span class="c-cmd">npm install</span> @arthashield/sdk
+
+<span class="c-key">import</span> { ArthaShield } <span class="c-key">from</span> <span class="c-str">"@arthashield/sdk"</span>;
+
+<span class="c-key">const</span> client = <span class="c-key">new</span> <span class="c-fn">ArthaShield</span>();
+
+<span class="c-key">await</span> client.<span class="c-fn">ingest</span>({
+  source: <span class="c-str">"./customers.csv"</span>,
+  entity: <span class="c-str">"customer"</span>,
+});
+
+<span class="c-key">await</span> client.<span class="c-fn">ingest</span>({
+  source: <span class="c-str">"./accounts.csv"</span>,
+  entity: <span class="c-str">"account"</span>,
+});
+
+<span class="c-key">await</span> client.<span class="c-fn">ingest</span>({
+  source: <span class="c-str">"./transactions.csv"</span>,
+  entity: <span class="c-str">"transaction"</span>,
+});
+
+<span class="c-key">await</span> client.<span class="c-fn">relate</span>({
+  from: <span class="c-str">"customer"</span>,
+  to: <span class="c-str">"account"</span>,
+  via: <span class="c-str">"customer_id"</span>,
+});
+
+<span class="c-key">const</span> result = <span class="c-key">await</span> client.<span class="c-fn">query</span>({
+  entity: <span class="c-str">"customer"</span>,
+  id: <span class="c-str">"CUST001"</span>,
+  include: [<span class="c-str">"accounts"</span>, <span class="c-str">"transactions"</span>],
+});</code></pre>
+          <div class="shot-foot"><span>Proposed interface, shown for illustration · subject to change before release</span></div>
+        </figure>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
+          <a href="https://www.npmjs.com/org/arthashield" target="_blank" rel="noopener" class="link-arrow">npm org ↗</a>
+          <a href="#quickstart" class="link-arrow">Quickstart <span aria-hidden="true">›</span></a>
+          <span class="muted">Examples &amp; GitHub repository — open to everyone at early access</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- What developers can build -->
+    <section class="py-20 scroll-mt-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="tag-label justify-center">What you can build</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">A foundation for connected financial products.</h2>
+        </div>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="card"><h3 class="font-bold text-lg">Customer 360</h3><p class="mt-2 text-sm muted">Connect customer, account and transaction records into one view.</p></div>
+          <div class="card"><h3 class="font-bold text-lg">Financial Data Explorer</h3><p class="mt-2 text-sm muted">Build connected, browsable views of your financial entities.</p></div>
+          <div class="card"><h3 class="font-bold text-lg">Lending Applications</h3><p class="mt-2 text-sm muted">Connect borrower, loan and repayment information.</p></div>
+          <div class="card"><h3 class="font-bold text-lg">Fraud Investigation</h3><p class="mt-2 text-sm muted">Explore relationships between accounts and transactions.</p></div>
+          <div class="card"><h3 class="font-bold text-lg">Financial AI Applications</h3><p class="mt-2 text-sm muted">Give an AI application structured, contextual financial data to work with.</p></div>
+        </div>
+        <p class="mt-8 text-sm muted max-w-2xl mx-auto text-center">Connect gives you the connected data foundation. It doesn't run fraud models, make lending decisions or operate AI agents by itself — that's your application, built on top of it.</p>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="bg-alt py-20 scroll-mt-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="tag-label justify-center">Architecture</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Local-first, by design.</h2>
+        </div>
+
+        <div class="flow mt-10">
+          <div class="flow-step">Data Sources</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Ingestion</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Field Mapping</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Normalization</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Local Storage</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Relationship Engine</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Query APIs</div>
+        </div>
+
+        <ul class="mt-10 grid gap-3 sm:grid-cols-2 text-sm">
+          <li class="card">npm-based distribution</li>
+          <li class="card">Local-first processing</li>
+          <li class="card">Developer-controlled data</li>
+          <li class="card">Configurable financial entities</li>
+          <li class="card">Reusable relationship models</li>
+          <li class="card">No mandatory cloud dependency or vendor partnership</li>
+        </ul>
+        <p class="mt-6 text-xs muted max-w-2xl">Only storage backends, formats and connectors that are actually implemented will be advertised here as the SDK ships.</p>
+      </div>
+    </section>
+
+    <!-- Business value -->
+    <section class="py-20 scroll-mt-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="tag-label">Business value</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Less plumbing. More financial products.</h2>
+        </div>
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2 text-base">
+          <li class="card">Reduce repetitive data-transformation work</li>
+          <li class="card">Reuse financial data models across projects</li>
+          <li class="card">Accelerate application development</li>
+          <li class="card">Improve visibility across connected records</li>
+          <li class="card">Build a foundation for future financial intelligence</li>
+          <li class="card">Keep control over deployment and data</li>
+        </ul>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border p-6" style="border-color:var(--line)">
+            <h3 class="font-bold">For engineering leaders</h3>
+            <p class="mt-2 text-sm muted">Adopt incrementally, one source or one application at a time. Keep your existing systems — Connect sits alongside them, not in place of them. No vendor partnership to negotiate first.</p>
+          </div>
+          <div class="rounded-2xl border p-6" style="border-color:var(--line)">
+            <h3 class="font-bold">For developers</h3>
+            <p class="mt-2 text-sm muted">One install, three functions you'll use constantly — <code class="text-sm">ingest</code>, <code class="text-sm">relate</code>, <code class="text-sm">query</code> — and files you already have as the input.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commercial positioning -->
+    <section class="py-20 scroll-mt-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="tag-label justify-center">Commercial positioning</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Start free. Scale when you need to.</h2>
+        </div>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 text-sm">
+          <li class="card"><span class="font-semibold">Free developer SDK</span><p class="mt-1 muted">The core toolkit, to build and evaluate with.</p></li>
+          <li class="card"><span class="font-semibold">Paid team productivity features</span><p class="mt-1 muted">Planned for teams working on the same connected data.</p></li>
+          <li class="card"><span class="font-semibold">Enterprise deployment &amp; governance</span><p class="mt-1 muted">Future, for regulated, large-scale deployments.</p></li>
+          <li class="card"><a href="get-started.html?offering=nexus&amp;package=design" class="font-semibold hover:underline">Financial data architecture consulting</a><p class="mt-1 muted">Available today through NEXUS Design.</p></li>
+        </ul>
+        <p class="mt-6 text-sm muted max-w-2xl mx-auto text-center">No invented prices here. A paid cloud account won't be required to start with the developer SDK, and Enterprise terms are discussed directly.</p>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="bg-alt py-20 scroll-mt-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center">
+        <p class="tag-label justify-center">Community</p>
+        <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Built for developers building financial technology.</h2>
+        <p class="mt-5 text-lg muted">Try the SDK, share feedback, report issues, contribute examples and suggest new financial data models. The GitHub repository and issue tracker open to everyone once Connect reaches early access.</p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#waitlist" class="btn-primary">Join the Developer Waitlist</a>
+          <a href="#quickstart" class="btn-secondary">Read the Quickstart</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 scroll-mt-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="headline text-3xl sm:text-4xl font-extrabold text-center">Questions</h2>
+        <div class="acc mt-10">
+          <details name="connect-faq" open>
+            <summary>Is ArthaShield Connect part of CAL? <span class="acc-icon" aria-hidden="true"></span></summary>
+            <div class="acc-body"><p>No. CAL is ArthaShield's Controlled AI Lifecycle platform for governing AI agents. Connect is a separate, standalone toolkit for financial data connectivity — each can be used on its own.</p></div>
+          </details>
+          <details name="connect-faq">
+            <summary>Does my data leave my machine? <span class="acc-icon" aria-hidden="true"></span></summary>
+            <div class="acc-body"><p>The first version ingests, maps, relates and stores data locally. There's no mandatory ArthaShield cloud account and no institutional vendor partnership needed to get started.</p></div>
+          </details>
+          <details name="connect-faq">
+            <summary>Can I use it with the CSV or Excel exports I already have? <span class="acc-icon" aria-hidden="true"></span></summary>
+            <div class="acc-body"><p>Yes — ingestion is built around the files most teams already export: CSV, JSON and Excel.</p></div>
+          </details>
+          <details name="connect-faq">
+            <summary>What license will it ship under? <span class="acc-icon" aria-hidden="true"></span></summary>
+            <div class="acc-body"><p>To be announced before the first public release. Join the waitlist and we'll tell you first.</p></div>
+          </details>
+          <details name="connect-faq">
+            <summary>What does "in development" actually mean? <span class="acc-icon" aria-hidden="true"></span></summary>
+            <div class="acc-body"><p>The core SDK — ingest, map, relate and query — is being built now and hasn't shipped publicly yet. Nothing on this page is installable today; the waitlist is how we tell you the moment it is.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA + waitlist -->
+    <section id="waitlist" class="glow-bottom py-24 scroll-mt-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 grid lg:grid-cols-12 gap-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="tag-label">Get started</p>
+          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Start with the data <span class="text-gradient">you already have.</span></h2>
+          <p class="mt-6 text-lg muted">Join the waitlist for ArthaShield Connect. We'll tell you the moment the SDK, docs and repository are public — and you can help shape the roadmap before then.</p>
+          <p class="mt-6 text-sm muted">Or email <a href="mailto:anandsanghvi@arthashield.org" class="link-arrow">anandsanghvi@arthashield.org</a></p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <p id="waitlistThanks" class="mb-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 px-5 py-4 text-sm" role="status" hidden>Thank you — you're on the list. We'll be in touch when Connect reaches early access.</p>
+          <form id="waitlistForm" name="connect-early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/connect.html?submitted=true#waitlist" class="surface rounded-3xl p-6 sm:p-8 space-y-4">
+            <input type="hidden" name="form-name" value="connect-early-access">
+            <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Name</span>
+                <input type="text" name="name" autocomplete="name" class="field" required>
+              </label>
+              <label class="block">
+                <span class="block text-sm font-medium mb-1.5">Work email</span>
+                <input type="email" name="email" autocomplete="email" class="field" required>
+              </label>
+            </div>
+            <label class="block">
+              <span class="block text-sm font-medium mb-1.5">Company</span>
+              <input type="text" name="company" autocomplete="organization" class="field" required>
+            </label>
+            <label class="block">
+              <span class="block text-sm font-medium mb-1.5">What would you build with it? <span class="muted font-normal">(optional)</span></span>
+              <textarea name="message" rows="3" class="field"></textarea>
+            </label>
+            <button type="submit" class="btn-primary w-full justify-center">Join the waitlist</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="footer-art" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V44C1380 70 1320 72 1260 52S1140 22 1080 46S960 88 900 64S780 24 720 44S600 90 540 70S420 26 360 46S240 90 180 66S60 36 0 58Z"/></svg></div>
+
+  <footer class="site-shell standalone bg-alt border-t hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight">
+            <img loading="lazy" decoding="async" src="artha_shield_logo.webp" alt="" width="32" height="32" class="h-8 w-8 rounded-lg bg-white object-contain"/>
+            <span>ArthaShield</span>
+          </a>
+          <p class="mt-4 text-base font-bold tracking-tight"><span class="t-understand">Understand.</span> <span class="t-decide">Decide.</span> <span class="t-protect">Protect.</span> <span class="t-act">Act.</span></p>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-10 text-sm">
+          <div>
+            <h3 class="font-semibold mb-4">Offerings</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="https://cal.arthashield.org/" target="_blank" rel="noopener" class="hover:text-[color:var(--text)]">CAL</a></li>
+              <li><a href="get-started.html#nexus-packages" class="hover:text-[color:var(--text)]">NEXUS</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Solutions</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="knowledge-graph.html" class="hover:text-[color:var(--text)]">Connected Financial Data</a></li>
+              <li><a href="CaseIntelligence.html" class="hover:text-[color:var(--text)]">Case Triage</a></li>
+              <li><a href="get-started.html?offering=nexus&amp;package=discover&amp;topic=rbi-ai" class="hover:text-[color:var(--text)]">RBI AI Guidance</a></li>
+              <li><a href="get-started.html#dpdp" class="hover:text-[color:var(--text)]">DPDP Solutions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Resources</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="connect.html" class="hover:text-[color:var(--text)]">ArthaShield Connect</a></li>
+              <li><a href="arthashield-graph-js/index.html" class="hover:text-[color:var(--text)]">Graph Modeler</a></li>
+              <li><a href="api-platform.html" class="hover:text-[color:var(--text)]">API Documentation</a></li>
+              <li><a href="general-blog.html" class="hover:text-[color:var(--text)]">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold mb-4">Company</h3>
+            <ul class="space-y-2.5 muted">
+              <li><a href="index.html#about" class="hover:text-[color:var(--text)]">About</a></li>
+              <li><a href="careers.html" class="hover:text-[color:var(--text)]">Careers</a></li>
+              <li><a href="survey.html" class="hover:text-[color:var(--text)]">Practitioner survey</a></li>
+              <li><a href="index.html#contact" class="hover:text-[color:var(--text)]">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t hairline mt-12 pt-6 text-xs muted">
+        <p>© 2026 ArthaShield. All rights reserved. <a href="https://www.linkedin.com/company/arthashield/home/" target="_blank" rel="noopener noreferrer" aria-label="ArthaShield on LinkedIn (opens in a new tab)" style="display:inline-flex;align-items:center;gap:.35rem;vertical-align:middle;margin-left:.75rem;font-weight:600"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js?v=5" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Copy-to-clipboard for code blocks
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!target) return;
+          navigator.clipboard.writeText(target.innerText).then(function () {
+            var original = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = original; }, 1500);
+          });
+        });
+      });
+
+      // After Netlify accepts the waitlist form it redirects back with ?submitted=true
+      var params = new URLSearchParams(location.search);
+      if (params.get('submitted') === 'true') {
+        var form = document.getElementById('waitlistForm');
+        var thanks = document.getElementById('waitlistThanks');
+        if (form && thanks) { form.hidden = true; thanks.hidden = false; }
+      }
+    });
+  </script>
+</body>
+</html>
