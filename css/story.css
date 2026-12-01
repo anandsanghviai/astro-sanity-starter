@@ -69,18 +69,43 @@ html:not(.js) .home .how-tabs, html:not(.js) .home .how-arrows { display: none; 
 .home .c-key { color: #c4b5fd; }
 .home .c-str { color: #7dd3fc; }
 
-/* Snapshot 2: the graph, with the path behind one finding lit up */
-.home .kg { position: relative; flex: 1; min-height: 13.5rem; margin: .5rem .5rem 0; }
-.home .kg svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
-.home .kg path { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
-.home .kg-link { stroke: rgba(196, 181, 253, .28); stroke-width: 1.25px; }
-.home .kg-path { stroke: #f9a8d4; stroke-width: 2.25px; }
-.home .kg-node { position: absolute; transform: translate(-50%, -50%); padding: .3rem .65rem; border: 1px solid rgba(196, 181, 253, .35); border-radius: 9999px; background: #231a43; font-size: .75rem; line-height: 1.3; white-space: nowrap; color: #bdb6dc; }
-.home .kg-node.is-on { border-color: #c4b5fd; background: #34266a; font-weight: 700; color: #fff; }
-.home .kg-node.is-risk { border-color: #f9a8d4; background: #5b1d47; font-weight: 700; color: #fff; box-shadow: 0 0 0 5px rgba(249, 168, 212, .16); }
-.home .kg-insight { margin: .75rem; padding: .75rem .9rem; border: 1px solid rgba(249, 168, 212, .35); border-radius: .75rem; background: rgba(249, 168, 212, .08); font-size: .8125rem; line-height: 1.5; color: #ece9ff; }
-.home .kg-insight b { display: block; font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: #f9a8d4; }
-.home .kg-insight em { display: block; margin-top: .35rem; font-style: normal; font-weight: 700; color: #c4b5fd; }
+/* Snapshot 2: the knowledge graph, drawn like the product screen */
+.home .mac-window.kg-app { --kg-bg: #fff; --kg-bar: #f1f5f9; --kg-line: #e2e8f0; --kg-edge: #cbd5e1; --kg-text: #1e293b; --kg-soft: #64748b; border-color: var(--kg-line); background: var(--kg-bg); color: var(--kg-text); font-family: Inter, system-ui, sans-serif; }
+.dark .home .mac-window.kg-app { --kg-bg: #121826; --kg-bar: #1b2232; --kg-line: #2a3447; --kg-edge: #3b475c; --kg-text: #e2e8f0; --kg-soft: #94a3b8; }
+.home .kg-app .mac-bar { border-color: var(--kg-line); background: var(--kg-bar); }
+.home .kg-app .mac-title { font-family: inherit; font-weight: 600; color: var(--kg-soft); }
+.home .kg { display: flex; flex: 1; min-width: 0; }
+.home .kg-filters { display: none; flex: 0 0 8.75rem; padding: .75rem .65rem; border-right: 1px solid var(--kg-line); }
+.home .kg-filters p { font-size: .5625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--kg-soft); }
+.home .kg-filters ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.home .kg-filters li { display: flex; align-items: center; gap: .35rem; padding: .2rem 0; font-size: .59rem; line-height: 1.3; }
+.home .kg-filters li::before { content: "\2713"; order: -2; display: grid; flex: none; place-items: center; width: .7rem; height: .7rem; border-radius: .15rem; background: #4f46e5; font-size: .5rem; font-weight: 700; color: #fff; }
+.home .kg-filters li::after { content: ""; order: -1; flex: none; width: .4rem; height: .4rem; border-radius: 50%; background: var(--node); }
+.home .kg-main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.home .kg-tools { display: flex; gap: .35rem; padding: .5rem .6rem 0; font-size: .625rem; white-space: nowrap; }
+.home .kg-tools span { padding: .25rem .5rem; border: 1px solid var(--kg-line); border-radius: .4rem; font-weight: 500; }
+.home .kg-tools .kg-search { flex: 1; min-width: 0; overflow: hidden; font-weight: 400; color: var(--kg-soft); }
+.home .kg-canvas { position: relative; flex: 1; min-height: 19rem; margin: 0 .25rem; isolation: isolate; }
+.home .kg-edges { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: none; }
+.home .kg-link { stroke: var(--kg-edge); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.home .kg-canvas em { position: absolute; z-index: -1; padding: 0 .2rem; background: var(--kg-bg); font-size: .5rem; font-style: normal; line-height: 1.3; white-space: nowrap; color: var(--kg-soft); transform: translate(-50%, -50%); }
+.home .kg-node { position: absolute; width: 0; height: 0; }
+.home .kg-node i { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--node); border-radius: 50%; background: var(--kg-bg); color: var(--node); transform: translate(-50%, -50%); }
+.home .kg-node svg { width: .85rem; height: .85rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.home .kg-node b { position: absolute; left: 0; top: 1rem; padding: 0 .2rem; background: var(--kg-bg); font-size: .5625rem; font-weight: 600; line-height: 1.35; white-space: nowrap; transform: translateX(-50%); }
+.home .kg-node.is-hub i { width: 2.4rem; height: 2.4rem; border-width: 2px; }
+.home .kg-node.is-hub svg { width: 1.15rem; height: 1.15rem; }
+.home .kg-node.is-hub b { top: 1.35rem; }
+.home .kg-hint { position: absolute; right: .35rem; bottom: .3rem; font-size: .5rem; color: var(--kg-soft); }
+.home .k-inst { --node: #4f46e5; }
+.home .k-unit { --node: #6366f1; }
+.home .k-product { --node: #f59e0b; }
+.home .k-regulator { --node: #0ea5e9; }
+.home .k-doc { --node: #2563eb; }
+.home .k-people { --node: #0891b2; }
+.home .k-risk { --node: #dc2626; }
+.home .k-news { --node: #64748b; }
+.home .k-complaint { --node: #ea580c; }
 
 /* Snapshot 3: complaint queue and audit trail */
 .home .queue { margin: 0; padding: .6rem .6rem 0; list-style: none; }
@@ -104,14 +129,21 @@ html:not(.js) .home .how-tabs, html:not(.js) .home .how-arrows { display: none; 
   .home .how-copy { justify-content: center; padding: 2.25rem 2rem; }
   .home .how-copy h4 { font-size: 1.85rem; }
   .home .how-shot { padding: 1.5rem; }
+  .home .kg-filters { display: block; }
 }
 @media (max-width: 640px) {
-  .home .how-tabs button { padding: .4rem .65rem; font-size: .75rem; }
+  .home .how-tabs { width: 100%; }
+  .home .how-tabs button { flex: 1 1 auto; padding: .4rem .3rem; font-size: clamp(.66rem, 3.1vw, .75rem); }
   .home .how-card { border-radius: 1.35rem; }
   .home .how-shot { padding: .65rem; }
   .home .mac-window pre { padding: .8rem .75rem; font-size: .68rem; }
-  .home .kg { margin: .5rem .25rem 0; }
-  .home .kg-node { padding: .25rem .45rem; font-size: .68rem; }
+  .home .kg-app .mac-bar { grid-template-columns: 3.25rem 1fr .5rem; }
+  .home .kg-app .mac-title { white-space: nowrap; }
+  .home .kg-canvas em, .home .kg-hint { display: none; }
+  .home .kg-node i { width: 1.6rem; height: 1.6rem; }
+  .home .kg-node b { top: .9rem; padding: 0 .1rem; font-size: .52rem; }
+  .home .kg-node.is-hub i { width: 2.15rem; height: 2.15rem; }
+  .home .kg-node.is-hub b { top: 1.2rem; }
 }
 
 /* 02: three steps joined by arrows */

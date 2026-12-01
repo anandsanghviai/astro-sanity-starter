@@ -67,7 +67,7 @@
   <link rel="stylesheet" href="css/home.css?v=17"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/relook.css?v=8"/>
-  <link rel="stylesheet" href="css/story.css?v=11"/>
+  <link rel="stylesheet" href="css/story.css?v=17"/>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
@@ -383,22 +383,72 @@
                   <a class="how-go" href="knowledge-graph.html">Explore the Knowledge Graph <span aria-hidden="true">›</span></a>
                 </div>
                 <div class="how-shot">
-                  <figure class="mac-window" role="img" aria-label="Illustration: a graph linking a customer, account, transaction, merchant, regulation and operations, with a highlighted path to a risk signal and a suggested next step to review the transaction history">
-                    <div class="mac-bar"><span class="mac-dots"><i></i><i></i><i></i></span><span class="mac-title">Knowledge Graph</span></div>
+                  <figure class="mac-window kg-app" role="img" aria-label="Knowledge graph screen with sample data: a lender linked by named relationships to its subsidiaries, products, regulator, circular, news, customer segments, complaints and risk signals">
+                    <div class="mac-bar"><span class="mac-dots"><i></i><i></i><i></i></span><span class="mac-title">Institutional Knowledge Graph</span></div>
                     <div class="kg">
-                      <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                        <path class="kg-link" d="M15 50 L37 76 M37 76 L41 20 M37 76 L65 85 M65 85 L84 62 M84 62 L83 13 M65 41 L84 62"/>
-                        <path class="kg-path" d="M15 50 L41 20 L65 41 L83 13"/>
-                      </svg>
-                      <span class="kg-node is-on" style="left:15%;top:50%">Customer</span>
-                      <span class="kg-node is-on" style="left:41%;top:20%">Transaction</span>
-                      <span class="kg-node is-on" style="left:65%;top:41%">Merchant</span>
-                      <span class="kg-node is-risk" style="left:83%;top:13%">Risk signal</span>
-                      <span class="kg-node" style="left:37%;top:76%">Account</span>
-                      <span class="kg-node" style="left:65%;top:85%">Regulation</span>
-                      <span class="kg-node" style="left:84%;top:62%">Operations</span>
+                      <div class="kg-filters">
+                        <p>Show in graph</p>
+                        <ul>
+                          <li class="k-inst">Financial Institutions</li>
+                          <li class="k-unit">Subsidiaries</li>
+                          <li class="k-product">Products &amp; Services</li>
+                          <li class="k-regulator">Regulators</li>
+                          <li class="k-doc">Regulations &amp; Circulars</li>
+                          <li class="k-people">Customer Segments</li>
+                          <li class="k-risk">Risk Signals</li>
+                          <li class="k-news">News &amp; Events</li>
+                          <li class="k-complaint">Complaint Clusters</li>
+                        </ul>
+                      </div>
+                      <div class="kg-main">
+                        <div class="kg-tools"><span class="kg-search">Search in graph</span><span>Find path</span><span>Fit</span><span>Ask AI</span></div>
+                        <div class="kg-canvas">
+                          <svg class="kg-edges" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                            <defs>
+                              <symbol id="kg-bank" viewBox="0 0 24 24"><path d="M10 18v-7M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7M18 18v-7M3 22h18M6 18v-7"/></symbol>
+                              <symbol id="kg-unit" viewBox="0 0 24 24"><path d="M10 12h4M10 8h4M14 21v-3a2 2 0 0 0-4 0v3M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol>
+                              <symbol id="kg-product" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zM12 22V12M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></symbol>
+                              <symbol id="kg-doc" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/></symbol>
+                              <symbol id="kg-news" viewBox="0 0 24 24"><path d="M15 18h-5M18 14h-8M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2M11 6h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/></symbol>
+                              <symbol id="kg-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
+                              <symbol id="kg-people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></symbol>
+                              <symbol id="kg-complaint" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM12 15h.01M12 7v4"/></symbol>
+                            </defs>
+                            <path class="kg-link" d="M40.4 37.1L52.8 18.0M40.4 37.1L61.5 46.4M40.4 37.1L38.3 61.4M40.4 37.1L18.9 43.5M61.5 46.4L83.0 37.1M18.9 19.1L40.4 37.1M67.4 69.0L61.5 46.4M38.3 61.4L50.1 83.5M38.3 61.4L23.7 83.5M83.0 37.1L89.5 61.4M83.0 37.1L88.9 16.8M52.8 18.0L76.5 8.7M18.9 43.5L11.8 64.9M85.2 86.4L67.4 69.0"/>
+                          </svg>
+                          <em style="left:45.0%;top:29.9%">Owns</em>
+                          <em style="left:50.9%;top:41.7%">Owns</em>
+                          <em style="left:39.4%;top:50.7%">Offers</em>
+                          <em style="left:29.6%;top:40.3%">Offers</em>
+                          <em style="left:71.4%;top:42.3%">Offers</em>
+                          <em style="left:31.3%;top:29.6%">Regulates</em>
+                          <em style="left:64.4%;top:58.6%">Affected by</em>
+                          <em style="left:44.7%;top:72.8%">Connected to</em>
+                          <em style="left:29.6%;top:73.2%">Exposed to</em>
+                          <em style="left:86.3%;top:51.3%">Exposed to</em>
+                          <em style="left:86.0%;top:28.4%">Connected to</em>
+                          <em style="left:62.6%;top:11.0%">Exposed to</em>
+                          <em style="left:15.1%;top:56.5%">Associated with</em>
+                          <em style="left:78.2%;top:79.7%">Reported by</em>
+                          <span class="kg-node k-inst is-hub" style="left:40.4%;top:37.1%"><i><svg><use href="#kg-bank"/></svg></i><b>Sample NBFC</b></span>
+                          <span class="kg-node k-unit" style="left:52.8%;top:18.0%"><i><svg><use href="#kg-unit"/></svg></i><b>Alt Credit</b></span>
+                          <span class="kg-node k-unit" style="left:61.5%;top:46.4%"><i><svg><use href="#kg-unit"/></svg></i><b>Digital Lending</b></span>
+                          <span class="kg-node k-product" style="left:38.3%;top:61.4%"><i><svg><use href="#kg-product"/></svg></i><b>Personal Loans</b></span>
+                          <span class="kg-node k-product" style="left:18.9%;top:43.5%"><i><svg><use href="#kg-product"/></svg></i><b>Home Loans</b></span>
+                          <span class="kg-node k-product" style="left:83.0%;top:37.1%"><i><svg><use href="#kg-product"/></svg></i><b>Credit Line</b></span>
+                          <span class="kg-node k-regulator" style="left:18.9%;top:19.1%"><i><svg><use href="#kg-bank"/></svg></i><b>Central Bank</b></span>
+                          <span class="kg-node k-doc" style="left:67.4%;top:69.0%"><i><svg><use href="#kg-doc"/></svg></i><b>Lending Circular</b></span>
+                          <span class="kg-node k-people" style="left:50.1%;top:83.5%"><i><svg><use href="#kg-people"/></svg></i><b>Salaried Millennials</b></span>
+                          <span class="kg-node k-people" style="left:88.9%;top:16.8%"><i><svg><use href="#kg-people"/></svg></i><b>Gig Workers</b></span>
+                          <span class="kg-node k-risk" style="left:23.7%;top:83.5%"><i><svg><use href="#kg-alert"/></svg></i><b>Retail Exposure</b></span>
+                          <span class="kg-node k-risk" style="left:89.5%;top:61.4%"><i><svg><use href="#kg-alert"/></svg></i><b>Identity Fraud</b></span>
+                          <span class="kg-node k-risk" style="left:76.5%;top:8.7%"><i><svg><use href="#kg-alert"/></svg></i><b>Partner Risk</b></span>
+                          <span class="kg-node k-complaint" style="left:11.8%;top:64.9%"><i><svg><use href="#kg-complaint"/></svg></i><b>Complaints</b></span>
+                          <span class="kg-node k-news" style="left:85.2%;top:86.4%"><i><svg><use href="#kg-news"/></svg></i><b>Rules Announced</b></span>
+                          <span class="kg-hint">Click: details · Double-click: expand</span>
+                        </div>
+                      </div>
                     </div>
-                    <div class="kg-insight"><b>Why it matters</b> Recent transactions differ from this customer's usual pattern.<em>Next step: review transaction history</em></div>
                   </figure>
                 </div>
               </li>
