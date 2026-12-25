@@ -1,0 +1,5 @@
+# Send the Netlify subdomain copy of the site to the real domain.
+https://arthashield.netlify.app/*  https://arthashield.org/:splat  301!
+
+# security.txt lives in /.well-known/ (RFC 9116); also answer the old location.
+/security.txt  /.well-known/security.txt  301

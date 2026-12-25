@@ -1,0 +1,7 @@
+# This repo is public on GitHub. Keep local-only material out of it.
+internal/
+_backup_*/
+index.backup*.html
+.claude/
+.env
+.env.*
