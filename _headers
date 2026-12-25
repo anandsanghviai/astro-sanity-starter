@@ -1,7 +1,7 @@
 # Security headers for every page (Netlify reads this file; it is not served).
 # frame-ancestors / X-Frame-Options: stop other sites framing our pages (clickjacking).
 # form-action 'self': forms may only submit to arthashield.org (Netlify Forms).
-# A full script/style CSP needs Tailwind built locally first (cdn.tailwindcss.com + inline scripts today).
+# Tailwind is now built locally (css/tailwind*.css); a full script CSP still needs the inline scripts moved into files.
 /*
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests

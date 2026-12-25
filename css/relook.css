@@ -104,7 +104,7 @@ body.relook .footer-art.on-alt .wave { fill: var(--bg-alt); }
 /* Page-specific toggles with hard-coded blue */
 body.relook .tab-active, body.relook .seg-btn.active { background: linear-gradient(120deg, #6d28d9, #4f46e5); box-shadow: 0 10px 15px -3px rgba(109, 40, 217, .3); }
 
-/* Older pages: paper background, cream cards; colours come from js/relook-tailwind.js */
+/* Older pages: paper background, cream cards; colours come from the site palette in tailwind/site.config.js */
 html:not(.dark) body.relook-legacy { background-color: #f4efe6; background-image: none; }
 html:not(.dark) body.relook-legacy .bg-white { background-color: #fffcf6; }
 html:not(.dark) body.relook-legacy .footer-art .wave { fill: #f4efe6; }

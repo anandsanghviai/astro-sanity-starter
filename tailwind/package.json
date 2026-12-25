@@ -1,0 +1,13 @@
+{
+  "name": "arthashield-tailwind-build",
+  "private": true,
+  "description": "Builds the site's Tailwind CSS files (replaces the cdn.tailwindcss.com script). Run after changing classes in any page.",
+  "scripts": {
+    "build": "npm run build:site && npm run build:default",
+    "build:site": "tailwindcss -c site.config.js -i input.css -o ../css/tailwind.css",
+    "build:default": "tailwindcss -c default.config.js -i input.css -o ../css/tailwind-default.css"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

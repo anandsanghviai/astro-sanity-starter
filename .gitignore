@@ -5,3 +5,5 @@ index.backup*.html
 .claude/
 .env
 .env.*
+
+node_modules/
