@@ -1,10 +1,12 @@
 # Security headers for every page (Netlify reads this file; it is not served).
+# Content-Security-Policy: scripts only from this site, Google Analytics (gtag) and Beampipe; no inline scripts or
+#   inline event handlers (all live in js/ and js/pages/). Styles still allow inline style attributes.
+#   Adding a new third-party script, font, image host or API means adding its host here.
 # frame-ancestors / X-Frame-Options: stop other sites framing our pages (clickjacking).
 # form-action 'self': forms may only submit to arthashield.org (Netlify Forms).
-# Tailwind is now built locally (css/tailwind*.css); a full script CSP still needs the inline scripts moved into files.
 /*
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googletagmanager.com https://beampipe.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.beampipe.io; frame-src 'none'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()

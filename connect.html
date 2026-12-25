@@ -22,15 +22,7 @@
   <meta name="twitter:description" content="A developer-first toolkit to ingest, map and relate financial data. Distributed through npm."/>
 
   <!-- Runs before paint so a saved night-mode choice never flashes white -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      if (saved) root.classList.toggle('dark', saved === 'dark');
-      root.classList.add('js');
-    })();
-  </script>
+  <script src="js/theme-init.js?v=1"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -41,12 +33,7 @@
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8L28KXK8PM');
-  </script>
+  <script src="js/analytics.js?v=1"></script>
   <script async defer src="https://beampipe.io/js/tracker.js" data-beampipe-domain="arthashield.org"></script>
 
   <style>
@@ -712,29 +699,6 @@
   </footer>
 
   <script src="js/site.js?v=5" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      // Copy-to-clipboard for code blocks
-      document.querySelectorAll('.copy-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = document.getElementById(btn.getAttribute('data-copy-target'));
-          if (!target) return;
-          navigator.clipboard.writeText(target.innerText).then(function () {
-            var original = btn.textContent;
-            btn.textContent = 'Copied';
-            setTimeout(function () { btn.textContent = original; }, 1500);
-          });
-        });
-      });
-
-      // After Netlify accepts the waitlist form it redirects back with ?submitted=true
-      var params = new URLSearchParams(location.search);
-      if (params.get('submitted') === 'true') {
-        var form = document.getElementById('waitlistForm');
-        var thanks = document.getElementById('waitlistThanks');
-        if (form && thanks) { form.hidden = true; thanks.hidden = false; }
-      }
-    });
-  </script>
+  <script src="js/pages/connect.js?v=1"></script>
 </body>
 </html>

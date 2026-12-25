@@ -84,14 +84,14 @@
     <ul>
       <!-- CRO -->
       <li>
-        <button onclick="toggleBranch(this)">➖</button>
+        <button data-toggle-branch>➖</button>
         <div class="role-box">
           <div class="role-title">Chief Risk Officer (CRO)</div>
           <div class="role-desc">Oversees enterprise risk strategy, AI governance, model integrity, and ethical accountability</div>
         </div>
         <ul>
           <li>
-            <button onclick="toggleBranch(this)">➖</button>
+            <button data-toggle-branch>➖</button>
             <div class="role-box">
               <div class="role-title">AI Governance Lead</div>
               <div class="role-desc">Leads AI governance policies & standards</div>
@@ -122,7 +122,7 @@
 
       <!-- CCO -->
       <li>
-        <button onclick="toggleBranch(this)">➖</button>
+        <button data-toggle-branch>➖</button>
         <div class="role-box">
           <div class="role-title">Chief Compliance Officer (CCO)</div>
           <div class="role-desc">Ensures AI compliance, regulatory alignment & adoption</div>
@@ -141,7 +141,7 @@
             </div>
           </li>
           <li>
-            <button onclick="toggleBranch(this)">➖</button>
+            <button data-toggle-branch>➖</button>
             <div class="role-box">
               <div class="role-title">Head of Learning & Change Management</div>
               <div class="role-desc">Drives organizational adaptation to AI systems</div>
@@ -163,19 +163,7 @@
   <!-- Footer -->
   
 
-  <script>
-    function toggleBranch(button) {
-      const branch = button.nextElementSibling.nextElementSibling;
-      if (!branch) return;
-      if (branch.style.display === "none") {
-        branch.style.display = "block";
-        button.textContent = "➖";
-      } else {
-        branch.style.display = "none";
-        button.textContent = "➕";
-      }
-    }
-  </script>
+  <script src="js/pages/ai-oversight.js?v=1"></script>
 
   <div class="footer-art" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V44C1380 70 1320 72 1260 52S1140 22 1080 46S960 88 900 64S780 24 720 44S600 90 540 70S420 26 360 46S240 90 180 66S60 36 0 58Z"/></svg></div>
 
@@ -227,15 +215,6 @@
   </div>
 </footer>
 
-  <script>
-  (function(){
-    var mb=document.getElementById('menuButton'), mm=document.getElementById('mobileMenu');
-    if(mb&&mm){mb.addEventListener('click',function(){mm.classList.toggle('max-h-0');mm.classList.toggle('max-h-screen');});}
-    var mrb=document.getElementById('mobileResourcesBtn'), mrm=document.getElementById('mobileResourcesMenu'), mra=document.getElementById('mobileResourcesArrow');
-    if(mrb&&mrm){mrb.addEventListener('click',function(){mrm.classList.toggle('max-h-0');mrm.classList.toggle('max-h-96');if(mra)mra.classList.toggle('rotate-180');});}
-    var drb=document.getElementById('desktopResourcesBtn'), drm=document.getElementById('desktopResourcesMenu'), dra=document.getElementById('desktopResourcesArrow');
-    if(drb&&drm){drb.addEventListener('click',function(){drm.classList.toggle('max-h-0');drm.classList.toggle('max-h-96');if(dra)dra.classList.toggle('rotate-180');});}
-  })();
-  </script>
+  <script src="js/legacy-menu.js?v=1"></script>
 </body>
 </html>

@@ -46,16 +46,7 @@
   </script>
 
   <!-- Runs before paint so a saved night-mode choice never flashes white -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var isDark = saved === 'dark';
-      root.classList.toggle('dark', isDark);
-      root.classList.add('js');
-    })();
-  </script>
+  <script src="js/theme-init.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -68,13 +59,7 @@
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8L28KXK8PM');
-</script>
+<script src="js/analytics.js?v=1"></script>
 <script async defer src="https://beampipe.io/js/tracker.js" data-beampipe-domain="arthashield.org"></script>
 
   <link rel="stylesheet" href="css/tailwind.css?v=1"/>
@@ -632,13 +617,6 @@
 
 <script src="js/site.js?v=5" defer></script>
 <script src="js/home-carousel.js?v=4" defer></script>
-<script>
-  if (new URLSearchParams(location.search).get('submitted') === 'true') {
-    var thanks = document.getElementById('contactThanks');
-    if (thanks) thanks.hidden = false;
-    // Wait for the Tailwind CDN to finish styling, or the jump lands short of the section
-    window.addEventListener('load', function () { document.getElementById('contact').scrollIntoView(); });
-  }
-</script>
+<script src="js/pages/index.js?v=1"></script>
 </body>
 </html>

@@ -55,31 +55,31 @@
     <p class="text-center text-sm text-slate-600 dark:text-slate-400">Real-time alerts identified by our AI models for executive review.</p>
     <div class="grid md:grid-cols-3 gap-6">
 
-      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-high" onclick="showTriggerDetail('fraud')">
+      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-high" data-trigger-detail="fraud">
         <h3 class="font-semibold text-lg mb-2">💳 Anomalous Transactions</h3>
         <p class="text-sm opacity-80">AI flagged multiple small UPI transfers forming suspicious clusters.</p>
         <p class="text-xs text-slate-500 mt-2">Risk Score: 0.87</p>
       </div>
 
-      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-medium" onclick="showTriggerDetail('bias')">
+      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-medium" data-trigger-detail="bias">
         <h3 class="font-semibold text-lg mb-2">⚖️ KYC / Credit Bias</h3>
         <p class="text-sm opacity-80">AI detected potential bias in KYC approval & credit scoring models.</p>
         <p class="text-xs text-slate-500 mt-2">Risk Score: 0.65</p>
       </div>
 
-      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-high" onclick="showTriggerDetail('complaints')">
+      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-high" data-trigger-detail="complaints">
         <h3 class="font-semibold text-lg mb-2">📋 Complaint Spike</h3>
         <p class="text-sm opacity-80">Unexpected cluster of high-severity complaints detected.</p>
         <p class="text-xs text-slate-500 mt-2">Risk Score: 0.80</p>
       </div>
 
-      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-medium" onclick="showTriggerDetail('model_drift')">
+      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-medium" data-trigger-detail="model_drift">
         <h3 class="font-semibold text-lg mb-2">🤖 Model Drift Alert</h3>
         <p class="text-sm opacity-80">AI model performance is drifting; predictions may be unreliable.</p>
         <p class="text-xs text-slate-500 mt-2">Risk Score: 0.70</p>
       </div>
 
-      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-low" onclick="showTriggerDetail('iso_gap')">
+      <div class="glass dark:glass-dark card p-5 cursor-pointer hover:scale-[1.02] transition shadow-lg risk-low" data-trigger-detail="iso_gap">
         <h3 class="font-semibold text-lg mb-2">📄 ISO 42001 Gap</h3>
         <p class="text-sm opacity-80">Potential gaps in AI governance & regulatory compliance detected.</p>
         <p class="text-xs text-slate-500 mt-2">Risk Score: 0.55</p>
@@ -94,7 +94,7 @@
     <div id="trigger-recommendations">
       <!-- Recommendations inserted by JS -->
     </div>
-    <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" onclick="hideTriggerDetail()">Close</button>
+    <button class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" data-hide-trigger-detail>Close</button>
   </section>
 
   <!-- Compliance Co-Pilot Chat -->
@@ -105,7 +105,7 @@
       <div class="flex items-center gap-3">
         <input type="text" id="chat-input" placeholder="Type your question (e.g., Show me AI compliance risks)" 
                class="flex-1 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
-        <button class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" onclick="sendChat()">Ask</button>
+        <button class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" data-send-chat>Ask</button>
       </div>
       <div id="chat-output" class="mt-3 space-y-3"></div>
     </div>
@@ -133,69 +133,7 @@
 
 </main>
 
-<script>
-  const recommendationsData = {
-    fraud: [
-      {step:"Immediate Containment", rec:"Hold suspicious transactions & flag for manual review.", ref:"ISO 42001 - 8.3"},
-      {step:"Root Cause", rec:"Analyze transaction clusters, retrain anomaly detection models.", ref:"ISO 42001 - 6.1.2"},
-      {step:"Regulatory", rec:"Report systemic anomalies to RBI CMS.", ref:"RBI Guidelines"}
-    ],
-    bias: [
-      {step:"Audit Model", rec:"Check for feature bias and disparate impact.", ref:"ISO 42001 - 7.2"},
-      {step:"Remediation", rec:"Adjust training dataset and monitor outputs.", ref:"ISO 42001 - 9.1"}
-    ],
-    complaints: [
-      {step:"Investigate", rec:"Identify root causes of complaint cluster.", ref:"ISO 42001 - 8.3"},
-      {step:"Preventive", rec:"Adjust workflow and AI monitoring KPIs.", ref:"ISO 42001 - 9.1"}
-    ],
-    model_drift: [
-      {step:"Retrain", rec:"Update model with recent data to correct drift.", ref:"ISO 42001 - 6.1.2"},
-      {step:"Monitor", rec:"Set continuous monitoring of model performance.", ref:"ISO 42001 - 9.1"}
-    ],
-    iso_gap: [
-      {step:"Gap Analysis", rec:"Review governance and AI compliance policies.", ref:"ISO 42001 - 5.3"},
-      {step:"Mitigation", rec:"Assign AI Risk Officer & update compliance registers.", ref:"ISO 42001 - 9.1"}
-    ]
-  };
-
-  function showTriggerDetail(trigger){
-    const section = document.getElementById('trigger-detail');
-    const title = document.getElementById('trigger-title');
-    const container = document.getElementById('trigger-recommendations');
-    section.classList.remove('hidden');
-    title.innerText = "🔎 Details: " + trigger.replace("_"," ").toUpperCase();
-    let html = "<table class='min-w-full text-sm border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden'><thead><tr class='bg-slate-100 dark:bg-slate-800'><th class='px-4 py-2'>Step</th><th class='px-4 py-2'>Recommendation</th><th class='px-4 py-2'>Reference</th></tr></thead><tbody class='divide-y divide-slate-200 dark:divide-slate-700'>";
-    recommendationsData[trigger].forEach(r=>{
-      html+=`<tr><td class='px-4 py-2'>${r.step}</td><td class='px-4 py-2'>${r.rec}</td><td class='px-4 py-2'>${r.ref}</td></tr>`;
-    });
-    html+="</tbody></table>";
-    container.innerHTML = html;
-  }
-
-  function hideTriggerDetail(){
-    document.getElementById('trigger-detail').classList.add('hidden');
-  }
-
-  function addBubble(output, text, tone){
-    const row = document.createElement('div');
-    const bubble = document.createElement('div');
-    bubble.className = "bubble px-4 py-2 rounded-lg text-slate-900 dark:text-slate-100 " + tone;
-    bubble.textContent = text;
-    row.appendChild(bubble);
-    output.appendChild(row);
-  }
-
-  function sendChat(){
-    const input = document.getElementById('chat-input');
-    const output = document.getElementById('chat-output');
-    const question = input.value.trim();
-    if(question==="") return;
-    addBubble(output, "You: " + question, "bg-blue-100 dark:bg-blue-800");
-    // Simulate AI response
-    addBubble(output, "Co-Pilot (simulated reply): select an alert above to see its recommended steps and references.", "bg-slate-200 dark:bg-slate-800");
-    input.value = "";
-  }
-</script>
+<script src="js/pages/autopilot-assistant-executive-report.js?v=1"></script>
 
 <footer class="has-robots bg-slate-900 text-slate-300">
   <div class="footer-robots" aria-hidden="true"></div>
@@ -246,15 +184,6 @@
   </div>
 </footer>
 
-  <script>
-  (function(){
-    var mb=document.getElementById('menuButton'), mm=document.getElementById('mobileMenu');
-    if(mb&&mm){mb.addEventListener('click',function(){mm.classList.toggle('max-h-0');mm.classList.toggle('max-h-screen');});}
-    var mrb=document.getElementById('mobileResourcesBtn'), mrm=document.getElementById('mobileResourcesMenu'), mra=document.getElementById('mobileResourcesArrow');
-    if(mrb&&mrm){mrb.addEventListener('click',function(){mrm.classList.toggle('max-h-0');mrm.classList.toggle('max-h-96');if(mra)mra.classList.toggle('rotate-180');});}
-    var drb=document.getElementById('desktopResourcesBtn'), drm=document.getElementById('desktopResourcesMenu'), dra=document.getElementById('desktopResourcesArrow');
-    if(drb&&drm){drb.addEventListener('click',function(){drm.classList.toggle('max-h-0');drm.classList.toggle('max-h-96');if(dra)dra.classList.toggle('rotate-180');});}
-  })();
-  </script>
+  <script src="js/legacy-menu.js?v=1"></script>
 </body>
 </html>

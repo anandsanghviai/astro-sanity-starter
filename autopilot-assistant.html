@@ -8,16 +8,7 @@
   <meta name="color-scheme" content="light"/>
   <meta name="theme-color" content="#ffffff"/>
   <!-- Runs before paint so a saved night-mode choice never flashes white -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var isDark = saved === 'dark';
-      root.classList.toggle('dark', isDark);
-      root.classList.add('js');
-    })();
-  </script>
+  <script src="js/theme-init.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -290,7 +281,7 @@
               <option>KYC</option>
               <option>UPI Transactions</option>
             </select>
-            <button onclick="runRAG()" class="btn-primary justify-center">Analyze</button>
+            <button data-run-rag class="btn-primary justify-center">Analyze</button>
           </div>
 
           <input id="queryInput" class="field !bg-black/30 !text-white placeholder-white/40 mb-8" placeholder="e.g. Can I auto-close complaints in 48 hours?"/>
@@ -345,7 +336,7 @@
               <div><dt class="inline font-semibold text-[color:var(--text)]">Copilot:</dt> <dd class="inline">RAG-based regulatory scan</dd></div>
               <div><dt class="inline font-semibold text-[color:var(--text)]">Outcome:</dt> <dd class="inline">Prevent penalties before deployment</dd></div>
             </dl>
-            <button onclick="runUseCase('predeploy')" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
+            <button data-use-case="predeploy" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
           </article>
 
           <article class="surface rounded-3xl p-7 flex flex-col fade-up">
@@ -356,7 +347,7 @@
               <div><dt class="inline font-semibold text-[color:var(--text)]">Copilot:</dt> <dd class="inline">Categorization + SLA mapping</dd></div>
               <div><dt class="inline font-semibold text-[color:var(--text)]">Outcome:</dt> <dd class="inline">Faster resolution, fewer escalations</dd></div>
             </dl>
-            <button onclick="runUseCase('complaint')" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
+            <button data-use-case="complaint" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
           </article>
 
           <article class="surface rounded-3xl p-7 flex flex-col fade-up">
@@ -367,7 +358,7 @@
               <div><dt class="inline font-semibold text-[color:var(--text)]">Copilot:</dt> <dd class="inline">Refund rule validation</dd></div>
               <div><dt class="inline font-semibold text-[color:var(--text)]">Outcome:</dt> <dd class="inline">Avoid mass complaints &amp; fines</dd></div>
             </dl>
-            <button onclick="runUseCase('upi')" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
+            <button data-use-case="upi" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
           </article>
 
           <article class="surface rounded-3xl p-7 flex flex-col fade-up">
@@ -378,7 +369,7 @@
               <div><dt class="inline font-semibold text-[color:var(--text)]">Copilot:</dt> <dd class="inline">Privacy mapping</dd></div>
               <div><dt class="inline font-semibold text-[color:var(--text)]">Outcome:</dt> <dd class="inline">Avoid legal exposure</dd></div>
             </dl>
-            <button onclick="runUseCase('dpdp')" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
+            <button data-use-case="dpdp" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
           </article>
 
           <article class="surface rounded-3xl p-7 flex flex-col fade-up">
@@ -389,7 +380,7 @@
               <div><dt class="inline font-semibold text-[color:var(--text)]">Copilot:</dt> <dd class="inline">Gap detection + reporting</dd></div>
               <div><dt class="inline font-semibold text-[color:var(--text)]">Outcome:</dt> <dd class="inline">Reduce manual effort</dd></div>
             </dl>
-            <button onclick="runUseCase('audit')" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
+            <button data-use-case="audit" class="link-arrow mt-auto pt-5 text-sm">Try this <span aria-hidden="true">›</span></button>
           </article>
         </div>
       </div>
@@ -455,68 +446,6 @@
   </footer>
 
 <script src="js/site.js?v=5" defer></script>
-<script>
-  function runRAG() {
-    document.getElementById('copilotOutput').innerHTML = `
-      <div class="highlight">
-        <b>✅ Recommendation:</b><br/>
-        Not compliant with RBI grievance norms
-      </div>
-      <div class="text-white/80"><b class="text-white">📜 Regulation:</b><br/>Complaint must be acknowledged &amp; resolved before closure</div>
-      <div class="text-white/80"><b class="text-white">⚠️ Risk:</b><br/>Escalation to Ombudsman</div>
-      <div class="text-white/80"><b class="text-white">💡 Action:</b><br/>Add acknowledgement + extend SLA beyond 48h</div>
-    `;
-
-    document.getElementById('rbiCitations').innerHTML = `
-      <div class="citation-card">
-        <div class="flex justify-between items-center mb-1">
-          <span class="text-xs font-medium text-sky-300">RBI Complaint Management System</span>
-          <span class="text-xs text-white/50">Confidence: 91%</span>
-        </div>
-        <p class="text-white/80">Single window platform for complaint lodging</p>
-        <div class="text-xs text-white/50 mt-1">Applies to: Complaint workflows</div>
-        <a href="https://cms.rbi.org.in" target="_blank" rel="noopener noreferrer" class="text-sky-300 text-xs hover:underline">🔗 Open CMS</a>
-      </div>
-      <div class="citation-card">
-        <div class="flex justify-between items-center mb-1">
-          <span class="text-xs font-medium text-sky-300">RBI Ombudsman Scheme</span>
-          <span class="text-xs text-white/50">Confidence: 94%</span>
-        </div>
-        <p class="text-white/80">Escalation allowed if complaint unresolved within ~30 days</p>
-        <div class="text-xs text-white/50 mt-1">Applies to: SLA violations</div>
-        <a href="https://www.rbi.org.in" target="_blank" rel="noopener noreferrer" class="text-sky-300 text-xs hover:underline">🔗 View Scheme</a>
-      </div>
-    `;
-  }
-
-  function runUseCase(type) {
-    const queryInput = document.getElementById('queryInput');
-    const product = document.getElementById('productType');
-    const workflow = document.getElementById('workflowType');
-    let query = "";
-
-    switch (type) {
-      case 'predeploy':
-        product.value = "Wallet"; workflow.value = "UPI Transactions";
-        query = "Check if auto-refund workflow for failed UPI is RBI compliant"; break;
-      case 'complaint':
-        product.value = "NBFC"; workflow.value = "Complaint Handling";
-        query = "Can complaints be auto-closed in 48 hours?"; break;
-      case 'upi':
-        product.value = "Wallet"; workflow.value = "UPI Transactions";
-        query = "What are RBI rules for failed UPI transaction refunds?"; break;
-      case 'dpdp':
-        product.value = "Bank"; workflow.value = "KYC";
-        query = "Is storing Aadhaar data compliant under DPDP?"; break;
-      case 'audit':
-        product.value = "NBFC"; workflow.value = "Complaint Handling";
-        query = "Show compliance gaps in complaint handling system"; break;
-    }
-
-    queryInput.value = query;
-    document.getElementById('copilot').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => runRAG(), 400);
-  }
-</script>
+<script src="js/pages/autopilot-assistant.js?v=1"></script>
 </body>
 </html>

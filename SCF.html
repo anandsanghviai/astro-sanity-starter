@@ -283,45 +283,7 @@
 
   
 
-  <script>
-    // Logic for Desktop Dropdown
-    const desktopResourcesBtn = document.getElementById('desktopResourcesBtn');
-    const desktopResourcesMenu = document.getElementById('desktopResourcesMenu');
-    const desktopResourcesArrow = document.getElementById('desktopResourcesArrow');
-
-    desktopResourcesBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = desktopResourcesMenu.style.maxHeight !== '0px' && desktopResourcesMenu.style.maxHeight !== '';
-        desktopResourcesMenu.style.maxHeight = isOpen ? '0px' : '300px';
-        desktopResourcesArrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
-
-    // Logic for Mobile Menu
-    const menuButton = document.getElementById('menuButton');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    menuButton.addEventListener('click', () => {
-        const isOpen = mobileMenu.style.maxHeight !== '0px' && mobileMenu.style.maxHeight !== '';
-        mobileMenu.style.maxHeight = isOpen ? '0px' : '600px';
-    });
-
-    // Logic for Mobile Submenu
-    const mobileResourcesBtn = document.getElementById('mobileResourcesBtn');
-    const mobileResourcesMenu = document.getElementById('mobileResourcesMenu');
-    const mobileResourcesArrow = document.getElementById('mobileResourcesArrow');
-
-    mobileResourcesBtn.addEventListener('click', () => {
-        const isOpen = mobileResourcesMenu.style.maxHeight !== '0px' && mobileResourcesMenu.style.maxHeight !== '';
-        mobileResourcesMenu.style.maxHeight = isOpen ? '0px' : '200px';
-        mobileResourcesArrow.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
-    });
-
-    // Global click listener to close dropdowns
-    window.addEventListener('click', () => {
-        desktopResourcesMenu.style.maxHeight = '0px';
-        desktopResourcesArrow.style.transform = 'rotate(0deg)';
-    });
-  </script>
+  <script src="js/pages/scf.js?v=1"></script>
 
   <div class="footer-art" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V44C1380 70 1320 72 1260 52S1140 22 1080 46S960 88 900 64S780 24 720 44S600 90 540 70S420 26 360 46S240 90 180 66S60 36 0 58Z"/></svg></div>
 

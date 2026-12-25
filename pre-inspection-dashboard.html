@@ -134,7 +134,7 @@
     <section class="notion-card p-8">
       <h2 class="text-xl font-semibold mb-4">📘 Compliance Insights</h2>
       <div class="space-y-4">
-        <div class="toggle-section" onclick="toggleInsight('impact')">
+        <div class="toggle-section" data-toggle-insight="impact">
           <h3 class="font-semibold flex items-center gap-2">🔍 Pre-Deployment Impact Checks 
             <svg class="w-4 h-4 transform transition-transform" id="arrow-impact" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -152,18 +152,7 @@
 
   </main>
 
-  <script>
-    const toggleInsight = (id) => {
-      const section = document.getElementById(`insight-${id}`);
-      const arrow = document.getElementById(`arrow-${id}`);
-      section.classList.toggle('hidden');
-      arrow.classList.toggle('rotate-180');
-    };
-
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-    });
-  </script>
+  <script src="js/pages/pre-inspection-dashboard.js?v=1"></script>
 
 
 <footer class="has-robots bg-slate-900 text-slate-300">

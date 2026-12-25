@@ -8,16 +8,7 @@
   <meta name="color-scheme" content="light"/>
   <meta name="theme-color" content="#ffffff"/>
   <!-- Runs before paint so a saved night-mode choice never flashes white -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) {}
-      var isDark = saved === 'dark';
-      root.classList.toggle('dark', isDark);
-      root.classList.add('js');
-    })();
-  </script>
+  <script src="js/theme-init.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>

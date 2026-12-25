@@ -99,7 +99,7 @@
 
     <!-- COLLAPSIBLE DETAILS -->
     <div class="mt-8">
-      <div class="toggle-section flex items-center gap-2" onclick="toggleInsight('monitoring')">
+      <div class="toggle-section flex items-center gap-2" data-toggle-insight="monitoring">
         <h3 class="font-semibold text-lg">🔍 Deep Monitoring Insights</h3>
         <svg class="w-4 h-4 transform transition-transform" id="arrow-monitoring" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -149,30 +149,7 @@
   </div>
 
   <!-- SCRIPT -->
-  <script>
-    // Toggle insight
-    function toggleInsight(id) {
-      const content = document.getElementById('insight-' + id);
-      const arrow = document.getElementById('arrow-' + id);
-      content.classList.toggle('hidden');
-      arrow.classList.toggle('rotate-180');
-    }
-
-    // Toggle theme
-    const toggleThemeBtn = document.getElementById('toggleTheme');
-    toggleThemeBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-    });
-
-    // Copilot Chat sidebar
-    const chatSidebar = document.getElementById('chatSidebar');
-    document.getElementById('openChat').addEventListener('click', () => {
-      chatSidebar.classList.remove('translate-x-full');
-    });
-    document.getElementById('closeChat').addEventListener('click', () => {
-      chatSidebar.classList.add('translate-x-full');
-    });
-  </script>
+  <script src="js/pages/ongoing-monitoring.js?v=1"></script>
 
 <footer class="has-robots bg-slate-900 text-slate-300">
   <div class="footer-robots" aria-hidden="true"></div>

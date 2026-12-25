@@ -339,32 +339,7 @@
   <!-- Footer -->
   
 
-  <script>
-    // Drag logic for nodes
-    const nodes = document.querySelectorAll('.node');
-    nodes.forEach(node => {
-      let isDragging = false;
-      let offsetX, offsetY;
-
-      node.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        offsetX = e.clientX - node.offsetLeft;
-        offsetY = e.clientY - node.offsetTop;
-        node.style.zIndex = 10;
-      });
-
-      document.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        node.style.left = (e.clientX - offsetX) + 'px';
-        node.style.top = (e.clientY - offsetY) + 'px';
-      });
-
-      document.addEventListener('mouseup', () => {
-        isDragging = false;
-        node.style.zIndex = 5;
-      });
-    });
-  </script>
+  <script src="js/pages/integration-agent.js?v=1"></script>
 
   <div class="footer-art" aria-hidden="true"><svg class="wave" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V44C1380 70 1320 72 1260 52S1140 22 1080 46S960 88 900 64S780 24 720 44S600 90 540 70S420 26 360 46S240 90 180 66S60 36 0 58Z"/></svg></div>
 
