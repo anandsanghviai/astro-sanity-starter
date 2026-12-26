@@ -10,3 +10,11 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+
+# Temporary client preview (39IIFS): same rules, plus the Calendly booking frame on this page only. Remove with the page.
+/39iifs.html
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googletagmanager.com https://beampipe.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.beampipe.io; frame-src https://calendly.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
+  X-Robots-Tag: noindex, nofollow
+/39iifs
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.googletagmanager.com https://beampipe.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api.beampipe.io; frame-src https://calendly.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
+  X-Robots-Tag: noindex, nofollow
