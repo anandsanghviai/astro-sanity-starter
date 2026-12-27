@@ -139,7 +139,8 @@ h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;font-size:clamp
 /* One tap to a call: right after the visitor's choice, and in the calendar's place while it loads */
 .ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:22px;scroll-margin-bottom:24px}.ask[hidden]{display:none}.ask p{flex:1 1 300px;font-size:clamp(22px,2.2vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
 .ask div,.soon{display:flex;flex-wrap:wrap;gap:12px}.tel,.day{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 26px;border-radius:99px;background:var(--red);color:#fff;font-size:19px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}.day{background:var(--blue)}.tel:hover,.day:hover{background:var(--ink)}.tel svg,.day svg{width:24px;height:24px}
-.soon{position:absolute;z-index:1;inset:26px 20px auto;justify-content:center}.ready .soon{display:none}.slot:not(.ready) iframe{pointer-events:none}.slot::before{top:176px}
+.soon{position:absolute;z-index:1;inset:26px 20px auto;justify-content:center}.ready .soon{display:none}/* Browsers pause an embedded page while it is off screen, so until ready it waits, invisible, inside the screen */
+.slot:not(.ready) iframe{position:fixed;z-index:-1;left:0;bottom:0;width:min(500px,100%);pointer-events:none;transition:none}.slot{min-height:602px}.slot::before{top:176px}
 /* The story appears as the reader arrives */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
   .say1 em::after{animation:mark .9s .4s cubic-bezier(.6,0,.2,1) both}@keyframes mark{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
