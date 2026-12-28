@@ -30,7 +30,8 @@
         "url": "https://arthashield.org/",
         "logo": "https://arthashield.org/artha_shield_logo.webp",
         "slogan": "Understand. Decide. Protect. Act.",
-        "description": "Enterprise AI, product innovation and business design organisation."
+        "description": "Enterprise AI, product innovation and business design organisation.",
+        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "info@arthashield.org" }
       },
       {
         "@type": "SoftwareApplication",
@@ -56,6 +57,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/relook.css?v=9"/>
   <link rel="stylesheet" href="css/story.css?v=17"/>
+  <link rel="stylesheet" href="css/contact.css?v=1"/>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
@@ -284,12 +286,13 @@
         <p class="mt-7 text-lg sm:text-xl muted max-w-2xl mx-auto leading-relaxed">
           Turning Business Challenges into Intelligent Products and Decisions.
         </p>
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-          <a href="#solutions" class="btn-primary">
-            See How We Help
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7-7-7M12 21V3"/></svg>
-          </a>
-          <a href="#contact" class="link-arrow">Start a Conversation <span aria-hidden="true">›</span></a>
+        <div id="heroActions" class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
+          <a href="#contact" class="btn-primary">Start a Conversation</a>
+          <a href="#solutions" class="link-arrow">See How We Help <span aria-hidden="true">›</span></a>
+        </div>
+        <div class="paths">
+          <a href="#consulting"><small>Consulting for growing enterprises</small><strong>Know what to build before you commit the budget</strong><span>NEXUS <i aria-hidden="true">›</i></span></a>
+          <a href="#platform"><small>Platform for AI teams</small><strong>See the cost, timeline and risk of your AI plan</strong><span>CAL <i aria-hidden="true">›</i></span></a>
         </div>
       </div>
     </section>
@@ -474,7 +477,10 @@
             <span>Transformation &amp; Execution Roadmap</span>
           </li>
         </ol>
-        <a href="get-started.html#nexus-packages" class="link-arrow story-more">Compare NEXUS packages <span aria-hidden="true">›</span></a>
+        <div class="ask-row">
+          <a href="#contact" data-interest="consulting" class="btn-primary">Discuss Your Challenge</a>
+          <a href="get-started.html#nexus-packages" class="link-arrow">Compare NEXUS packages <span aria-hidden="true">›</span></a>
+        </div>
       </div>
     </section>
 
@@ -501,6 +507,7 @@
             </div>
           </div>
         </div>
+        <div class="ask-row"><a href="#contact" data-interest="cal" class="link-arrow">Ask us about CAL for your team <span aria-hidden="true">›</span></a></div>
       </div>
     </section>
 
@@ -519,35 +526,41 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="glow-bottom py-24 sm:py-28 scroll-mt-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-12 gap-12 lg:items-center">
-        <div class="lg:col-span-5 fade-up">
-          <p class="eyebrow">Contact</p>
-          <h2 class="headline mt-4 text-3xl sm:text-4xl font-extrabold">Let's Understand the Challenge. <span class="text-gradient">Build the Right Solution.</span></h2>
-          <p class="mt-6 text-lg muted">Tell us what you're working on. We'll get back to you.</p>
-          <p class="mt-6 text-sm muted">Or email <a href="mailto:info@arthashield.org" class="link-arrow">info@arthashield.org</a></p>
+    <section id="contact" class="closing scroll-mt-20">
+      <div class="closing-in">
+        <div class="closing-say">
+          <p class="closing-eyebrow">Let's talk</p>
+          <h2 class="headline">You bring the challenge. <span class="text-gradient">Let's build the right solution.</span></h2>
+          <p class="closing-lead">Building the wrong solution costs more than asking first. Bring us the business problem, product decision or AI plan your teams are working on.</p>
+          <ol class="closing-steps">
+            <li><strong>Tell us the challenge</strong><span>A line or two is enough.</span></li>
+            <li><strong>We talk it through</strong><span>We reply by email to arrange a conversation.</span></li>
+            <li><strong>You know your next step</strong><span>Consulting, CAL, or something simpler.</span></li>
+          </ol>
         </div>
 
-        <div class="lg:col-span-7 fade-up">
-          <p id="contactThanks" class="mb-4 rounded-2xl border border-blue-500/30 bg-blue-500/10 px-5 py-4 text-sm" role="status" hidden>Thank you — your message has been sent. We'll be in touch shortly.</p>
-          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?submitted=true#contact" class="surface rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="closing-form">
+          <p id="contactThanks" class="closing-thanks" role="status" hidden>Thank you. Your message has been sent, and we'll reply by email.</p>
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?submitted=true#contact">
             <input type="hidden" name="form-name" value="contact">
             <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <label class="block">
-                <span class="block text-sm font-medium mb-1.5">Name</span>
-                <input type="text" name="name" autocomplete="name" class="field" required>
-              </label>
-              <label class="block">
-                <span class="block text-sm font-medium mb-1.5">Work email</span>
-                <input type="email" name="email" autocomplete="email" class="field" required>
-              </label>
+            <fieldset class="interest">
+              <legend>What can we help with?</legend>
+              <div>
+                <label><input type="radio" name="interest" value="Consulting" data-key="consulting"><span>Consulting</span></label>
+                <label><input type="radio" name="interest" value="CAL" data-key="cal"><span>CAL platform</span></label>
+                <label><input type="radio" name="interest" value="Not sure yet" data-key="unsure" checked><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+            <div class="closing-pair">
+              <label><span>Name</span><input type="text" name="name" autocomplete="name" class="field" required></label>
+              <label><span>Work email</span><input type="email" name="email" autocomplete="email" class="field" required></label>
             </div>
-            <label class="block">
-              <span class="block text-sm font-medium mb-1.5">What would you like to discuss?</span>
-              <textarea name="message" rows="4" class="field" required></textarea>
+            <label><span>What are you working on?</span>
+              <textarea name="message" rows="3" class="field" required></textarea>
             </label>
-            <button type="submit" class="btn-primary w-full justify-center">Start a Conversation</button>
+            <button type="submit" class="btn-primary">Start a Conversation</button>
+            <p class="closing-mail">Prefer email? <a href="mailto:info@arthashield.org">info@arthashield.org</a></p>
           </form>
         </div>
       </div>
@@ -615,8 +628,14 @@
     </div>
   </footer>
 
+  <!-- Contact bar: shown by js/pages/index.js between the opening and the contact section -->
+  <div id="contactDock" class="contact-dock" role="region" aria-label="Contact" hidden>
+    <a href="#contact" class="btn-primary">Start a Conversation</a>
+    <a href="mailto:info@arthashield.org" class="dock-mail" aria-label="Email info@arthashield.org" title="Email info@arthashield.org"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6.500h18v11H3zM3.500 7l8.500 6.500L20.500 7"/></svg></a>
+  </div>
+
 <script src="js/site.js?v=5" defer></script>
 <script src="js/home-carousel.js?v=4" defer></script>
-<script src="js/pages/index.js?v=1"></script>
+<script src="js/pages/index.js?v=2"></script>
 </body>
 </html>
