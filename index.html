@@ -57,7 +57,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/relook.css?v=9"/>
   <link rel="stylesheet" href="css/story.css?v=17"/>
-  <link rel="stylesheet" href="css/contact.css?v=1"/>
+  <link rel="stylesheet" href="css/contact.css?v=2"/>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8L28KXK8PM"></script>
@@ -628,14 +628,14 @@
     </div>
   </footer>
 
-  <!-- Contact bar: shown by js/pages/index.js between the opening and the contact section -->
-  <div id="contactDock" class="contact-dock" role="region" aria-label="Contact" hidden>
-    <a href="#contact" class="btn-primary">Start a Conversation</a>
-    <a href="mailto:info@arthashield.org" class="dock-mail" aria-label="Email info@arthashield.org" title="Email info@arthashield.org"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6.500h18v11H3zM3.500 7l8.500 6.500L20.500 7"/></svg></a>
-  </div>
+  <!-- Contact icon: shown by js/pages/index.js between the opening and the contact section -->
+  <a id="contactDock" class="talk" href="#contact" aria-label="Start a conversation" hidden>
+    <span class="talk-label" aria-hidden="true">Let's talk</span>
+    <span class="talk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="bubble" d="M12 3.500c5 0 9 3.350 9 7.600s-4 7.600-9 7.600c-1 0-2-.13-2.900-.4L4.500 20.500l1.100-3.700C4 15.400 3 13.400 3 11.100c0-4.250 4-7.600 9-7.600z"/><circle cx="8.200" cy="11.100" r="1.150"/><circle cx="12" cy="11.100" r="1.150"/><circle cx="15.800" cy="11.100" r="1.150"/></svg></span>
+  </a>
 
 <script src="js/site.js?v=5" defer></script>
 <script src="js/home-carousel.js?v=4" defer></script>
-<script src="js/pages/index.js?v=2"></script>
+<script src="js/pages/index.js?v=3"></script>
 </body>
 </html>

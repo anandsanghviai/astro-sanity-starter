@@ -38,17 +38,29 @@ body.relook .closing .text-gradient { background-image: linear-gradient(100deg, 
 .closing-mail a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .closing-thanks { margin-bottom: 1.1rem; padding: 1rem 1.2rem; border: 1px solid var(--accent); border-radius: 1rem; }
 
-.contact-dock:not([hidden]) { position: fixed; z-index: 30; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); left: .75rem; display: flex; gap: .5rem; padding: .5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: 0 14px 36px -10px rgba(23, 20, 43, .45); }
-.contact-dock .btn-primary { flex: 1; justify-content: center; }
-.dock-mail { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: var(--accent); }
-.dock-mail:hover { background: var(--bg-alt); }
-.dock-mail svg { width: 1.4rem; height: 1.4rem; }
+/* Contact icon: the ring fills as the visitor nears the contact section; the dots "type" when the topic changes. */
+.talk:not([hidden]) { --p: 0; position: fixed; z-index: 30; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: flex; align-items: center; border-radius: 999px; background: var(--surface); color: var(--text); box-shadow: 0 10px 28px -8px rgba(59, 29, 143, .5); animation: talk-in .45s cubic-bezier(.2, 1.3, .4, 1); }
+.talk-icon { flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 3px; border-radius: 50%; background: conic-gradient(#db2777, #7c3aed calc(var(--p) * 1turn), var(--line) 0); }
+.talk-icon svg { width: 100%; height: 100%; padding: .7rem; border-radius: 50%; background: linear-gradient(135deg, #6d28d9, #4f46e5); fill: #fff; transition: padding .25s; }
+.talk-icon .bubble { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.talk-label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: .9rem; font-weight: 600; opacity: 0; transition: max-width .35s ease, padding .35s ease, opacity .2s; }
+.talk:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.talk:focus-visible .talk-label { max-width: 11rem; padding: 0 .7rem 0 1.1rem; opacity: 1; }
+@media (hover: hover) {
+  .talk:hover .talk-label { max-width: 11rem; padding: 0 .7rem 0 1.1rem; opacity: 1; }
+  .talk:hover svg { padding: .6rem; }
+}
+.talk.is-typing circle { animation: talk-dot .9s ease-in-out 2; }
+.talk.is-typing circle:nth-of-type(2) { animation-delay: .15s; }
+.talk.is-typing circle:nth-of-type(3) { animation-delay: .3s; }
+@keyframes talk-in { from { opacity: 0; transform: translateY(1rem) scale(.6); } }
+@keyframes talk-dot { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-2.5px); } }
 
 @media (min-width: 640px) {
   .paths, .closing-pair { grid-template-columns: 1fr 1fr; }
   .closing-in { padding: 6.5rem 1.5rem; }
   .closing-form { padding: 2rem; }
-  .contact-dock:not([hidden]) { left: auto; right: 1.5rem; bottom: 1.5rem; }
+  .talk:not([hidden]) { right: 1.5rem; bottom: 1.5rem; }
 }
 @media (min-width: 1024px) { .closing-in { grid-template-columns: 1fr 1fr; gap: 4rem; } }
-@media (prefers-reduced-motion: reduce) { .paths a { transition: none; } .paths a:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .paths a { transition: none; } .paths a:hover { transform: none; } .talk:not([hidden]), .talk.is-typing circle { animation: none; } .talk-label, .talk-icon svg { transition: none; } }
