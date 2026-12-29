@@ -187,3 +187,14 @@ body.relook.home .story-cal-line .text-gradient { display: block; }
   .home .sector-art { aspect-ratio: 552 / 270; border-radius: 1.25rem; background-image: url("../images/home-sectors-panel-day-phone.svg"); }
   .dark .home .sector-art { background-image: url("../images/home-sectors-panel-night-phone.svg"); }
 }
+
+/* Founding Pilot link, in the place of a client strip */
+.pilot-strip { border-block: 1px solid var(--line); background: var(--surface); }
+.pilot-strip a { display: flex; flex-direction: column; align-items: center; gap: .4rem; max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; text-align: center; }
+.pilot-strip strong { font-family: 'Space Grotesk', 'DM Sans', sans-serif; font-weight: 500; font-size: 1.125rem; white-space: nowrap; }
+.pilot-strip span { color: var(--muted); }
+.pilot-strip b { font-weight: 600; color: var(--accent); white-space: nowrap; }
+.pilot-strip i { font-style: normal; }
+.pilot-strip a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.pilot-strip a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+@media (min-width: 900px) { .pilot-strip a { flex-direction: row; justify-content: center; gap: 1.5rem; padding-inline: 1.5rem; } }

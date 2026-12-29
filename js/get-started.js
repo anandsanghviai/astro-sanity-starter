@@ -4,7 +4,7 @@
   const form = document.getElementById('gsForm');
   if (!form) return;
 
-  // NEXUS tiers are ordered discover → design → transform, CAL tiers explore → professional → enterprise.
+  // NEXUS tiers are ordered discover → design → transform (shown as AI Acceleration; the id is kept so existing links work), CAL tiers explore → professional → enterprise.
   // Challenge and outcome answers carry a data-level (0–2) that points at one of these tiers.
   const PACKAGES = {
     NEXUS: [
@@ -12,8 +12,8 @@
         why: 'Discover defines the business challenge, assesses where you are today and identifies the opportunities worth pursuing.' },
       { id: 'design', name: 'NEXUS Design', detail: 'Product & Solution Blueprint · project-based engagement',
         why: 'Design turns an opportunity into a product vision, requirements, architecture and a prioritised roadmap.' },
-      { id: 'transform', name: 'NEXUS Transform', detail: 'Business Transformation & Execution Roadmap · advisory engagement or retainer',
-        why: 'Transform plans the implementation, operating model and delivery governance, with KPIs that show it is working.' }
+      { id: 'transform', name: 'NEXUS AI Acceleration', detail: 'AI Adoption & Execution Roadmap · advisory engagement or retainer',
+        why: 'AI Acceleration plans the rollout, operating model and governance for AI, with KPIs that track adoption, value and cost.' }
     ],
     CAL: [
       { id: 'explore', name: 'CAL Explore', detail: 'Plan AI initiatives and model their cost, timeline and risk',
